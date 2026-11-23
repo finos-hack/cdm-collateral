@@ -482,3 +482,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-lnk-onchainprotect-onchainprivacy | links | node:investigation-onchain-data-protection | node:task-onchain-privacy |  | proposed |
 | e-dec-adoption-linkedinposts | decomposes | node:goal-adoption | node:task-linkedin-posts |  | accepted |
 | e-dec-linkedinposts-post1129 | decomposes | node:task-linkedin-posts | node:task-linkedin-post-2026-11-29 |  | accepted |
+| e-note-onchainprotect-visibilityrule | notes | node:investigation-onchain-data-protection | noteworthy:nw-visibility-rule-deal-participants |  | proposed |
