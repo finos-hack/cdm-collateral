@@ -1964,3 +1964,4 @@ excluded.
 | task-linkedin-post-2026-11-29 | 13f00cdf6fc96194a101f8596809323357ee8e7a | docs/announcements/linkedin/README.md | 2026-12-04T13:44:43Z |
 | task-linkedin-post-2026-11-29 | 13f00cdf6fc96194a101f8596809323357ee8e7a | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-12-04T13:44:43Z |
 | investigation-onchain-data-protection | ad5d1fb72b1a07d40a5352aade7b4736c5233ea3 | docs/analysis/bank-use-of-besu.md | 2026-11-23T12:51:04Z |
+| investigation-onchain-data-protection | 453be6cf587c1f044c322df11714c4955f36a31a | docs/architecture/onchain-privacy.md | 2026-11-24T01:15:30Z |
