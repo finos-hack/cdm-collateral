@@ -1937,3 +1937,13 @@ excluded.
 | task-linkedin-post-2026-11-29 | 185d395c281523c6e65ff7fbbcad568ec036b599 | docs/announcements/linkedin/post_2026-11-29/images/CAPTURE.md | 2026-11-28T10:48:39Z |
 | task-linkedin-post-2026-11-29 | 185d395c281523c6e65ff7fbbcad568ec036b599 | docs/announcements/linkedin/post_2026-11-29/images/cover.html | 2026-11-28T10:48:39Z |
 | task-linkedin-post-2026-11-29 | 185d395c281523c6e65ff7fbbcad568ec036b599 | docs/announcements/linkedin/post_2026-11-29/images/cover.png | 2026-11-28T10:48:39Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/analysis/collateral-conceptual-model.md | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/analysis/collateral-flows.md | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/analysis/diagrams/collateral-flow-ccp.svg | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/analysis/diagrams/collateral-flow-csa.svg | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/analysis/diagrams/collateral-flow-repo.svg | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/analysis/diagrams/collateral-flow-seclending.svg | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/analysis/diagrams/collateral-flow-triparty.svg | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/analysis/diagrams/collateral_diagrams.py | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/announcements/linkedin/post_2026-11-29/images/CAPTURE.md | 2026-11-28T11:03:24Z |
+| task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/announcements/linkedin/post_2026-11-29/images/cover.png | 2026-11-28T11:03:24Z |
