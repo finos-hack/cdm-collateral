@@ -1928,3 +1928,8 @@ excluded.
 | task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-11-28T10:30:49Z |
 | task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-11-28T10:30:49Z |
 | task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/post_2026-11-29/images/CAPTURE.md | 2026-11-28T10:30:49Z |
+| task-linkedin-post-2026-11-29 | 46080fc0cc6b0943090ced299d1730b7dfb6103f | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-11-28T10:40:36Z |
+| task-linkedin-post-2026-11-29 | 46080fc0cc6b0943090ced299d1730b7dfb6103f | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-11-28T10:40:36Z |
+| task-linkedin-post-2026-11-29 | 46080fc0cc6b0943090ced299d1730b7dfb6103f | docs/announcements/linkedin/post_2026-11-29/images/CAPTURE.md | 2026-11-28T10:40:36Z |
+| task-linkedin-post-2026-11-29 | 46080fc0cc6b0943090ced299d1730b7dfb6103f | docs/announcements/linkedin/post_2026-11-29/images/graph.png | 2026-11-28T10:40:36Z |
+| task-linkedin-post-2026-11-29 | 46080fc0cc6b0943090ced299d1730b7dfb6103f | docs/presentations/project-narrative.md | 2026-11-28T10:40:36Z |
