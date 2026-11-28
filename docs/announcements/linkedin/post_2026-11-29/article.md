@@ -10,7 +10,8 @@ assets:
   - file: images/cover.png
     alt: Cover image (to be supplied)
   - file: images/graph.png
-    alt: The whole cdm-collateral konspekt graph (to be supplied)
+    source: konspekt view, pop-out graph centered on task-linkedin-post-2026-11-29, depth all (see images/CAPTURE.md)
+    alt: The whole cdm-collateral konspekt graph, 291 entities and 468 edges, centered on the task for this article, with its parent task and the Adoption goal
 ---
 
 <!--
@@ -25,7 +26,7 @@ editor; set the cover with the cover button and insert images by hand.
 The FINOS Common Domain Model (CDM) is the industry's machine-readable model of trades, agreements and lifecycle
 events. It describes collateral agreements and the eligibility of collateral in detail. It has no function, business
 event or primitive instruction that creates or processes a margin call, a response, a dispute, a transfer or a
-balance update. The CDM Collateral Working Group listed "margin call steps, issuance and response" as a workflow area
+balance update. The [CDM Collateral Working Group](https://cdm.finos.org/docs/cdm-collateral-wg/) listed "margin call steps, issuance and response" as a workflow area
 where CDM may help, at its meeting of 30 July 2024
 ([finos/common-domain-model#3030](https://github.com/finos/common-domain-model/issues/3030)).
 
@@ -79,7 +80,7 @@ The rules it ran under:
 As of 28 November the graph holds 9 goals, 140 tasks, 63 architecture decision records, 34 notes (facts, assumptions
 and constraints), 31 artifacts, 468 edges, 1,664 recorded transitions and 282 verbatim source excerpts.
 
-![The whole cdm-collateral konspekt graph](images/graph.png)
+![The whole cdm-collateral konspekt graph: 291 entities and 468 edges, centered on the task for this article](images/graph.png)
 
 Because of the graph, the project's history can be written from its records. The
 [project narrative](https://github.com/finos-hack/cdm-collateral/blob/main/docs/presentations/project-narrative.md)

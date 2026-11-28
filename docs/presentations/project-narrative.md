@@ -14,8 +14,8 @@ the collateral workflow between two counterparties: margin calls, responses, pro
 default.
 
 The project is run in collaboration with FINOS (section 8). Its first audience is FINOS CDM
-([github.com/finos/common-domain-model](https://github.com/finos/common-domain-model)) and the CDM Collateral Working
-Group, which listed "margin call steps, issuance and response" as a workflow area where CDM may help at its meeting of
+([github.com/finos/common-domain-model](https://github.com/finos/common-domain-model)) and the
+[CDM Collateral Working Group](https://cdm.finos.org/docs/cdm-collateral-wg/), which listed "margin call steps, issuance and response" as a workflow area where CDM may help at its meeting of
 30 July 2024 ([issue #3030](https://github.com/finos/common-domain-model/issues/3030)).
 
 From the first day the repository had a second role. It was set up as an adopter of the konspekt standard, so that
