@@ -1922,3 +1922,9 @@ excluded.
 | task-document-provenance | 998aa5998046fd2b7f16a816b3dc28cce2704548 | docs/analysis/gap-register.md | 2026-11-23T01:22:12Z |
 | task-document-provenance | 998aa5998046fd2b7f16a816b3dc28cce2704548 | docs/gap-register.html | 2026-11-23T01:22:12Z |
 | task-linkedin-post-2026-11-29 | c0459dad2113080230f4eb5ffc9b6dafd540607c | docs/presentations/project-narrative.md | 2026-11-28T10:22:48Z |
+| task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/README.md | 2026-11-28T10:30:49Z |
+| task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/TEMPLATE/post.md | 2026-11-28T10:30:49Z |
+| task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/article_html.py | 2026-11-28T10:30:49Z |
+| task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-11-28T10:30:49Z |
+| task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-11-28T10:30:49Z |
+| task-linkedin-post-2026-11-29 | 68587dcc35fda582cfa4c681b4a5c6183cbbf43a | docs/announcements/linkedin/post_2026-11-29/images/CAPTURE.md | 2026-11-28T10:30:49Z |
