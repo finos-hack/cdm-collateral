@@ -1933,3 +1933,7 @@ excluded.
 | task-linkedin-post-2026-11-29 | 46080fc0cc6b0943090ced299d1730b7dfb6103f | docs/announcements/linkedin/post_2026-11-29/images/CAPTURE.md | 2026-11-28T10:40:36Z |
 | task-linkedin-post-2026-11-29 | 46080fc0cc6b0943090ced299d1730b7dfb6103f | docs/announcements/linkedin/post_2026-11-29/images/graph.png | 2026-11-28T10:40:36Z |
 | task-linkedin-post-2026-11-29 | 46080fc0cc6b0943090ced299d1730b7dfb6103f | docs/presentations/project-narrative.md | 2026-11-28T10:40:36Z |
+| task-linkedin-post-2026-11-29 | 185d395c281523c6e65ff7fbbcad568ec036b599 | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-11-28T10:48:39Z |
+| task-linkedin-post-2026-11-29 | 185d395c281523c6e65ff7fbbcad568ec036b599 | docs/announcements/linkedin/post_2026-11-29/images/CAPTURE.md | 2026-11-28T10:48:39Z |
+| task-linkedin-post-2026-11-29 | 185d395c281523c6e65ff7fbbcad568ec036b599 | docs/announcements/linkedin/post_2026-11-29/images/cover.html | 2026-11-28T10:48:39Z |
+| task-linkedin-post-2026-11-29 | 185d395c281523c6e65ff7fbbcad568ec036b599 | docs/announcements/linkedin/post_2026-11-29/images/cover.png | 2026-11-28T10:48:39Z |
