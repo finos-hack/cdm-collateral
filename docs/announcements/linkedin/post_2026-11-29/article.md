@@ -3,7 +3,7 @@ platform: linkedin
 format: article
 date: 2026-11-29
 url:
-title: "CDM Collateral at FINOS: collateral workflows in CDM on a permissioned ledger, and how the project was recorded"
+title: "CDM Collateral at FINOS: tokenized collateral workflows in CDM on a permissioned ledger, and how the project was recorded"
 cover: images/cover.png
 announces: "the CDM Collateral prototype at FINOS, how konspekt recorded its decisions, and what it has built so far"
 assets:
@@ -20,7 +20,7 @@ LinkedIn Articles do not import Markdown. Open article.html in a browser, copy i
 editor; set the cover with the cover button and insert images by hand.
 -->
 
-# CDM Collateral at FINOS: collateral workflows in CDM on a permissioned ledger, and how the project was recorded
+# CDM Collateral at FINOS: tokenized collateral workflows in CDM on a permissioned ledger, and how the project was recorded
 
 ## The project
 
