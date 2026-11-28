@@ -1921,3 +1921,4 @@ excluded.
 | task-live-suite-modules | bb74017f49cd400074eb3628a9e19abe884bf22a | .github/workflows/e2e-live-stack.yml | 2026-11-23T00:14:32Z |
 | task-document-provenance | 998aa5998046fd2b7f16a816b3dc28cce2704548 | docs/analysis/gap-register.md | 2026-11-23T01:22:12Z |
 | task-document-provenance | 998aa5998046fd2b7f16a816b3dc28cce2704548 | docs/gap-register.html | 2026-11-23T01:22:12Z |
+| task-linkedin-post-2026-11-29 | c0459dad2113080230f4eb5ffc9b6dafd540607c | docs/presentations/project-narrative.md | 2026-11-28T10:22:48Z |
