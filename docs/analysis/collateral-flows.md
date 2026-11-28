@@ -2,7 +2,8 @@
 
 Part of `task-cdm-collateral-other-agreements` (goal `goal-data-cdm-taxonomies-specs`). One flow diagram per
 agreement family, drawn on the same layout as the ISDA CSA model: parties as lanes on the left and right, shared
-objects in the middle. Box colours are the CDM 7.6.0 coverage scores from
+objects in the middle. Box colours are the CDM 7.7.0 coverage scores (scored at 7.6.0; they hold for 7.7.0, per the
+matrices' release note) from
 [`cdm-csa-coverage-matrix.md`](cdm-csa-coverage-matrix.md) and
 [`cdm-other-agreements-coverage-matrix.md`](cdm-other-agreements-coverage-matrix.md): green = executable (score
 3–5), amber = data types only (2), dashed = absent or enum only (0–1), white = not scored.

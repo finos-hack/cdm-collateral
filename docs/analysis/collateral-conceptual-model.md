@@ -1,7 +1,8 @@
 # Collateral management conceptual model — ISDA credit support documents
 
 Part of `task-cdm-current-state-analysis` (goal `goal-data-cdm-taxonomies-specs`). Box colours are the coverage
-scores from [`cdm-csa-coverage-matrix.md`](cdm-csa-coverage-matrix.md) (CDM release 7.6.0, commit `f685b4b`).
+scores from [`cdm-csa-coverage-matrix.md`](cdm-csa-coverage-matrix.md) (scored at CDM release 7.6.0, commit `f685b4b`;
+the scores hold for the base release 7.7.0, per the matrix's release note).
 
 ![Collateral management conceptual model](diagrams/collateral-flow-csa.svg)
 

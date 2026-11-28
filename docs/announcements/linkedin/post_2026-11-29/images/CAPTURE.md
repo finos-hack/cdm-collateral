@@ -1,8 +1,8 @@
 # Images for the 2026-11-29 article
 
 - `cover.png`: the cover, 1920 x 1080. A collage of the five collateral flow diagrams in `docs/analysis/diagrams/`
-  (CSA, repo, securities lending, triparty, CCP; drawn 2026-10-16 by `collateral_diagrams.py`, with CDM 7.6.0 coverage
-  colours) and a title tile, laid out by `cover.html` in this directory (project owner's request, 2026-11-28).
+  (CSA, repo, securities lending, triparty, CCP; drawn 2026-10-16 by `collateral_diagrams.py`, with CDM coverage colours,
+  relabelled to CDM 7.7.0 on 2026-11-28) and a title tile, laid out by `cover.html` in this directory (project owner's request, 2026-11-28).
   Rendered with Edge headless, from this directory:
 
   ```

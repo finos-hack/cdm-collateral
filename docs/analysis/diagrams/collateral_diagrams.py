@@ -1,7 +1,8 @@
 """Collateral management flow diagrams, one per agreement family.
 
 Each model below lists lanes (parties), groups, boxes and arrows on a fixed
-coordinate grid. Box classes carry the CDM 7.6.0 coverage score from the
+coordinate grid. Box classes carry the CDM 7.7.0 coverage score (scored at 7.6.0;
+the 7.7.0 release note in the coverage matrices: the scores hold) from the
 coverage matrices in docs/analysis:
   logic = score 3-5 (functions, events or samples), types = 2 (data types only),
   none = 0-1 (absent or enum only), ctx = not scored.
@@ -65,7 +66,7 @@ def render(m, themed):
             cy += lh_s
             o.append(f'<text x="{x+w/2}" y="{cy-2}" text-anchor="middle" ' + st('bs', 'font-size="10.5" fill="#3d444d"') + f'>{e(t)}</text>')
     ly = m['legend_y']
-    o.append(f'<text x="260" y="{ly}" {grpt}>CDM 7.6.0 COVERAGE</text>')
+    o.append(f'<text x="260" y="{ly}" {grpt}>CDM 7.7.0 COVERAGE</text>')
     items = m.get('legend', LEGEND_DEFAULT)
     for (cls, t), x in zip(items, m.get('legend_x', LEGEND_X_DEFAULT)):
         f, s, da = FILLS[cls]
@@ -86,7 +87,7 @@ MODELS = {}
 # ---------------------------------------------------------------- ISDA CSA
 MODELS['csa'] = dict(
     size=(1240, 920),
-    aria='Conceptual model of bilateral collateral management under an ISDA credit support document: agreements set the terms, trades are netted into an exposure, the exposure becomes a delivery or return amount, the secured party issues a margin call, the pledgor responds, agreed amounts are posted into a collateral account, and the collateral balance feeds the next calculation. Boxes are coloured by how far CDM 7.6.0 models each element.',
+    aria='Conceptual model of bilateral collateral management under an ISDA credit support document: agreements set the terms, trades are netted into an exposure, the exposure becomes a delivery or return amount, the secured party issues a margin call, the pledgor responds, agreed amounts are posted into a collateral account, and the collateral balance feeds the next calculation. Boxes are coloured by how far CDM 7.7.0 models each element.',
     lanes=lanes2('Pledgor', 'posts collateral', 'Secured party', 'calls for collateral'),
     groups=[(260, 52, 705, 100, 'AGREEMENTS · signed by both parties', 'top'),
             (260, 190, 705, 112, 'CALCULATION · each valuation date · by the calculation agent', 'bottom')],
@@ -141,7 +142,7 @@ MODELS['csa'] = dict(
 # ---------------------------------------------------------------- Repo (GMRA)
 MODELS['repo'] = dict(
     size=(1240, 1010),
-    aria='Repo under the ICMA GMRA: the seller delivers securities against the purchase price and later pays the repurchase price for equivalent securities. Margin is maintained on the net exposure across all transactions, by margin transfers or by repricing or adjusting single transactions. Boxes are coloured by how far CDM 7.6.0 models each element.',
+    aria='Repo under the ICMA GMRA: the seller delivers securities against the purchase price and later pays the repurchase price for equivalent securities. Margin is maintained on the net exposure across all transactions, by margin transfers or by repricing or adjusting single transactions. Boxes are coloured by how far CDM 7.7.0 models each element.',
     lanes=lanes2('Seller', 'delivers securities, borrows cash', 'Buyer', 'pays cash, holds securities', h=895),
     groups=[(260, 52, 705, 100, 'AGREEMENT · signed by both parties', 'top'),
             (260, 190, 705, 112, 'TRANSACTION · per repo trade', 'top')],
@@ -199,7 +200,7 @@ MODELS['repo'] = dict(
 # ---------------------------------------------------------------- Securities lending (GMSLA)
 MODELS['seclending'] = dict(
     size=(1240, 1270),
-    aria='Securities lending under the ISLA GMSLA: the lender delivers securities and the borrower posts collateral worth the loan value times the margin. The loan is marked to market daily, the borrower pays a fee or receives a rebate on cash collateral, manufactured payments pass income back to the lender, and on return or recall the securities and collateral go back. Boxes are coloured by how far CDM 7.6.0 models each element.',
+    aria='Securities lending under the ISLA GMSLA: the lender delivers securities and the borrower posts collateral worth the loan value times the margin. The loan is marked to market daily, the borrower pays a fee or receives a rebate on cash collateral, manufactured payments pass income back to the lender, and on return or recall the securities and collateral go back. Boxes are coloured by how far CDM 7.7.0 models each element.',
     lanes=lanes2('Lender', 'lends securities, holds collateral', 'Borrower', 'borrows securities, posts collateral', h=1155),
     groups=[(260, 52, 705, 100, 'AGREEMENT · signed by both parties', 'top'),
             (260, 190, 705, 112, 'LOAN · per transaction', 'bottom')],
@@ -267,7 +268,7 @@ MODELS['seclending'] = dict(
 # ---------------------------------------------------------------- Triparty
 MODELS['triparty'] = dict(
     size=(1240, 960),
-    aria='Triparty collateral management: the collateral giver and receiver agree the exposure amount and instruct the triparty agent, which matches the instructions, selects eligible assets from the giver inventory under the collateral profile, settles them on its own books, revalues daily and re-allocates, handles substitutions and reports positions to both parties. Boxes are coloured by how far CDM 7.6.0 models each element.',
+    aria='Triparty collateral management: the collateral giver and receiver agree the exposure amount and instruct the triparty agent, which matches the instructions, selects eligible assets from the giver inventory under the collateral profile, settles them on its own books, revalues daily and re-allocates, handles substitutions and reports positions to both parties. Boxes are coloured by how far CDM 7.7.0 models each element.',
     lanes=[(20, 20, 210, 820, 'Collateral giver', 'e.g. repo seller'),
            (470, 170, 280, 670, 'Triparty agent', 'values, allocates, settles'),
            (990, 20, 210, 820, 'Collateral receiver', 'e.g. repo buyer')],
@@ -315,7 +316,7 @@ MODELS['triparty'] = dict(
 # ---------------------------------------------------------------- CCP margin
 MODELS['ccp'] = dict(
     size=(1240, 940),
-    aria='Cleared margin at a central counterparty: cleared trades are held as positions in house and client accounts; the CCP computes initial margin with its own model and variation margin from settlement prices and issues a margin call that is not negotiated; the clearing member pays into segregated margin accounts and calls margin from its clients; the CCP pays interest on cash margin and runs default management and porting. Boxes are coloured by how far CDM 7.6.0 models each element.',
+    aria='Cleared margin at a central counterparty: cleared trades are held as positions in house and client accounts; the CCP computes initial margin with its own model and variation margin from settlement prices and issues a margin call that is not negotiated; the clearing member pays into segregated margin accounts and calls margin from its clients; the CCP pays interest on cash margin and runs default management and porting. Boxes are coloured by how far CDM 7.7.0 models each element.',
     lanes=lanes2('Clearing member', 'and its clients', 'CCP', 'central counterparty', h=810),
     groups=[(260, 52, 705, 100, 'AGREEMENTS', 'top'),
             (260, 190, 705, 112, 'CALCULATION · daily and intraday · by the CCP', 'bottom')],
