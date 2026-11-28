@@ -1,6 +1,6 @@
 # CDM Collateral: how the project developed
 
-This document tells the history of the project from 14 October to 22 November 2026. It is written from the konspekt
+This document tells the history of the project from 14 October to 28 November 2026. It is written from the konspekt
 graph in `../../.konspekt/instance` (goals, tasks, decision records, notes, artifacts and the transitions log). Every claim
 can be traced to a record there; record IDs are given in brackets where a reader may want to follow one up. The
 records hold the detail and remain authoritative. This document gives the order of events and the reasons behind them.
@@ -12,6 +12,11 @@ in collateral management flows". The FINOS Common Domain Model (CDM) is the indu
 trades, agreements and lifecycle events, written in the Rune DSL. The project's question was whether CDM can carry
 the collateral workflow between two counterparties: margin calls, responses, proposals, settlement, return and
 default.
+
+The project is run in collaboration with FINOS (section 8). Its first audience is FINOS CDM
+([github.com/finos/common-domain-model](https://github.com/finos/common-domain-model)) and the
+[CDM Collateral Working Group](https://cdm.finos.org/docs/cdm-collateral-wg/), which listed "margin call steps, issuance and response" as a workflow area where CDM may help at its meeting of
+30 July 2024 ([issue #3030](https://github.com/finos/common-domain-model/issues/3030)).
 
 From the first day the repository had a second role. It was set up as an adopter of the konspekt standard, so that
 the project's goals, decisions and findings are recorded as a graph next to the code, and problems with the konspekt
@@ -73,7 +78,12 @@ line) were collected in one register [`artifact-cdm-defects`]. The data goal was
 The second analysis asked where blockchain and smart contracts apply to CDM-based collateral management
 [`task-blockchain-smart-contracts-applicability`]. It drew on seven reference documents from ISDA, the Global Digital
 Finance (GDF) and ISDA sandbox, and the Intelligence Economy Institute, later extended with DTCC's tokenization fact
-sheet [`artifact-blockchain-applicability`]. Two facts from it determined the ledger choices:
+sheet [`artifact-blockchain-applicability`]. The documents, with links, are listed in
+[`../analysis/references.md`](../analysis/references.md); among them are ISDA's *Assessing Tokenized Money Market Funds
+as Eligible Collateral Under the ISDA CSA* (October 2026), GDF and ISDA's *Unlocking Capital with U.S. Tokenized Money
+Market Funds for Collateral Mobility* (July 2026), ISDA's *Digital Assets and Derivatives: Where Next*, the ISDA and
+Tokenovate taskforce on a smart contract framework within CDM (October 2025), and the Intelligence Economy Institute's
+*Digital Assets Have Standards*. Two facts from it determined the ledger choices:
 
 - ISDA's documents do not prescribe a ledger. The GDF/ISDA sandbox settled margin calls across Ethereum, Hedera and
   Besu, and used CDM to define the agreement terms so that margin calls fed directly into ledger actions.
@@ -436,25 +446,81 @@ Claim), but nothing read it: a mined transfer counted as complete for every asse
 
 The state of `main` after PR #92 is summarised in [`../releases/v0.2-demo.md`](../releases/v0.2-demo.md).
 
-## 15. Where the project stands
+## 15. After v0.2-demo (22 to 28 November)
 
-As of 22 November 2026:
+- **The CALM model** gained the three contracts added since October: CCP clearing, the record keeper register and the
+  provenance anchors, with their relationships; `calm validate --strict` reports no errors (PR #95)
+  [`task-calm-model-contracts`].
+- **Unit tests for the collateral service.** The service had no unit tests of its own and was exercised only by the
+  live specs. It now has 34 JUnit test classes; `mvn test` runs 204 tests. Its HTTP routes are still tested by the live
+  specs only [`task-collateral-service-unit-tests`].
+- **The live suite split into modules.** The 57 live specs were one file of about 5,000 lines and a full run took about
+  40 minutes; the project owner said that was too long. They are now six modules (CSA, repo trade, repo events, GMSLA,
+  triparty, CCP), each run by its own CI job on its own stack. The measured run on 23 November passed all 57 specs in
+  14.5 minutes of wall-clock time; the six jobs use about 64 runner minutes, against about 45 for the single job, and
+  the workflow stays on demand (PR #97) [`task-live-suite-modules`].
+- **Document provenance** was resolved on 22 November: its done-when, the path check for the tUST pilot, holds. G41
+  stays partial for the items not built [`task-document-provenance`].
+- **On-chain data protection.** The visibility assumption recorded on 16 October named margin call amounts, states and
+  pledges. The contracts now emit counterparty addresses and values in clear, including CCP margin statements and
+  member defaults, and each participant runs a validator that holds the full chain state. An investigation of the
+  options was opened on 22 November; it is proposed [`investigation-onchain-data-protection`].
+- **Publication.** On 28 November the project owner added a task for LinkedIn posts under *Adoption*, the first an
+  article for 29 November [`task-linkedin-posts`, `task-linkedin-post-2026-11-29`].
+
+## 16. Where the project stands
+
+As of 28 November 2026:
 
 - **Built and running:** four Besu validators and the CCP's node, eleven Solidity contracts, a ledger gateway per participant (BANK-A, BANK-B, the triparty agent BANK-T, the CCP
   BANK-C and the market operator), a collateral service for each of the four banks, an oracle service that
   also acts as the tMMF transfer agent, a content-addressed CDM payload store and a React console. All 47 workflows of
-  the workflow map, in five agreement families, are built; the live suite of 57 specs passed locally on a reset chain
-  on 22 November.
-- **CDM extension:** every flow's CDM work in Rune on CDM 7.7.0, built with CDM's Java toolchain, with 332 tests.
+  the workflow map, in five agreement families, are built; the live suite of 57 specs, in six modules, passed in CI on
+  23 November.
+- **CDM extension:** every flow's CDM work in Rune on CDM 7.7.0, built with CDM's Java toolchain, with 332 tests; the
+  collateral service has 204 unit tests.
 - **Analysis:** coverage matrices for five agreement families, standards and taxonomy inventories, 41 gaps (21 closed,
   8 partial) and 30 defects, 16 of them fixed in `cdm-ext`; 229 questions for SMEs in 40 topics, each with the interim
   decision the prototype uses.
 
 Open work: document provenance beyond the built cases, a second ledger to test that token identity is ledger-neutral
-[`task-second-ledger-token-identity`], on-chain privacy (designed, not built), cost optimisation of allocation, the
-1 s block period, and every SME question.
+[`task-second-ledger-token-identity`], on-chain privacy and the protection of on-chain data (designed and under
+investigation, not built), cost optimisation of allocation, the 1 s block period, and every SME question.
 
-## 16. Patterns in how decisions were made
+The demo, the SME questions and the gap register are published at [`../index.html`](../index.html).
+
+## 17. How konspekt was used
+
+konspekt ([github.com/finos-labs/konspekt](https://github.com/finos-labs/konspekt)) is a standard for keeping a
+project's goals, decisions and findings as a typed graph in the repository, next to the code. This repository adopted
+it on 14 October [`goal-test-konspekt-adoption`], with the engineer persona, which adds architecture records (ASRs and
+ADRs) and records of executed commands. This narrative is written from that graph.
+
+The working rules, as this repository ran them:
+
+- **Every conversation is bound to an entity.** A session starts by reading the graph and binding to a goal, task or
+  investigation, so every later record names the entity it belongs to.
+- **The agent proposes, the human accepts.** The agent writes what it finds or suggests as `review: proposed`; only a
+  human acceptance, kept verbatim as a source excerpt, makes a record `accepted`. Every review and status change is a
+  row in the transitions log with its timestamp and source.
+- **Every commit is bound to the graph.** Each commit that changes code or documents has a row in the changed-code log
+  naming its entity, and a binding audit checks this before each push and in CI.
+- **Sessions hand over through checkpoints.** A checkpoint records the binding and the open items, so work moved
+  between the Claude Code CLI on the project owner's machine and Claude Code cloud sessions without depending on
+  either tool's memory [`nw-konspekt-cross-mode-portability`].
+
+As of 28 November the graph holds 9 goals, 140 tasks, 4 investigations, 8 concepts (ASRs), 63 ADRs among 65
+waypoints, 34 notes (facts, assumptions and constraints), 31 artifacts, 468 edges, 1,664 transitions, 282 source
+excerpts, 406 command records, 12 checkpoints and 1,908 changed-code rows. Six entities are still proposed; the rest
+were accepted by the project owner.
+
+The adoption ran in both directions. Problems found while using the konspekt kit were recorded as tasks and reported
+to konspekt: the agent fleet [`task-adopt-agent-fleet`], checkpoint and resume [`task-konspekt-checkpoint-adoption`],
+portability between Claude modes on konspekt's index page [`task-konspekt-index-cross-mode-portability`], the
+re-seeding to `ni:///sha-256` references [`task-konspekt-re-seeding`], and two fixes to the review-unit tool
+[`task-konspekt-kit-refresh-rest-fallback`, `task-konspekt-review-units-graphql-error`].
+
+## 18. Patterns in how decisions were made
 
 Four patterns recur across the records.
 
