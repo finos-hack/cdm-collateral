@@ -8,7 +8,8 @@ cover: images/cover.png
 announces: "the CDM Collateral prototype at FINOS, how konspekt recorded its decisions, and what it has built so far"
 assets:
   - file: images/cover.png
-    alt: Cover image (to be supplied)
+    source: docs/announcements/linkedin/post_2026-11-29/images/cover.html (the five diagrams of docs/analysis/diagrams/)
+    alt: Collage of the five collateral flow diagrams (ISDA CSA margin, repo under the GMRA, securities lending under the GMSLA, triparty, CCP margin) with the title CDM Collateral at FINOS
   - file: images/graph.png
     source: konspekt view, pop-out graph centered on task-linkedin-post-2026-11-29, depth all (see images/CAPTURE.md)
     alt: The whole cdm-collateral konspekt graph, 291 entities and 468 edges, centered on the task for this article, with its parent task and the Adoption goal
