@@ -5,17 +5,21 @@
   PASTE-READY COPY of article.md for LinkedIn's Article editor. Generated from article.md; edit that file and
   regenerate this one.
   1. Open this file in a browser. 2. Select all, copy. 3. In LinkedIn "Write article", paste into the body; move the
-  <h1> into the title field. 4. Set the cover to images/cover.png with the cover button, and insert each marked image by hand
-  (pasted images are stripped). Check the formatting after pasting.
+  <h1> into the title field. 4. Set the cover to images/cover.png with the cover button, and insert each image at its marker
+  by hand (LinkedIn strips pasted images); delete the marker lines. Check the formatting after pasting.
 -->
 <style>
   body{max-width:720px;margin:2rem auto;padding:0 1rem;font:17px/1.6 Georgia,serif;color:#1a1a1a}
   h1{font-size:2rem;line-height:1.2}
   h2{font-size:1.35rem;margin-top:2rem}
+  figure{margin:1.5rem 0}
+  figure img{width:100%;border:1px solid #ddd}
+  figcaption{font:14px/1.4 system-ui,sans-serif;color:#666;margin-top:.4rem}
   .marker{font:13px/1.4 system-ui,sans-serif;color:#a00}
   code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#f4f4f4;padding:.1em .3em;border-radius:3px}
 </style>
 
+<figure><img src="images/cover.png" alt="Cover"></figure>
 <p class="marker">[COVER images/cover.png: set as the article cover with LinkedIn's cover button]</p>
 <h1>CDM Collateral at FINOS: tokenized collateral workflows in CDM on a permissioned ledger, and how the project was recorded</h1>
 <h2>The project</h2>
@@ -66,7 +70,8 @@ result is a gap register; every extension built later points back to a gap, and 
 </ul>
 <p>As of 28 November the graph holds 9 goals, 140 tasks, 63 architecture decision records, 34 notes (facts, assumptions
 and constraints), 31 artifacts, 468 edges, 1,664 recorded transitions and 282 verbatim source excerpts.</p>
-<p class="marker">[IMAGE images/graph.png: The whole cdm-collateral konspekt graph: 291 entities and 468 edges, centered on the task for this article. Insert in the editor here]</p>
+<figure><img src="images/graph.png" alt="The whole cdm-collateral konspekt graph: 291 entities and 468 edges, centered on the task for this article"><figcaption>The whole cdm-collateral konspekt graph: 291 entities and 468 edges, centered on the task for this article</figcaption></figure>
+<p class="marker">[IMAGE images/graph.png: LinkedIn drops pasted images; insert it here with the image button]</p>
 <p>Because of the graph, the project's history can be written from its records. The
 <a href="https://github.com/finos-hack/cdm-collateral/blob/main/docs/presentations/project-narrative.md">project narrative</a>
 tells the story from 14 October to 28 November with a record ID for each claim, including the decisions that were
