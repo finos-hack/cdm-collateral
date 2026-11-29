@@ -64,7 +64,7 @@ result is a gap register; every extension built later points back to a gap, and 
 
 ## How konspekt recorded the project
 
-The CDM Collateral projed has adopted [konspekt](https://github.com/finos-labs/konspekt), early on, primarily testing out its operational constraints:
+The CDM Collateral project has adopted [konspekt](https://github.com/finos-labs/konspekt), early on, primarily testing out its operational constraints:
 
 - **Every conversation is bound to an entity.** A session starts by reading the graph and attaching to a goal, task or
   investigation, so every record it writes names what it belongs to.
