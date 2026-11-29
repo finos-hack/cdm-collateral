@@ -10,7 +10,7 @@ provenance:
   timestamp: 2026-11-28T15:14:42Z
   confidence: 0.8
 createdAt: 2026-11-28T15:14:42Z
-updatedAt: 2026-11-28T15:30:50Z
+updatedAt: 2026-11-29T02:30:58Z
 ```
 # Task: 11/29 post
 
@@ -28,3 +28,6 @@ directory merges into `main`, with no CI run on that merge (project owner, 2026-
 **Progress 2026-11-28:** `docs/presentations/project-narrative.md` brought to 28 November (`c0459da`, on `main`).
 Draft `article.md` and `article.html` written (`68587dc`). Cover and graph images to be supplied by the project
 owner.
+
+**Scheduled 2026-11-28** on LinkedIn by the project owner, with edits made in the LinkedIn editor that are not yet in
+the repository. Draft in PR #98 (branch `post/linkedin-2026-11-29`). Checkpoint `ni:///sha-256;lWFK4yBucipiLIqqjIPbcgCP8_qc8aE-hKhE9qeGBBU`.
