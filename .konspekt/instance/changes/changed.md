@@ -1949,3 +1949,5 @@ excluded.
 | task-linkedin-post-2026-11-29 | f2ce5eee64dc2835aaa8376a6b4e1369b8b62e42 | docs/announcements/linkedin/post_2026-11-29/images/cover.png | 2026-11-28T11:03:24Z |
 | task-linkedin-post-2026-11-29 | 2e4186ccd17c4b010c6e65f6524569bcf22f3ebe | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-11-28T17:10:01Z |
 | task-linkedin-post-2026-11-29 | 2e4186ccd17c4b010c6e65f6524569bcf22f3ebe | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-11-28T17:10:01Z |
+| task-linkedin-post-2026-11-29 | ee3d3e376927139350e0304b2bde803565e6423f | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-11-28T21:20:07Z |
+| task-linkedin-post-2026-11-29 | ee3d3e376927139350e0304b2bde803565e6423f | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-11-28T21:20:07Z |
