@@ -1739,3 +1739,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-onchainprotect-assetcontracts | review |  | proposed | 2026-11-26T15:54:03Z | ni:///sha-256;SYDRQ18EY6stOBOF-Z49guvhPu8phqYgAsOstEpN9LI |  |
 | noteworthy:nw-decision-asset-level-contracts | review |  | proposed | 2026-12-03T02:53:40Z | ni:///sha-256;RQnCAszUkzSeYrNzEawF3a1vRnYuxTU6e-KQwTK0p7o |  |
 | edge:e-note-onchainprotect-assetcontractsdec | review |  | proposed | 2026-12-03T02:53:40Z | ni:///sha-256;RQnCAszUkzSeYrNzEawF3a1vRnYuxTU6e-KQwTK0p7o |  |
+| noteworthy:nw-decision-uniform-protocol-parameters | review |  | proposed | 2026-12-03T13:10:15Z | ni:///sha-256;ujI0WW6GcF_hKChUc_iUUD9cALlipA2DvGO2DfRB2us |  |
+| edge:e-note-onchainprotect-uniformparams | review |  | proposed | 2026-12-03T13:10:15Z | ni:///sha-256;ujI0WW6GcF_hKChUc_iUUD9cALlipA2DvGO2DfRB2us |  |
