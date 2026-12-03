@@ -508,3 +508,7 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-onchainprotect-assetcontracts | notes | node:investigation-onchain-data-protection | noteworthy:nw-proposal-asset-level-contracts |  | proposed |
 | e-note-onchainprotect-assetcontractsdec | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-asset-level-contracts |  | proposed |
 | e-note-onchainprotect-uniformparams | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-uniform-protocol-parameters |  | proposed |
+| e-note-onchainprotect-fullvis | notes | node:investigation-onchain-data-protection | noteworthy:nw-assumption-prototype-full-visibility |  | proposed |
+| e-sup-fullvis-besuvisibility | supersedes | noteworthy:nw-assumption-prototype-full-visibility | noteworthy:nw-assumption-besu-visibility |  | proposed |
+| e-note-onchainprotect-metaexp | notes | node:investigation-onchain-data-protection | noteworthy:nw-assumption-design-metadata-exposure |  | proposed |
+| e-sup-metaexp-besuvisibility | supersedes | noteworthy:nw-assumption-design-metadata-exposure | noteworthy:nw-assumption-besu-visibility |  | proposed |

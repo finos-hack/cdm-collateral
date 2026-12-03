@@ -1730,3 +1730,11 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-onchainprotect-assetcontractsdec | review |  | proposed | 2026-12-03T02:53:40Z | ni:///sha-256;RQnCAszUkzSeYrNzEawF3a1vRnYuxTU6e-KQwTK0p7o |  |
 | noteworthy:nw-decision-uniform-protocol-parameters | review |  | proposed | 2026-12-03T13:10:15Z | ni:///sha-256;ujI0WW6GcF_hKChUc_iUUD9cALlipA2DvGO2DfRB2us |  |
 | edge:e-note-onchainprotect-uniformparams | review |  | proposed | 2026-12-03T13:10:15Z | ni:///sha-256;ujI0WW6GcF_hKChUc_iUUD9cALlipA2DvGO2DfRB2us |  |
+| noteworthy:nw-assumption-prototype-full-visibility | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
+| noteworthy:nw-assumption-prototype-full-visibility | status |  | validated | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
+| edge:e-note-onchainprotect-fullvis | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
+| edge:e-sup-fullvis-besuvisibility | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
+| noteworthy:nw-assumption-design-metadata-exposure | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
+| noteworthy:nw-assumption-design-metadata-exposure | status |  | unvalidated | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
+| edge:e-note-onchainprotect-metaexp | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
+| edge:e-sup-metaexp-besuvisibility | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
