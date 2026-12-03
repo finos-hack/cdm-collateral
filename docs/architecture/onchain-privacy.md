@@ -34,6 +34,12 @@ Every participant in the prototype runs its own QBFT validator node (`architectu
 row; Observed). Every participant therefore holds the full chain state. The contracts put counterparty addresses,
 amounts and credit events on that chain in clear.
 
+The project's earlier assumption that every participant may see on-chain margin data (konspekt id:
+`nw-assumption-besu-visibility`) is superseded by two records (owner, 2026-12-03): every contract below is fully
+visible in the current prototype, acceptable for test data until each flow moves to encrypted streams (konspekt id:
+`nw-assumption-prototype-full-visibility`); and the metadata of section 10 stays visible to every participant under
+this design (konspekt id: `nw-assumption-design-metadata-exposure`).
+
 Leak inventory (Observed, `contracts/contracts/*.sol`, event signatures):
 
 | Contract | What a non-party reads today |
@@ -1086,8 +1092,7 @@ deadlines are enforced on-chain. Parked by the owner on 2026-11-24 as an open de
 
 ### 14.2 Decisions still open
 
-1. **Visibility assumption** (konspekt id: `nw-assumption-besu-visibility`). Update it to cover all contracts in section 1, or supersede it.
-2. **Requirements.** Accept, change or remove each of R11 to R19 in section 2.2.
+1. **Requirements.** Accept, change or remove each of R11 to R19 in section 2.2.
 
 ### 14.3 Network rulebook items
 
