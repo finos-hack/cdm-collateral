@@ -569,8 +569,9 @@ Rules:
 - **One step at a time per stream.** The contract accepts the next sequence number only after the previous step is
   Final or Voided. If two members submit the same sequence number, the first ordered is accepted and the other is
   rejected and retried.
-- **Deadlines.** The acknowledgement deadline is a number of blocks set in the opening envelope. An unresponsive
-  member stalls only the streams it belongs to (R15).
+- **Deadlines.** The acknowledgement deadline is one network-wide number of blocks, held by the envelope log
+  contract and set in the network rulebook (section 14.3). No stream carries its own value (section 10.1). An
+  unresponsive member stalls only the streams it belongs to (R15).
 
 What enforces what:
 
@@ -903,8 +904,8 @@ How each step type is identified, with the attribute that gives it away:
 |---|---|---|
 | **Pledge (encumbrance)** | A non-empty `nullifier` field; a non-empty `proof` field; the `holderInventoryCommitment` the proof is checked against; the `NullifierInserted` event; higher gas used | The contract compares `nullifier` with the stored nullifier set: a lookup needs the value itself. The verifier contract computes on the proof and its public inputs (nullifier, inventory commitment, envelope hash); a pairing check cannot run on ciphertext. The nullifier reveals nothing about the lot; its presence reveals that a pledge happened. |
 | **Rejection by a member** | The `reject` function selector; the `StepContested` event; the stream's stored step state changes from `Recorded` to `Contested` | The contract decides finality: it marks a step `Final` only when it holds an acknowledgement from every other member. To do that it must tell an acknowledgement from a rejection. If both were indistinguishable ciphertext, finality would have to be decided off-chain. |
-| **Timeout** | The `StepTimedOut` event; stored step state `TimedOut`; the block number at which the deadline passed, compared with `ackDeadlineBlocks` from the opening envelope | The deadline is enforced by comparing the current block number with the stored deadline. Both are needed in clear for the comparison, and the result changes stored state so that the stream can move to a ruling and other deals are not blocked (R15). |
-| **Ruling** | The `submitRuling` function selector; a signature that verifies against `arbitratorKey`, the public key named in the opening envelope; the `StepRuled` event; step state changes from `Contested` or `TimedOut` to `Final` or `Voided` | The contract accepts a ruling only from the named arbitrator, so it must verify the signature against that public key. The key is public by nature, and the same key appears across every stream that names that arbitrator. |
+| **Timeout** | The `StepTimedOut` event; stored step state `TimedOut`; the block number at which the deadline passed, compared with the network-wide `ackDeadlineBlocks` held by the contract | The deadline is enforced by comparing the current block number with the stored deadline. Both are needed in clear for the comparison, and the result changes stored state so that the stream can move to a ruling and other deals are not blocked (R15). |
+| **Ruling** | The `submitRuling` function selector; a signature that verifies against `arbitratorKey`, the network's single arbitrator public key held by the contract; the `StepRuled` event; step state changes from `Contested` or `TimedOut` to `Final` or `Voided` | The contract accepts a ruling only from the arbitrator, so it must verify the signature against that public key. The key is public by nature; it is the same for every stream, so it does not tell streams apart. |
 | **Member change** | A closing envelope that ends a stream (`StreamClosed` event), followed by an opening envelope of a new stream | The contract must stop accepting steps on the closed stream. The link between old and new stream is not on-chain, but the timing of a close and an open is. |
 
 What remains hidden in every case: the parties, the amounts and assets, which lot was pledged, why a member rejected,
@@ -918,6 +919,17 @@ Measures that reduce the exposure, none in the baseline:
 | One entry function for envelopes, acknowledgements and rejections, with the type inside the ciphertext | The selector difference | The contract can no longer decide finality or contested state; that moves to the members, and the visible record no longer shows whether a step is final |
 | Uniform event names | The event difference | Same consequence as above for any event the contract must act on |
 | Arbitrator submits through one-time accounts | Which account submitted the ruling | None on-chain, but the state change from `Contested` to `Final` or `Voided` still shows |
+
+**Privacy constraints on protocol parameters** (owner, 2026-12-03; konspekt id:
+`nw-decision-uniform-protocol-parameters`). Any parameter the contract reads in clear must be the same for every
+stream, or it tells streams apart:
+
+- **One acknowledgement deadline for the whole network.** The contract holds a single `ackDeadlineBlocks`. A value
+  per flow or per step type would show what kind of deal a stream is.
+- **One arbitrator key for the whole network.** A key per deal or per counterparty pair would let an observer group
+  streams by key.
+
+The values themselves are rulebook items (section 14.3).
 
 ### 10.2 Submission path
 
@@ -988,7 +1000,7 @@ sequenceDiagram
   M->>X: Epoch keys for the disputed business days, regenerated in the member HSM
   X->>C: Read the stream in chain order
   X->>X: Decrypt and replay with the registered logic build
-  X->>C: Ruling envelope, signed with the arbitrator key named at opening
+  X->>C: Ruling envelope, signed with the network's arbitrator key
 ```
 
 - One member can prove a deal's content alone. The chain fixes order and content, so two members cannot present
@@ -1074,10 +1086,21 @@ deadlines are enforced on-chain. Parked by the owner on 2026-11-24 as an open de
 
 ### 14.2 Decisions still open
 
-1. **Acknowledgement deadline** per flow, and the arbitrator named at opening.
-2. **Validator set.** The number of validators and which institution runs the validator that is party to no deal.
-3. **Visibility assumption** (konspekt id: `nw-assumption-besu-visibility`). Update it to cover all contracts in section 1, or supersede it.
-4. **Requirements.** Accept, change or remove each of R11 to R19 in section 2.2.
+1. **Visibility assumption** (konspekt id: `nw-assumption-besu-visibility`). Update it to cover all contracts in section 1, or supersede it.
+2. **Requirements.** Accept, change or remove each of R11 to R19 in section 2.2.
+
+### 14.3 Network rulebook items
+
+Moved out of this design by the owner on 2026-12-03 (konspekt id: `nw-decision-uniform-protocol-parameters`). They
+are operating rules of the network. The design constrains them only as stated.
+
+1. **Acknowledgement deadline value.** One value for the network (section 10.1).
+2. **TimedOut handling.** Late acceptance or voiding by ruling, as in the state diagram in section 7.
+3. **Arbitrator.** Who holds the single network arbitrator key (section 10.1); the market operator in the prototype is
+   a candidate.
+4. **Validator set.** The number of validators and who runs them. The design needs at least one validator that is
+   party to no deal (R4).
+5. **Logic build upgrades.** The activation procedure for new builds (section 8.1).
 
 ## 15. Sources
 
