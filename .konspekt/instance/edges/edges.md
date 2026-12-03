@@ -507,3 +507,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-onchainprotect-holdernode | notes | node:investigation-onchain-data-protection | noteworthy:nw-proposal-holder-node-contract-im |  | proposed |
 | e-note-onchainprotect-assetcontracts | notes | node:investigation-onchain-data-protection | noteworthy:nw-proposal-asset-level-contracts |  | proposed |
 | e-note-onchainprotect-assetcontractsdec | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-asset-level-contracts |  | proposed |
+| e-note-onchainprotect-uniformparams | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-uniform-protocol-parameters |  | proposed |
