@@ -758,8 +758,8 @@ nullifiers for one lot unless another party commits the lot to its nullifier, an
 
 ### 9.6 Asset-level contracts
 
-Proposed by the maintainer, not yet decided (section 14.2, item 1; konspekt id:
-`nw-proposal-asset-level-contracts`).
+Proposed by the maintainer and agreed by the project owner on 2026-12-02 (konspekt ids:
+`nw-proposal-asset-level-contracts`, `nw-decision-asset-level-contracts`).
 
 What each contract exposes today (Observed, `contracts/contracts/*.sol`, `contracts/scripts/deploy.ts`):
 
@@ -780,6 +780,23 @@ Proposed design:
 | `ProvenanceAnchors` | **Unchanged.** Issuance, terms, custody arrangements, constitution and valuation describe the asset and are public in the real market too. The anchoring account is the issuer or record keeper, whose identity is public. Rule: a document about one holder's position, or one deal, goes in that deal's stream, never in this contract. |
 | `RecordKeeperRegister` | **Retired.** The record keeper of a Registered or Claim asset is the holder of record for that asset. It keeps the register (its books), publishes the inventory commitment and derives the nullifiers. It is a member of every deal that moves its asset. Its confirmation is an envelope it submits into the deal stream, carrying its own register reference in the encrypted body. Rules REG-1, REG-2 and REG-4 become deal logic: the transfer or enforcement step completes only on a Final confirmation envelope. The record keeper's acknowledgement does not do this job: an acknowledgement says that its replay matched, while the confirmation says that its register has been updated (section 7). |
 
+How the omnibus model works, with holder node H and its clients Bank A and Bank B:
+
+| Event | On-chain | H's books |
+|---|---|---|
+| tUST minted into custody | H's account +100 | A: lot L1, 100 tUST |
+| A pledges 60 to deal X with B (initial margin) | Nothing | L1 split into L2 (60, pledged to X) and L3 (40, free) |
+| A pays variation margin of 40 to B by title transfer | Nothing | L3 retired; L4 (40) issued to B |
+| Default; B enforces on L2 | Nothing | L2 retired; L5 (60) issued to B |
+| B moves 50 to its account at another holder G | H's account −50, G's account +50 | B's lots reduced by 50 |
+
+The holder's books are off-chain, and two things fix them on-chain: the daily inventory commitment, which stops the
+holder presenting different books for a past day, and the deal streams, where every book entry from a deal step
+matches a Final envelope that the deal's members replayed.
+
+`CollateralControl` stops holding tokens. Its rules (pledge only accepted assets, release against an agreed return,
+enforce after default) become deal logic that the members, including the holder, replay.
+
 Holder of record by asset type, which follows from this:
 
 | Asset type | Holder of record | Books kept by |
@@ -797,6 +814,11 @@ What this costs:
   several custodians shows the holder-to-holder flows.
 - **The holder learns every movement of its clients' assets.** That is what a custodian knows today, and it is a
   member of those deals under R1.
+- **Initial margin segregation is a legal question for production.** The uncleared margin rules require initial
+  margin to be segregated and protected if the custodian becomes insolvent, usually through an account per
+  pledgor and secured party at the custodian. In this model that segregation is in the holder's books, inside one
+  on-chain account. Whether that meets the rules needs legal review per jurisdiction before production. The
+  prototype segregates in the holder's books (owner, 2026-12-02).
 
 ### 9.5 Nullifier set growth
 
@@ -997,6 +1019,7 @@ sequenceDiagram
 | Ciphertext is permanent | Data cannot be erased, only made unreadable by destroying keys. Brazil's central bank cited a data-protection conflict when it shut Drex down (press reports) | Keep personal data out of envelopes; legal review per jurisdiction (R17) |
 | Flaw in the encumbrance circuit | A lot could be encumbered twice, or a valid pledge refused | Small fixed circuit; independent review |
 | Holder of record misstates its inventory | Encumbrances of assets that do not exist | Inherent to A1; holder controls and audit |
+| Book segregation of initial margin not accepted by regulators | Omnibus model unusable for initial margin in production | Legal review per jurisdiction before production (section 9.6) |
 | Submission node operator logs origins | It learns which member submitted the transactions it forwarded | Operators party to no deal; rotation among submission nodes; submission kept separate from escrow (section 10.2) |
 | Validator collusion | Reordering or censorship. QBFT tolerates fewer than one third faulty validators | Validator set larger than any deal, with at least one validator that is party to no deal |
 | The project owns the protocol | No vendor support and no outside review by default | Standard primitives; commission a review before production use |
@@ -1051,11 +1074,10 @@ deadlines are enforced on-chain. Parked by the owner on 2026-11-24 as an open de
 
 ### 14.2 Decisions still open
 
-1. **Asset-level contracts.** Accept or change the proposal in section 9.6 for `TokenizedCollateral`, `ProvenanceAnchors` and `RecordKeeperRegister`.
-2. **Acknowledgement deadline** per flow, and the arbitrator named at opening.
-3. **Validator set.** The number of validators and which institution runs the validator that is party to no deal.
-4. **Visibility assumption** (konspekt id: `nw-assumption-besu-visibility`). Update it to cover all contracts in section 1, or supersede it.
-5. **Requirements.** Accept, change or remove each of R11 to R19 in section 2.2.
+1. **Acknowledgement deadline** per flow, and the arbitrator named at opening.
+2. **Validator set.** The number of validators and which institution runs the validator that is party to no deal.
+3. **Visibility assumption** (konspekt id: `nw-assumption-besu-visibility`). Update it to cover all contracts in section 1, or supersede it.
+4. **Requirements.** Accept, change or remove each of R11 to R19 in section 2.2.
 
 ## 15. Sources
 
