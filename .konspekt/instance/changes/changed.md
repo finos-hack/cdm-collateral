@@ -1990,3 +1990,4 @@ excluded.
 | investigation-onchain-data-protection | cbdf95df11cdb23129bc32595ed4498a1917b8e9 | docs/architecture/onchain-privacy.md | 2026-11-26T15:54:03Z |
 | investigation-onchain-data-protection | 68789cfad7d82c1771bf17b93a3b95c8721db8c0 | docs/architecture/onchain-privacy.md | 2026-12-03T02:53:40Z |
 | investigation-onchain-data-protection | 6d631644dd8c94423ec568a2774c5a25fc1c5802 | docs/architecture/onchain-privacy.md | 2026-12-03T13:10:15Z |
+| investigation-onchain-data-protection | 12ed97d36a221dbe25a588960f72112fcdd1bb26 | docs/architecture/onchain-privacy.md | 2026-12-03T13:13:36Z |
