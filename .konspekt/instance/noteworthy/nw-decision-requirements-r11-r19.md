@@ -8,7 +8,7 @@ provenance:
   timestamp: 2026-12-04T00:52:49Z
   confidence: 0.9
 createdAt: 2026-12-04T00:52:49Z
-updatedAt: 2026-12-04T01:05:15Z
+updatedAt: 2026-12-04T01:43:44Z
 ```
 # Decision: the owner's verdicts on the maintainer-proposed requirements R11 to R19
 
@@ -23,3 +23,4 @@ Reviewed one at a time by the project owner, starting 2026-12-03. Text as record
 | R14 Proof by one party | Accepted with revised text (other members; escrow route; admissibility outside scope) | 2026-12-04 |
 | R15 Independence between deals | Accepted with revised text and an added clause on off-chain legal action against bad-faith actors | 2026-12-04 |
 | R16 Change of parties | Accepted with revised text; header carries only the immediately previous stream id, earlier streams traversed recursively | 2026-12-04 |
+| R17 Retention and erasure | Accepted with revised text; members may keep off-chain copies under their own retention policies; post-quantum choice for public-key wrapping goes to the phase 1 specification | 2026-12-04 |
