@@ -29,4 +29,4 @@ To start a post, copy `TEMPLATE/` to `post_YYYY-MM-DD/` and edit.
 
 | Date | Announces | Format | Live URL |
 | --- | --- | --- | --- |
-| 2026-11-29 | The CDM Collateral prototype at FINOS, how konspekt recorded it, and what it has built (draft) | article | |
+| 2026-11-29 | The CDM Collateral prototype at FINOS, how konspekt recorded it, and what it has built | article | [LinkedIn](https://www.linkedin.com/pulse/cdm-collateral-finos-tokenized-workflows-permissioned-denis-urusov-snexc/) |

@@ -2,10 +2,11 @@
 platform: linkedin
 format: article
 date: 2026-11-29
-url:
+url: https://www.linkedin.com/pulse/cdm-collateral-finos-tokenized-workflows-permissioned-denis-urusov-snexc/
 title: "CDM Collateral at FINOS: tokenized collateral workflows in CDM on a permissioned ledger, and how the project was recorded"
 cover: images/cover.png
 announces: "the CDM Collateral prototype at FINOS, how konspekt recorded its decisions, and what it has built so far"
+hashtags: "#FINOS #CDM #CommonDomainModel #CDMCollateral #konspekt"   # last line of the article; mentions (@FINOS) are added in the editor
 assets:
   - file: images/cover.png
     source: docs/announcements/linkedin/post_2026-11-29/images/cover.html (the five diagrams of docs/analysis/diagrams/)
@@ -31,9 +32,9 @@ balance update. The [CDM Collateral Working Group](https://cdm.finos.org/docs/cd
 where CDM may help, at its meeting of 30 July 2024
 ([finos/common-domain-model#3030](https://github.com/finos/common-domain-model/issues/3030)).
 
-CDM Collateral ([finos-hack/cdm-collateral](https://github.com/finos-hack/cdm-collateral)) is a prototype, built in
-collaboration with FINOS, that asks whether CDM can carry the collateral workflow between counterparties: margin calls,
-responses, proposals, settlement, substitution, return and default. Its first audience is FINOS CDM and the CDM
+CDM Collateral ([finos-hack/cdm-collateral](https://github.com/finos-hack/cdm-collateral)) is a prototype, built as a 
+FINOS "hacks" project. The goal was to test whether CDM can carry the collateral workflow between 
+counterparties: margin calls, responses, proposals, settlement, substitution, return and default. Its first audience is FINOS CDM and the CDM
 Collateral Working Group.
 
 The ledger choices came from published industry work:
@@ -49,11 +50,12 @@ The ledger choices came from published industry work:
 - DTCC, [Tokenization Service: Scope at Launch](https://communications.dtcc.com/rs/669-QIL-921/images/DTCC%20Tokenization%20Service%20At-a-Glance.pdf),
   which launches on Canton and on DTCC's private Hyperledger Besu network.
 
-None of these documents prescribes a ledger. The prototype runs on Hyperledger Besu, with a ledger-neutral interface
-that a second ledger such as Canton would implement. Each participant runs its own stack: a console, a workflow
-service, a ledger gateway and its own Besu validator. CDM is the data layer between the off-chain services and the
-on-chain contracts. The chain holds each margin call's state, amounts and the hash of its CDM document; the documents
-themselves move between the two parties through a content-addressed store.
+While none of these documents prescribes a specific ledger, the prototype runs on Hyperledger Besu, with a 
+ledger-neutral interface that a second ledger such as Canton would implement. 
+
+Each participant runs its own stack: a console, a workflow service, a ledger gateway and its own Besu validator. CDM 
+is the data layer between the off-chain services and the on-chain contracts. The chain holds each margin call's 
+state, amounts and the hash of its CDM document; the documents themselves move between the two parties through a content-addressed store.
 
 The work started with analysis. Before any code, each collateral capability was scored against CDM release 7.6.0 on an
 evidence scale, with a file citation for every score, for five agreement families: the ISDA credit support documents,
@@ -62,11 +64,7 @@ result is a gap register; every extension built later points back to a gap, and 
 
 ## How konspekt recorded the project
 
-The project was built with an AI coding agent, Claude Code, and a single human owner. To keep the decisions
-reviewable, the repository adopted [konspekt](https://github.com/finos-labs/konspekt), a standard for keeping a
-project's goals, tasks, decisions and findings as a typed graph in the repository next to the code.
-
-The rules it ran under:
+The CDM Collateral project has adopted [konspekt](https://github.com/finos-labs/konspekt), early on, primarily testing out its operational constraints:
 
 - **Every conversation is bound to an entity.** A session starts by reading the graph and attaching to a goal, task or
   investigation, so every record it writes names what it belongs to.
@@ -113,5 +111,4 @@ to the konspekt project.
 The demo, the questions for subject-matter experts and the gap register are published at
 [finos-hack.github.io/cdm-collateral](https://finos-hack.github.io/cdm-collateral/).
 
-We are looking for collateral subject-matter experts to review the interim decisions and answer the open questions,
-and for partners interested in taking the prototype further.
+\#FINOS \#CDM \#CommonDomainModel \#CDMCollateral \#konspekt

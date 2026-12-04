@@ -1680,3 +1680,4 @@ into state history — an instance without it is v1-conformant and records none.
 | node:task-linkedin-post-2026-11-29 | review | proposed | accepted | 2026-11-28T15:21:03Z | ni:///sha-256;9PRcWCRavtvmnnAyEKsA6K0RjqS9zHLHqKI-nG0PTIs | denisurusov |
 | edge:e-dec-adoption-linkedinposts | review | proposed | accepted | 2026-11-28T15:21:03Z | ni:///sha-256;9PRcWCRavtvmnnAyEKsA6K0RjqS9zHLHqKI-nG0PTIs | denisurusov |
 | edge:e-dec-linkedinposts-post1129 | review | proposed | accepted | 2026-11-28T15:21:03Z | ni:///sha-256;9PRcWCRavtvmnnAyEKsA6K0RjqS9zHLHqKI-nG0PTIs | denisurusov |
+| node:task-linkedin-post-2026-11-29 | status | open | resolved | 2026-12-04T13:45:29Z | ni:///sha-256;i7gd5XKWinovjCtJ8dJhWrojwVD3bb0prqHoIFkUqeU | denisurusov |

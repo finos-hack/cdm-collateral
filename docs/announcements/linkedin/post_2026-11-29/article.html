@@ -5,17 +5,21 @@
   PASTE-READY COPY of article.md for LinkedIn's Article editor. Generated from article.md; edit that file and
   regenerate this one.
   1. Open this file in a browser. 2. Select all, copy. 3. In LinkedIn "Write article", paste into the body; move the
-  <h1> into the title field. 4. Set the cover to images/cover.png with the cover button, and insert each marked image by hand
-  (pasted images are stripped). Check the formatting after pasting.
+  <h1> into the title field. 4. Set the cover to images/cover.png with the cover button, and insert each image at its marker
+  by hand (LinkedIn strips pasted images); delete the marker lines. Check the formatting after pasting.
 -->
 <style>
   body{max-width:720px;margin:2rem auto;padding:0 1rem;font:17px/1.6 Georgia,serif;color:#1a1a1a}
   h1{font-size:2rem;line-height:1.2}
   h2{font-size:1.35rem;margin-top:2rem}
+  figure{margin:1.5rem 0}
+  figure img{width:100%;border:1px solid #ddd}
+  figcaption{font:14px/1.4 system-ui,sans-serif;color:#666;margin-top:.4rem}
   .marker{font:13px/1.4 system-ui,sans-serif;color:#a00}
   code{font:15px/1.5 ui-monospace,Menlo,Consolas,monospace;background:#f4f4f4;padding:.1em .3em;border-radius:3px}
 </style>
 
+<figure><img src="images/cover.png" alt="Cover"></figure>
 <p class="marker">[COVER images/cover.png: set as the article cover with LinkedIn's cover button]</p>
 <h1>CDM Collateral at FINOS: tokenized collateral workflows in CDM on a permissioned ledger, and how the project was recorded</h1>
 <h2>The project</h2>
@@ -25,9 +29,9 @@ event or primitive instruction that creates or processes a margin call, a respon
 balance update. The <a href="https://cdm.finos.org/docs/cdm-collateral-wg/">CDM Collateral Working Group</a> listed "margin call steps, issuance and response" as a workflow area
 where CDM may help, at its meeting of 30 July 2024
 (<a href="https://github.com/finos/common-domain-model/issues/3030">finos/common-domain-model#3030</a>).</p>
-<p>CDM Collateral (<a href="https://github.com/finos-hack/cdm-collateral">finos-hack/cdm-collateral</a>) is a prototype, built in
-collaboration with FINOS, that asks whether CDM can carry the collateral workflow between counterparties: margin calls,
-responses, proposals, settlement, substitution, return and default. Its first audience is FINOS CDM and the CDM
+<p>CDM Collateral (<a href="https://github.com/finos-hack/cdm-collateral">finos-hack/cdm-collateral</a>) is a prototype, built as a 
+FINOS "hacks" project. The goal was to test whether CDM can carry the collateral workflow between 
+counterparties: margin calls, responses, proposals, settlement, substitution, return and default. Its first audience is FINOS CDM and the CDM
 Collateral Working Group.</p>
 <p>The ledger choices came from published industry work:</p>
 <ul>
@@ -42,20 +46,17 @@ Collateral Working Group.</p>
 <li>DTCC, <a href="https://communications.dtcc.com/rs/669-QIL-921/images/DTCC%20Tokenization%20Service%20At-a-Glance.pdf">Tokenization Service: Scope at Launch</a>,
   which launches on Canton and on DTCC's private Hyperledger Besu network.</li>
 </ul>
-<p>None of these documents prescribes a ledger. The prototype runs on Hyperledger Besu, with a ledger-neutral interface
-that a second ledger such as Canton would implement. Each participant runs its own stack: a console, a workflow
-service, a ledger gateway and its own Besu validator. CDM is the data layer between the off-chain services and the
-on-chain contracts. The chain holds each margin call's state, amounts and the hash of its CDM document; the documents
-themselves move between the two parties through a content-addressed store.</p>
+<p>While none of these documents prescribes a specific ledger, the prototype runs on Hyperledger Besu, with a 
+ledger-neutral interface that a second ledger such as Canton would implement. </p>
+<p>Each participant runs its own stack: a console, a workflow service, a ledger gateway and its own Besu validator. CDM 
+is the data layer between the off-chain services and the on-chain contracts. The chain holds each margin call's 
+state, amounts and the hash of its CDM document; the documents themselves move between the two parties through a content-addressed store.</p>
 <p>The work started with analysis. Before any code, each collateral capability was scored against CDM release 7.6.0 on an
 evidence scale, with a file citation for every score, for five agreement families: the ISDA credit support documents,
 repo (GMRA), securities lending (GMSLA), triparty and CCP margin. Standards and taxonomy inventories followed. The
 result is a gap register; every extension built later points back to a gap, and every gap to a scored cell.</p>
 <h2>How konspekt recorded the project</h2>
-<p>The project was built with an AI coding agent, Claude Code, and a single human owner. To keep the decisions
-reviewable, the repository adopted <a href="https://github.com/finos-labs/konspekt">konspekt</a>, a standard for keeping a
-project's goals, tasks, decisions and findings as a typed graph in the repository next to the code.</p>
-<p>The rules it ran under:</p>
+<p>The CDM Collateral project has adopted <a href="https://github.com/finos-labs/konspekt">konspekt</a>, early on, primarily testing out its operational constraints:</p>
 <ul>
 <li><strong>Every conversation is bound to an entity.</strong> A session starts by reading the graph and attaching to a goal, task or
   investigation, so every record it writes names what it belongs to.</li>
@@ -69,7 +70,8 @@ project's goals, tasks, decisions and findings as a typed graph in the repositor
 </ul>
 <p>As of 28 November the graph holds 9 goals, 140 tasks, 63 architecture decision records, 34 notes (facts, assumptions
 and constraints), 31 artifacts, 468 edges, 1,664 recorded transitions and 282 verbatim source excerpts.</p>
-<p class="marker">[IMAGE images/graph.png: The whole cdm-collateral konspekt graph: 291 entities and 468 edges, centered on the task for this article. Insert in the editor here]</p>
+<figure><img src="images/graph.png" alt="The whole cdm-collateral konspekt graph: 291 entities and 468 edges, centered on the task for this article"><figcaption>The whole cdm-collateral konspekt graph: 291 entities and 468 edges, centered on the task for this article</figcaption></figure>
+<p class="marker">[IMAGE images/graph.png: LinkedIn drops pasted images; insert it here with the image button]</p>
 <p>Because of the graph, the project's history can be written from its records. The
 <a href="https://github.com/finos-hack/cdm-collateral/blob/main/docs/presentations/project-narrative.md">project narrative</a>
 tells the story from 14 October to 28 November with a record ID for each claim, including the decisions that were
@@ -97,5 +99,4 @@ to the konspekt project.</p>
 </ul>
 <p>The demo, the questions for subject-matter experts and the gap register are published at
 <a href="https://finos-hack.github.io/cdm-collateral/">finos-hack.github.io/cdm-collateral</a>.</p>
-<p>We are looking for collateral subject-matter experts to review the interim decisions and answer the open questions,
-and for partners interested in taking the prototype further.</p>
+<p>#FINOS #CDM #CommonDomainModel #CDMCollateral #konspekt</p>
