@@ -1,29 +1,17 @@
 # On-chain privacy design: encrypted deal streams with shared-chain evidence and selective proofs
 
-Output for the project task on on-chain privacy (konspekt id: `task-onchain-privacy`) and the investigation into protecting
-on-chain data (konspekt id: `investigation-onchain-data-protection`). Recorded as a project document
-(konspekt id: `artifact-onchain-privacy-design`).
-
-An alternative version with Canton as the main path is in
-[`onchain-privacy-canton.md`](onchain-privacy-canton.md). The project owner chose this document's design to try
-(2026-11-23; konspekt id: `nw-decision-onchain-privacy-encrypted-streams`); the Canton version is kept as the alternative.
+How the collateral prototype protects deal data on its shared Besu network, while keeping the deal record and its
+evidence on the shared chain.
 
 | | |
 |---|---|
-| Status | Revised draft, 2026-11-24 (UTC). Chosen by the owner as the design to try. Nothing in this document is implemented or measured. |
-| Decides | Section 14 lists the decisions still open. |
-| Inputs | The recorded assumption that every Besu node can read all contract state (konspekt id: `nw-assumption-besu-visibility`); the owner's visibility rule (konspekt id: `nw-visibility-rule-deal-participants`); the owner's constraint that a deal's record must not depend on its parties alone (konspekt id: `nw-constraint-immutability-beyond-deal-parties`); the design discussion recorded in the investigation (konspekt id: `investigation-onchain-data-protection`); `docs/analysis/bank-use-of-besu.md`, the owner-supplied design document versions 1.1 to 1.3 (section 15) |
+| Status | Draft, 2026-12-04. The design chosen to try. Nothing in this document is implemented or measured. |
+| Open items | Section 14: one open design challenge and the network rulebook items. |
+| Inputs | The prototype's contracts and architecture; `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md`; design document versions 1.1 to 1.3 (section 15) |
 
-**How to read the claims.** Each claim carries one of three labels where the label is not obvious from context:
-
-- **Observed**: read from this repository on the branch `investigation/onchain-data-protection`.
-- **Owner**: stated by the project owner in the investigation's source excerpts.
-- **Proposed**: design content written by the maintainer. It has not been built, run or measured.
-
-References to project records give a plain description followed by the record's konspekt id. The id locates the
-record under `.konspekt/instance/` in the repository.
-
-Sections 4 to 13 are design content. Where the owner set a point directly, the text says so.
+**How to read this document.** Statements about the current prototype were read from this repository on the branch
+`investigation/onchain-data-protection` and name the file they come from. Everything else is design: it has not been
+built, run or measured.
 
 Statements about third-party software (Paladin, Canton, proof systems) come from documentation and
 search results read on 2026-11-23 and 2026-11-24. None of that software was run for this document.
@@ -31,16 +19,14 @@ search results read on 2026-11-23 and 2026-11-24. None of that software was run 
 ## 1. Problem
 
 Every participant in the prototype runs its own QBFT validator node (`architecture/README.md`, Besu local network
-row; Observed). Every participant therefore holds the full chain state. The contracts put counterparty addresses,
+row). Every participant therefore holds the full chain state. The contracts put counterparty addresses,
 amounts and credit events on that chain in clear.
 
-The project's earlier assumption that every participant may see on-chain margin data (konspekt id:
-`nw-assumption-besu-visibility`) is superseded by two records (owner, 2026-12-03): every contract below is fully
-visible in the current prototype, acceptable for test data until each flow moves to encrypted streams (konspekt id:
-`nw-assumption-prototype-full-visibility`); and the metadata of section 10 stays visible to every participant under
-this design (konspekt id: `nw-assumption-design-metadata-exposure`).
+Every contract below is fully visible in the current prototype. That is acceptable while the prototype uses test
+data, and holds for each flow until the flow moves to encrypted streams (section 13). Under this design, the metadata
+listed in section 10 stays visible to every participant.
 
-Leak inventory (Observed, `contracts/contracts/*.sol`, event signatures):
+Leak inventory (`contracts/contracts/*.sol`, event signatures):
 
 | Contract | What a non-party reads today |
 |---|---|
@@ -55,7 +41,7 @@ Leak inventory (Observed, `contracts/contracts/*.sol`, event signatures):
 | `ProvenanceAnchors`, `RecordKeeperRegister`, `TokenizedCollateral` | Asset-level records: token balances and transfers, token documents, record keeper confirmations. Assessed in section 9.6. |
 
 CDM document bodies are already off-chain in the payload store, readable by the call's two counterparties
-(`architecture/README.md`, CDM payload store row; Observed). The exposure is the on-chain record.
+(`architecture/README.md`, CDM payload store row). The exposure is the on-chain record.
 
 ## 2. Requirements
 
@@ -63,57 +49,52 @@ Context: collateral management flows between financial institutions (margin call
 securities lending, triparty and CCP margin), where the counterparties are competitors, the positions and credit events
 are commercially sensitive, and a deal's record has to stand as evidence in a dispute or a default.
 
-### 2.1 Stated by the project owner
+### 2.1 Core requirements
 
-| # | Group | Requirement | Source |
-|---|---|---|---|
-| R1 | Authorized access | The direct participants in a deal see all of that deal's data. Every role the deal names (custodian, triparty agent, CCP, oracle, record keeper) counts as a participant for now. | Owner's visibility rule (konspekt id: `nw-visibility-rule-deal-participants`) |
-| R2 | Authorized access | An approved third party, for example a regulator, may see part of a deal's data, for example who the parties are. Marked possible. | Same rule |
-| R3 | Authorized access | Every other participant sees none of the deal's data. | Same rule |
-| R9 | Transparency of the data flow | Every network participant can see that a deal step was recorded: the envelope, its hashes and its position in the order. Seeing the flow gives no access to the data. | Owner's requirements statement (konspekt id: `nw-requirements-onchain-privacy`) |
-| R4 | Immutability of data | A deal's record must not depend on the deal's own two or three parties alone. | Owner's immutability constraint (konspekt id: `nw-constraint-immutability-beyond-deal-parties`) |
-| R10 | Immutability of evidence | The evidence for each step (order, time, proof, consents) is immutable in the same way as the data. | Owner's requirements statement (konspekt id: `nw-requirements-onchain-privacy`) |
-| R5 | Public logic | Deal logic is public and identified by a hash. Terms and data are encrypted. In this design the hash identifies a build of the CDM workflow service (section 5). | Owner, design discussion |
-| R6 | Keys | Keys are distributed to deal members offline. | Owner, design discussion |
-| R7 | Enforcement | First stated as: rules over hidden values are enforced on-chain by zero-knowledge proofs. Relaxed by the owner's choice of this design: single encumbrance is enforced on-chain by a proof; every other rule is enforced by member replay with an explicit acknowledgement. | Owner's decision to try this design (konspekt id: `nw-decision-onchain-privacy-encrypted-streams`) |
-| R8 | Scale | The prototype has 47 workflows (`docs/analysis/cdm-workflow-task-map.md`, `README.md`; Observed) and four tokenized test assets, tUST, tMMF, tUSD and tAGY (`contracts/scripts/deploy.ts`; Observed). The design must carry that number of flows, thousands of rules and asset types in the high hundreds. A circuit per rule or per asset type does not meet this. | Owner's requirements statement (konspekt id: `nw-requirements-onchain-privacy`) |
+| # | Group | Requirement |
+|---|---|---|
+| R1 | Authorized access | The direct participants in a deal see all of that deal's data. Every role the deal names (custodian, triparty agent, CCP, oracle, record keeper) counts as a participant for now. |
+| R2 | Authorized access | An approved third party, for example a regulator, may see part of a deal's data, for example who the parties are. Marked possible. |
+| R3 | Authorized access | Every other participant sees none of the deal's data. |
+| R9 | Transparency of the data flow | Every network participant can see that a deal step was recorded: the envelope, its hashes and its position in the order. Seeing the flow gives no access to the data. |
+| R4 | Immutability of data | A deal's record must not depend on the deal's own two or three parties alone. |
+| R10 | Immutability of evidence | The evidence for each step (order, time, proof, consents) is immutable in the same way as the data. |
+| R5 | Public logic | Deal logic is public and identified by a hash. Terms and data are encrypted. In this design the hash identifies a build of the CDM workflow service (section 5). |
+| R6 | Keys | Keys are distributed to deal members offline. |
+| R7 | Enforcement | First stated as: rules over hidden values are enforced on-chain by zero-knowledge proofs. Relaxed in this design: single encumbrance is enforced on-chain by a proof; every other rule is enforced by member replay with an explicit acknowledgement. |
+| R8 | Scale | The prototype has 47 workflows (`docs/analysis/cdm-workflow-task-map.md`, `README.md`) and four tokenized test assets, tUST, tMMF, tUSD and tAGY (`contracts/scripts/deploy.ts`). The design must carry that number of flows, thousands of rules and asset types in the high hundreds. A circuit per rule or per asset type does not meet this. |
 
 **R3 and R9 together.** A non-participant sees that some deal step happened and can check that it was recorded in
-order. It sees no content and cannot identify the parties. This is the maintainer's reading of the two statements
-and matches the earlier proposal on metadata visible to non-participants
-(konspekt id: `nw-proposal-visibility-metadata-scope`); the owner's choice of this design accepts a visible flow.
+order. It sees no content and cannot identify the parties. This design accepts a visible flow on that basis.
 Section 10 lists what the visible flow can still reveal by inference.
 
-### 2.2 Proposed by the maintainer, accepted by the owner
+### 2.2 Requirements for the collateral context
 
-These follow from the flows in the prototype and from `docs/analysis/bank-use-of-besu.md`. None is stated by the
-owner. The owner reviewed each one on 2026-12-03 and accepted all nine with the revised texts below (konspekt id:
-`nw-decision-requirements-r11-r19`).
+These follow from the flows in the prototype and from `docs/analysis/bank-use-of-besu.md`.
 
 | # | Requirement | Reason |
 |---|---|---|
-| R11 | **Single encumbrance.** In flows where the asset stays in the giver's name while it secures the deal (section 9.1), the same lot cannot be encumbered in two deals at once. The shared chain enforces this without revealing the lot, the holder's client or the deals. It relies on the holder of record's committed books being accurate (R19). | Collateral is only worth holding if it is not pledged elsewhere. **Accepted by the owner, 2026-12-03.** |
-| R12 | **Timeliness.** Within the business deadlines the agreement sets, including same-day margin call and intraday repo and triparty deadlines, a step is recorded, replayed and acknowledged by every member, and on pledge steps the encumbrance proof is produced and verified. The network acknowledgement deadline is shorter than the shortest business deadline of any flow. | Acknowledgement latency (measured in phase 1) and proving time of the encumbrance circuit (measured in phase 3) are the unknowns. **Accepted by the owner, 2026-12-03.** |
-| R13 | **Credit events stay inside the deal.** Business credit events (margin disputes, default notices, close-out and enforcement) are deal steps that a non-participant cannot tell apart from routine steps. Protocol events (a member's rejection of a replay, a timeout, a ruling) are visible as such; hiding them is the open design challenge in section 14.1. | A visible default signal about a firm can itself cause harm. **Accepted by the owner, 2026-12-03.** |
-| R14 | **Proof by one party.** A single member can prove a deal's content and history to an arbitrator, court or insolvency practitioner without the cooperation of the other members: it hands over the epoch keys for the business days in question, and the reader checks order against the chain and replays with the registered logic build. If the member itself cannot act, threshold escrow releases the body key (section 6.1). Whether this evidence is admissible is a legal question outside this design. | Default and insolvency are the cases where the counterparty will not cooperate. **Accepted by the owner, 2026-12-03.** |
-| R15 | **Independence between deals.** An offline or uncooperative member stalls only the deals it is a member of: their steps wait until the network acknowledgement deadline, then go to a ruling. Members that belong to many deals (holder of record, CCP, triparty agent) and network services (submission nodes, validators, the arbitrator) run with redundancy so that one outage does not stall many deals. A member that withholds acknowledgements or acts in bad faith remains exposed to legal action outside the chain under its agreements and the network rulebook; the signed, ordered record on the chain serves as evidence (R14). | A network-wide stall on one firm's outage is not acceptable in a margin process. **Accepted by the owner, 2026-12-03, with the clause on legal action added.** |
-| R16 | **Change of parties.** Novation, porting, CCP clearing and a change of holder of record change a deal's members by closing its stream and opening a new one. A joining member receives the current state, checkable against the last state commitment, and no earlier keys; earlier history reaches it only if the continuing members hand over epoch keys for specific business days. A leaving member keeps access to the history up to its exit and nothing after. The new stream's header names only the immediately previous stream; earlier streams are reached by following each opening header back in turn (section 11). | These are existing flows (`CcpClearing`, `RepoSettlement`). **Accepted by the owner, 2026-12-03; previous-stream link narrowed by the owner to the immediate predecessor.** |
-| R17 | **Retention and erasure.** A deal's records stay readable to its members and the regulator for the longest retention period that applies to any member. After it, the deal is made unreadable on the chain by destroying every copy of its keys: in members' HSMs and their duplicates, the escrow shares, the regulator's header key, and any keys released in a dispute. Ciphertext and public metadata stay on the chain permanently, so encryption, including public-key encryption of escrow shares and header keys, must remain secure beyond the retention period, and personal data stays out of envelopes. Members are free to keep their own copies of their deals' data outside the chain under their own retention policies; key destruction does not reach those copies. | Drex was shut down partly over a data-protection conflict (press reports). **Accepted by the owner, 2026-12-03, with the clause on members' own copies added.** |
-| R18 | **Finality stated precisely.** The design distinguishes three points. Recorded: the envelope is in a QBFT block, which cannot be reorganized. Final on the ledger: every member has acknowledged, or a ruling upheld the step; a Final step is never reversed on the chain, and a correction is a new step. Legally settled: when the agreement, the holder's terms or the law say so, for example on the holder's book entry or the record keeper's confirmation (section 9.6). The design never presents the first two as the third. | BIS Agorá report, cited in `docs/analysis/bank-use-of-besu.md`. **Accepted by the owner, 2026-12-03.** |
-| R19 | **Link to the real asset.** Every encumbered lot is held by a holder of record that is a member of the deal and acts on its Final steps: the holder node or custodian for bearer tokens, the record keeper for Registered and Claim assets, the triparty agent for triparty. The secured party's control rests on the holder's agreement with the parties and on the holder carrying out Final enforcement steps; a holder that fails to do so faces legal action outside the chain. For bearer tokens, the holder's committed books reconcile with its on-chain omnibus balance (section 9.7). | A pledge record with no control over the asset has no value as collateral. **Accepted by the owner, 2026-12-03.** |
+| R11 | **Single encumbrance.** In flows where the asset stays in the giver's name while it secures the deal (section 9.1), the same lot cannot be encumbered in two deals at once. The shared chain enforces this without revealing the lot, the holder's client or the deals. It relies on the holder of record's committed books being accurate (R19). | Collateral is only worth holding if it is not pledged elsewhere. |
+| R12 | **Timeliness.** Within the business deadlines the agreement sets, including same-day margin call and intraday repo and triparty deadlines, a step is recorded, replayed and acknowledged by every member, and on pledge steps the encumbrance proof is produced and verified. The network acknowledgement deadline is shorter than the shortest business deadline of any flow. | Acknowledgement latency (measured in phase 1) and proving time of the encumbrance circuit (measured in phase 3) are the unknowns. |
+| R13 | **Credit events stay inside the deal.** Business credit events (margin disputes, default notices, close-out and enforcement) are deal steps that a non-participant cannot tell apart from routine steps. Protocol events (a member's rejection of a replay, a timeout, a ruling) are visible as such; hiding them is the open design challenge in section 14.1. | A visible default signal about a firm can itself cause harm. |
+| R14 | **Proof by one party.** A single member can prove a deal's content and history to an arbitrator, court or insolvency practitioner without the cooperation of the other members: it hands over the epoch keys for the business days in question, and the reader checks order against the chain and replays with the registered logic build. If the member itself cannot act, threshold escrow releases the body key (section 6.1). Whether this evidence is admissible is a legal question outside this design. | Default and insolvency are the cases where the counterparty will not cooperate. |
+| R15 | **Independence between deals.** An offline or uncooperative member stalls only the deals it is a member of: their steps wait until the network acknowledgement deadline, then go to a ruling. Members that belong to many deals (holder of record, CCP, triparty agent) and network services (submission nodes, validators, the arbitrator) run with redundancy so that one outage does not stall many deals. A member that withholds acknowledgements or acts in bad faith remains exposed to legal action outside the chain under its agreements and the network rulebook; the signed, ordered record on the chain serves as evidence (R14). | A network-wide stall on one firm's outage is not acceptable in a margin process. |
+| R16 | **Change of parties.** Novation, porting, CCP clearing and a change of holder of record change a deal's members by closing its stream and opening a new one. A joining member receives the current state, checkable against the last state commitment, and no earlier keys; earlier history reaches it only if the continuing members hand over epoch keys for specific business days. A leaving member keeps access to the history up to its exit and nothing after. The new stream's header names only the immediately previous stream; earlier streams are reached by following each opening header back in turn (section 11). | These are existing flows (`CcpClearing`, `RepoSettlement`). |
+| R17 | **Retention and erasure.** A deal's records stay readable to its members and the regulator for the longest retention period that applies to any member. After it, the deal is made unreadable on the chain by destroying every copy of its keys: in members' HSMs and their duplicates, the escrow shares, the regulator's header key, and any keys released in a dispute. Ciphertext and public metadata stay on the chain permanently, so encryption, including public-key encryption of escrow shares and header keys, must remain secure beyond the retention period, and personal data stays out of envelopes. Members are free to keep their own copies of their deals' data outside the chain under their own retention policies; key destruction does not reach those copies. | Drex was shut down partly over a data-protection conflict (press reports). |
+| R18 | **Finality stated precisely.** The design distinguishes three points. Recorded: the envelope is in a QBFT block, which cannot be reorganized. Final on the ledger: every member has acknowledged, or a ruling upheld the step; a Final step is never reversed on the chain, and a correction is a new step. Legally settled: when the agreement, the holder's terms or the law say so, for example on the holder's book entry or the record keeper's confirmation (section 9.6). The design never presents the first two as the third. | BIS Agorá report, cited in `docs/analysis/bank-use-of-besu.md`. |
+| R19 | **Link to the real asset.** Every encumbered lot is held by a holder of record that is a member of the deal and acts on its Final steps: the holder node or custodian for bearer tokens, the record keeper for Registered and Claim assets, the triparty agent for triparty. The secured party's control rests on the holder's agreement with the parties and on the holder carrying out Final enforcement steps; a holder that fails to do so faces legal action outside the chain. For bearer tokens, the holder's committed books reconcile with its on-chain omnibus balance (section 9.7). | A pledge record with no control over the asset has no value as collateral. |
 
 ### 2.3 How the design meets each requirement
 
 Every row is designed and none is built. "Phase" is the prototype phase that first shows the requirement running
-(section 13). R1 to R10 are the owner's; R11 to R19 were proposed by the maintainer and accepted by the owner on
-2026-12-03.
+(section 13).
 
 | Req. | Requirement | What the design does | Sections | Phase |
 |---|---|---|---|---|
 | R1 | Members see all | Deal root key exchanged offline among all members; header and body keys derived from it. Every role the deal names is a member. | 5, 6 | 1 |
 | R2 | Regulator sees part | Header key delivered encrypted to the regulator's public key in each opening envelope. The header holds parties, agreement type, CDM event type and date, and the previous stream. | 5, 11 | 2 |
 | R3 | Others see no data | Header and body encrypted; random stream identifier; submission through designated nodes from a fresh account per stream; tokens held in holder omnibus accounts; the oracle's default flag moved into deal streams. | 5, 9.6, 10, 10.2 | 1 |
-| R9 | Flow visible to all | Envelopes, hash chain and acknowledgements are on every validator in clear. The metadata this exposes is recorded (konspekt id: `nw-assumption-design-metadata-exposure`). | 4, 5, 10, 10.1 | 1 |
+| R9 | Flow visible to all | Envelopes, hash chain and acknowledgements are on every validator in clear. The metadata this exposes is listed in section 10. | 4, 5, 10, 10.1 | 1 |
 | R4 | Record beyond the deal's parties | Every QBFT validator stores every envelope; at least one validator is party to no deal. | 4, 14.3 | 1 |
 | R10 | Evidence beyond the deal's parties | Order, hash chain, signed acknowledgements, proofs and rulings are on the chain. | 7, 11 | 1 |
 | R5 | Public logic | Logic registry entry per release: tag, commit hash, artifact digest, SLSA provenance, activation block. One build hash covers all flows. Signed reference datasets. | 8.1, 8.2 | 1 |
@@ -133,8 +114,8 @@ Every row is designed and none is built. "Phase" is the prototype phase that fir
 ## 3. Why existing solutions do not fully fit
 
 No existing solution was run for this document. The assessments below rest on documentation, on
-`docs/analysis/bank-use-of-besu.md` and on the project's own records. Each "does not meet" is a statement about the
-requirements in section 2 as the owner set them. Several of these solutions meet a narrower set of requirements
+`docs/analysis/bank-use-of-besu.md` and on this repository. Each "does not meet" is a statement about the
+requirements in section 2. Several of these solutions meet a narrower set of requirements
 better than this design does; section 3.7 states where.
 
 ### 3.1 Fit against the requirements
@@ -213,9 +194,8 @@ Why it does not fully fit:
   A Canton deployment whose synchronizer is run by several operators independent of the deals, with history retained
   for the required period, therefore holds an ordered, signed, encrypted record outside the deal's parties. On the
   documentation that configuration meets R4 and R10. A single-operator synchronizer, or one that prunes early, does
-  not. The owner's objection that a two-node record returns to one party's word against the other's
-  (konspekt id: `nw-constraint-immutability-beyond-deal-parties`) applies to the parties' own stores and to those weaker
-  configurations. It does not hold against the retained, multi-operator configuration.
+  not. The objection that a two-node record returns to one party's word against the other's applies to the
+  parties' own stores and to those weaker configurations. It does not hold against the retained, multi-operator configuration.
 
   Not verified by test: that one party, with its own keys and the retained sequencer history, can prove a deal's
   content and order to a third party (R14); and how participant key rotation affects that.
@@ -227,8 +207,7 @@ Why it does not fully fit:
   checks a rule. This design, with R7 relaxed, has the same property for every rule
   except single encumbrance.
 - **Different stack.** The prototype's logic is Solidity on Besu with CDM in Java. Canton needs the deal logic
-  written in Daml. Canton stays the planned second ledger under the project's
-  architecture decision on prototype ledgers (konspekt id: `wp-adr-prototype-ledgers`).
+  written in Daml.
 - **Single maintainer.** The open-source edition is Apache 2.0 and Digital Asset maintains it. Which enterprise
   features are in the open-source edition today was not verified.
 
@@ -251,8 +230,7 @@ Why it does not fully fit:
   commitments. They do not verify that a value rule held. Zeto's proofs cover token transfers with fixed circuits and
   do not cover deal rules. This design, with R7 relaxed, enforces deal rules the same way.
 - **Regulator sees all or nothing (R2).** A group member sees all of the group's data and has to endorse. A partial
-  view needs application code (proposal for regulator selective disclosure,
-  konspekt id: `nw-proposal-regulator-selective-disclosure`).
+  view needs application code.
 - **Membership is fixed at group creation.** A change of parties needs a new group and a state migration (R16).
 - **Noto's notary sees every transfer of its token**, across deals it is not part of.
 - **Maturity.** The LF Decentralized Trust 2026 annual review lists releases 0.14 to 0.16 and work toward a version 1
@@ -263,8 +241,7 @@ Why it does not fully fit:
 
 Besu's own private transactions sent payloads between selected nodes through Tessera and recorded a marker on the
 shared chain. The Besu maintainers announced the end of Tessera support in September 2024 and the Besu documentation
-marks the feature deprecated. The project task on on-chain privacy (konspekt id: `task-onchain-privacy`) records that the Besu version in use has no private
-transactions. A deprecated component cannot carry a new design.
+marks the feature deprecated, and the Besu version the prototype uses has no private transactions. A deprecated component cannot carry a new design.
 
 ### 3.6 A Besu network per deal, and field measures on the current contracts
 
@@ -284,8 +261,7 @@ transactions. A deprecated component cannot carry a new design.
 
 - **Canton can meet R4.** With a retained, multi-operator synchronizer (section 3.3), the case for this design over
   Canton does not rest on immutability. It rests on a flow visible to all participants (R9), history held by every
-  validator, and continued use of the existing Besu network and CDM Java service. The owner chose this design on
-  that basis.
+  validator, and continued use of the existing Besu network and CDM Java service.
 - **Canton hides more.** Under Canton a non-participant does not learn that a deal step happened. Under this design
   it does, by requirement (R9), and can draw inferences from timing and volume (section 10).
 - **Paladin and Canton exist.** Both have running code, documentation and users. This design has none and the
@@ -303,7 +279,7 @@ The shared Besu chain stops executing deal logic on clear data. It does three th
 
 1. **Orders and stores** one encrypted envelope per deal step on every validator (R4, R9, R10).
 2. **Records acknowledgements.** Every other member replays the step and posts an explicit acknowledgement. A step is
-   final only when every member has acknowledged it. Silence never counts as acceptance (Owner).
+   final only when every member has acknowledged it. Silence never counts as acceptance.
 3. **Verifies one small proof** on steps that encumber an asset lot, and rejects a lot that is already encumbered
    (R11).
 
@@ -366,7 +342,7 @@ flowchart TB
 
 - **A general proof of the rule engine for every step.** Earlier drafts proposed it. It needed a second
   implementation of the CDM rules in a prover-compatible language and its proving time was unmeasured against
-  intraday deadlines. The owner chose the selective design.
+  intraday deadlines. This design uses a selective proof instead.
 - **A private virtual machine.** Paladin's Pente runs Solidity contracts. The deal logic here is the CDM Java engine,
   which Pente cannot run.
 - **Besu private transactions.** Deprecated (section 3.5).
@@ -420,8 +396,8 @@ Rules for the fields:
 
 ## 6. Keys
 
-R6 sets offline distribution of the deal root key. The owner set a one-business-day epoch and the use of a hardware
-security module for the body key (2026-11-24; konspekt id: `nw-decision-epoch-keys-hsm`). The rest is Proposed.
+R6 sets offline distribution of the deal root key. Epochs are one business day, and the body key is used only inside
+a hardware security module.
 
 ```mermaid
 flowchart TD
@@ -497,7 +473,7 @@ sequenceDiagram
 
 ### 6.1 Recovery and escrow
 
-The owner agreed on 2026-11-24 to separate two needs (konspekt id: `nw-decision-recovery-and-escrow`):
+
 
 | Need | This design | How Canton handles the same need |
 |---|---|---|
@@ -576,7 +552,7 @@ stateDiagram-v2
 
 Rules:
 
-- **Explicit acknowledgement on every step (Owner).** Every member other than the submitter posts an acknowledgement
+- **Explicit acknowledgement on every step.** Every member other than the submitter posts an acknowledgement
   for every envelope. An acknowledgement states one thing: "my replay of this envelope produced this state
   commitment". Silence is never acceptance.
 - **Acknowledgement is not business consent.** Agreeing to a called amount, accepting a substitution or answering a
@@ -609,12 +585,10 @@ finality; it is not legal settlement finality (`docs/analysis/bank-use-of-besu.m
 ## 8. Rules, flows and asset types at scale
 
 Replay runs off-chain, in each member's collateral workflow service. The chain records each envelope, the state
-commitment it claims, and every member's acknowledgement. It does not execute the CDM rules (section 7). The owner
-set the elements of this section on 2026-11-24 (konspekt id: `nw-decision-replay-integrity`); the details are
-Proposed.
+commitment it claims, and every member's acknowledgement. It does not execute the CDM rules (section 7).
 
 - **The rules stay where they are.** The 47 workflows and the CDM rules run in the existing Java workflow service
-  (Observed). No second implementation is written. Adding a rule or an asset type is a change to the service or its
+  (`architecture/README.md`). No second implementation is written. Adding a rule or an asset type is a change to the service or its
   reference data.
 
 ### 8.1 Logic build identity
@@ -658,8 +632,7 @@ Eligibility schedules, haircut tables and prices change independently of the cod
 - Each envelope names the dataset versions it used. Members replay against exactly those versions, so a price
   update between submission and replay does not change the result.
 - A deal-specific schedule is part of the deal's terms. Putting even its hash in a public registry would let an
-  outsider match two deals that use the same schedule, so it stays inside the deal's state (confirmed by the owner,
-  2026-11-24).
+  outsider match two deals that use the same schedule, so it stays inside the deal's state.
 
 ### 8.3 Replay scope
 
@@ -685,7 +658,7 @@ Every member has to compute the same state commitment from the same envelope. Be
 - canonical serialization of the deal state before hashing (fixed field order and number formats).
 
 The current service reads prices, haircuts and the business date live instead of from the envelope. Phase 1 fixes
-findings 1 to 8 of `docs/analysis/replay-determinism-review.md` (owner, 2026-11-24).
+findings 1 to 8 of `docs/analysis/replay-determinism-review.md`.
 
 ## 9. Collateral assets
 
@@ -727,12 +700,9 @@ which one asset could be pledged to two deals.
 
 Title-transfer flows (variation margin under a title-transfer CSA, bilateral repo) carry no nullifier and no proof.
 Ownership passes to the receiver, and the token ledger or CSD prevents a second transfer of the same asset as it
-prevents any double spend. Rehypothecation by the receiver is its right under title transfer. Decided by the project
-owner on 2026-11-26 (konspekt id: `nw-decision-asset-lifecycle`).
+prevents any double spend. Rehypothecation by the receiver is its right under title transfer.
 
 ### 9.2 Lot lifecycle
-
-Decided by the project owner on 2026-11-26 (konspekt id: `nw-decision-asset-lifecycle`).
 
 | Event | Rule |
 |---|---|
@@ -759,13 +729,11 @@ The example below follows one lot of five apples held by a custodian.
 Every step that releases a lot (return, substitution, enforcement) carries, inside its encrypted body, the nullifier
 it releases and the retired and new lot identifiers. Deal participants and the regulator can therefore account for
 every nullifier from pledge to release. The release is not recorded in clear: a public link between a release and
-its pledge would show each pledge's duration and the timing of returns (section 10.1). Decided by the project owner
-on 2026-11-26 (konspekt id: `nw-decision-nullifier-decommission-and-set-growth`).
+its pledge would show each pledge's duration and the timing of returns (section 10.1).
 
 ### 9.4 Holder of record for contract-held initial margin
 
-Proposed by the maintainer and agreed by the project owner on 2026-11-26 (konspekt id:
-`nw-proposal-holder-node-contract-im`). A designated holder node, one per asset ledger,
+A designated holder node, one per asset ledger,
 publishes the daily inventory commitment for the lots the control contract holds and derives their nullifiers with
 a key in its HSM. It learns which lots are pledged and when, which is what a custodian under a control agreement
 knows today. It is a member of the deals whose lots it holds, and it can be run by the asset ledger's operator. In
@@ -779,8 +747,7 @@ nullifiers for one lot unless another party commits the lot to its nullifier, an
 
 The nullifier set is append-only and unpruned in the prototype (phases 1 to 4). Each entry is 32 bytes plus the
 overhead of a Besu storage slot. At 100,000 pledges a day across the network (an assumption, not a measured figure)
-the set grows by a few GB a year. Decided by the project owner on 2026-11-26 (konspekt id:
-`nw-decision-nullifier-decommission-and-set-growth`).
+the set grows by a few GB a year.
 
 #### Production: nullifier set as an on-chain Merkle root
 
@@ -802,10 +769,7 @@ commitment) is still worth having once the set is a single root.
 
 ### 9.6 Asset-level contracts
 
-Proposed by the maintainer and agreed by the project owner on 2026-12-02 (konspekt ids:
-`nw-proposal-asset-level-contracts`, `nw-decision-asset-level-contracts`).
-
-What each contract exposes today (Observed, `contracts/contracts/*.sol`, `contracts/scripts/deploy.ts`):
+What each contract exposes today (`contracts/contracts/*.sol`, `contracts/scripts/deploy.ts`):
 
 | Contract | What it does | What a non-party reads |
 |---|---|---|
@@ -816,7 +780,7 @@ What each contract exposes today (Observed, `contracts/contracts/*.sol`, `contra
 `TokenizedCollateral` exposes the most. Encrypting the deal streams does not help while the tokens move in clear:
 each pledge, transfer and enforcement shows up as a public ERC-20 transfer.
 
-Proposed design:
+Design:
 
 | Contract | Proposal |
 |---|---|
@@ -862,11 +826,11 @@ What this costs:
   margin to be segregated and protected if the custodian becomes insolvent, usually through an account per
   pledgor and secured party at the custodian. In this model that segregation is in the holder's books, inside one
   on-chain account. Whether that meets the rules needs legal review per jurisdiction before production. The
-  prototype segregates in the holder's books (owner, 2026-12-02).
+  prototype segregates in the holder's books.
 
 ### 9.7 Reconciling a holder's books with the chain
 
-Agreed by the project owner on 2026-12-03 (R19). For bearer tokens, each daily inventory commitment carries a proof
+For bearer tokens, each daily inventory commitment carries a proof
 that, for each token, the lots in the committed books add up to the holder's on-chain omnibus balance at the
 commitment block. The contract verifies it when the commitment is published. This catches books that show more than
 the holder holds. Registered and Claim assets have no on-chain balance; for them the link rests on the record keeper's
@@ -896,8 +860,8 @@ Residual exposure:
   stream can suggest a dispute.
 - **Credit-relevant steps are distinguishable (R13 is partly met).** A nullifier and proof appear only on
   encumbrance steps. Rejections, timeouts and ruling envelopes are visible as such (section 10.1 lists the exact attributes). Measures that would hide them
-  (a dummy proof on every step, acknowledgement-shaped rejections) add cost and are not in the baseline. The owner
-  parked this as an open design challenge (section 14.1).
+  (a dummy proof on every step, acknowledgement-shaped rejections) add cost and are not in the baseline. This is an
+  open design challenge (section 14.1).
 - **Submitter.** Envelopes reach the chain through designated submission nodes from a fresh account per stream
   (section 10.2).
 - **Oracle default status.** `DefaultPublished(party, inDefault)` cannot stay a network-wide event. The oracle posts
@@ -909,7 +873,7 @@ Residual exposure:
 
 ### 10.1 Metadata that identifies a step type
 
-Proposed. Function, field and event names are the names proposed for the envelope log contract; none is implemented.
+Function, field and event names are the names chosen for the envelope log contract; none is implemented.
 Every attribute below is on every validator in clear. Each one is read by the envelope log contract or by
 the Besu client itself to execute or record the transaction, so encrypting it would stop that check from running.
 
@@ -946,8 +910,7 @@ Measures that reduce the exposure, none in the baseline:
 | Uniform event names | The event difference | Same consequence as above for any event the contract must act on |
 | Arbitrator submits through one-time accounts | Which account submitted the ruling | None on-chain, but the state change from `Contested` to `Final` or `Voided` still shows |
 
-**Privacy constraints on protocol parameters** (owner, 2026-12-03; konspekt id:
-`nw-decision-uniform-protocol-parameters`). Any parameter the contract reads in clear must be the same for every
+**Privacy constraints on protocol parameters.** Any parameter the contract reads in clear must be the same for every
 stream, or it tells streams apart:
 
 - **One acknowledgement deadline for the whole network.** The contract holds a single `ackDeadlineBlocks`. A value
@@ -959,7 +922,7 @@ The values themselves are rulebook items (section 14.3).
 
 ### 10.2 Submission path
 
-Agreed by the owner on 2026-11-24 (konspekt id: `nw-decision-submission-path`). Every Besu transaction carries a
+Every Besu transaction carries a
 sender account, and a transaction first appears on the network from the node it was submitted to. Without measures,
 both would link a stream to the member behind it. The contract does not need either: it authorizes each envelope and
 acknowledgement by the member's per-deal signature (section 6).
@@ -1032,8 +995,7 @@ sequenceDiagram
 - One member can prove a deal's content alone. The chain fixes order and content, so two members cannot present
   different histories (R4, R14). A member that has lost an HSM uses its duplicate (section 6.1).
 - The regulator never receives body keys and cannot freeze or reverse a step.
-- **The header key travels in the opening envelope** (owner, 2026-11-24; konspekt ids:
-  `nw-decision-regulator-key-handover`, `nw-decision-regulator-key-in-opening-envelope`). The opening envelope carries
+- **The header key travels in the opening envelope.** The opening envelope carries
   the header key encrypted to the regulator's public key. Only the regulator can open it. Every opening envelope
   carries one, so its presence reveals nothing about a deal. The regulator acknowledges nothing on-chain and is never
   needed online for a deal to proceed; it may acknowledge privately through its own off-chain interface.
@@ -1044,7 +1006,7 @@ sequenceDiagram
   otherwise (section 10.2).
 - **Header fields:** party identifiers, agreement type, the CDM event type and date, and, in an opening envelope that
   follows a member change, the identifier of the immediately previous stream.
-- **Following a deal's history across member changes** (owner, 2026-12-03). An opening envelope's header names only
+- **Following a deal's history across member changes.** An opening envelope's header names only
   the immediately previous stream, never the full list. To go further back, the regulator opens that stream's
   opening envelope and reads its header, and so on until it reaches an opening envelope with no previous stream. The
   regulator holds the header key of every stream, so it can follow the whole chain; header size stays fixed however
@@ -1103,9 +1065,7 @@ Effect on the current contracts:
 | `ProvenanceAnchors` | Unchanged: token documents stay public. |
 | `RecordKeeperRegister` | Retired. The record keeper confirms inside the deal stream (section 9.6). |
 
-The project's accepted record for this document (konspekt id: `artifact-onchain-privacy-design`) states that the prototype
-keeps full visibility because it uses test data only (konspekt id: `nw-prototype-scope`). The owner has since chosen this design to try and decided that the prototype builds all four phases, one after
-another (2026-11-24; konspekt id: `nw-decision-prototype-builds-all-phases`).
+The prototype builds all four phases, one after another. Until a flow moves, it keeps full visibility on test data.
 
 ## 14. Open items
 
@@ -1114,17 +1074,15 @@ another (2026-11-24; konspekt id: `nw-decision-prototype-builds-all-phases`).
 **Distinguishable steps.** Outsiders can tell pledge, rejection, timeout, ruling and member-change steps apart by the
 metadata listed in section 10.1, which the contract or the Besu client must read in clear. Pledge steps could be
 hidden with a dummy nullifier and proof on every step; rejections and timeouts cannot be hidden while finality and
-deadlines are enforced on-chain. Parked by the owner on 2026-11-24 as an open design challenge (konspekt id:
-`nw-open-challenge-distinguishable-steps`). The prototype runs with the exposure; phase 1 measures it.
+deadlines are enforced on-chain. The prototype runs with the exposure; phase 1 measures it.
 
 ### 14.2 Decisions still open
 
-None. Every decision listed in earlier revisions has been taken; section 14.3 lists the rulebook items.
+None.
 
 ### 14.3 Network rulebook items
 
-Moved out of this design by the owner on 2026-12-03 (konspekt id: `nw-decision-uniform-protocol-parameters`). They
-are operating rules of the network. The design constrains them only as stated.
+These are operating rules of the network, outside this design. The design constrains them only as stated.
 
 1. **Acknowledgement deadline value.** One value for the network (section 10.1).
 2. **TimedOut handling.** Late acceptance or voiding by ruling, as in the state diagram in section 7.
@@ -1138,13 +1096,12 @@ are operating rules of the network. The design constrains them only as stated.
 
 ## 15. Sources
 
-Repository (Observed): `contracts/contracts/*.sol`; `architecture/README.md`; `docs/analysis/bank-use-of-besu.md`;
-`.konspekt/instance/nodes/investigation/investigation-onchain-data-protection.md` and the noteworthies it notes.
+Repository: `contracts/contracts/*.sol`; `contracts/scripts/deploy.ts`; `architecture/README.md`;
+`docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md`.
 
-Owner-supplied: "On-Chain Privacy Design: Encrypted Deal Streams with Shared-Chain Evidence and Selective Proofs",
+Earlier versions: "On-Chain Privacy Design: Encrypted Deal Streams with Shared-Chain Evidence and Selective Proofs",
 versions 1.1 to 1.3, 24 November 2026. This document adopts version 1.3's decisions (no private virtual machine,
-member replay, selective proof for encumbrance only, threshold escrow) and adds the acknowledgement rule the owner
-set afterwards.
+member replay, selective proof for encumbrance only, threshold escrow) and adds explicit acknowledgement.
 
 External, read 2026-11-23 and 2026-11-24, not exercised:
 
