@@ -97,7 +97,7 @@ owner. Each needs acceptance, change or removal; the owner is reviewing them in 
 | R13 | **Credit events stay inside the deal.** Business credit events (margin disputes, default notices, close-out and enforcement) are deal steps that a non-participant cannot tell apart from routine steps. Protocol events (a member's rejection of a replay, a timeout, a ruling) are visible as such; hiding them is the open design challenge in section 14.1. | A visible default signal about a firm can itself cause harm. **Accepted by the owner, 2026-12-03.** |
 | R14 | **Proof by one party.** A single member can prove a deal's content and history to an arbitrator, court or insolvency practitioner without the cooperation of the other members: it hands over the epoch keys for the business days in question, and the reader checks order against the chain and replays with the registered logic build. If the member itself cannot act, threshold escrow releases the body key (section 6.1). Whether this evidence is admissible is a legal question outside this design. | Default and insolvency are the cases where the counterparty will not cooperate. **Accepted by the owner, 2026-12-03.** |
 | R15 | **Independence between deals.** An offline or uncooperative member stalls only the deals it is a member of: their steps wait until the network acknowledgement deadline, then go to a ruling. Members that belong to many deals (holder of record, CCP, triparty agent) and network services (submission nodes, validators, the arbitrator) run with redundancy so that one outage does not stall many deals. A member that withholds acknowledgements or acts in bad faith remains exposed to legal action outside the chain under its agreements and the network rulebook; the signed, ordered record on the chain serves as evidence (R14). | A network-wide stall on one firm's outage is not acceptable in a margin process. **Accepted by the owner, 2026-12-03, with the clause on legal action added.** |
-| R16 | **Change of parties.** Novation, porting and CCP clearing can change a deal's members without exposing earlier data to a party not entitled to it. | These are existing flows (`CcpClearing`, `RepoSettlement`). |
+| R16 | **Change of parties.** Novation, porting, CCP clearing and a change of holder of record change a deal's members by closing its stream and opening a new one. A joining member receives the current state, checkable against the last state commitment, and no earlier keys; earlier history reaches it only if the continuing members hand over epoch keys for specific business days. A leaving member keeps access to the history up to its exit and nothing after. The new stream's header names only the immediately previous stream; earlier streams are reached by following each opening header back in turn (section 11). | These are existing flows (`CcpClearing`, `RepoSettlement`). **Accepted by the owner, 2026-12-03; previous-stream link narrowed by the owner to the immediate predecessor.** |
 | R17 | **Retention and erasure.** Records are kept for the regulatory retention period and can be made unreadable afterwards. | Drex was shut down partly over a data-protection conflict (press reports). |
 | R18 | **Finality stated precisely.** The design states when a step is final on the ledger and does not present ledger finality as legal settlement finality. | BIS Agorá report, cited in `docs/analysis/bank-use-of-besu.md`. |
 | R19 | **Link to the real asset.** The on-chain record of a pledge is tied to the asset's home ledger or custodian record. | A pledge record with no control over the asset has no value as collateral. |
@@ -116,7 +116,7 @@ owner. Each needs acceptance, change or removal; the owner is reviewing them in 
 | R7 | 7, 9; as relaxed in section 2.1 |
 | R13 | 5 (opaque state), 9.6, 10, 10.1; protocol events visible (14.1) |
 | R14 | 6, 6.1, 11 |
-| R15 | 7 (deadlines, timed-out state) |
+| R15 | 7 (deadlines, timed-out state), 10.2, 14.3 (redundancy) |
 | R16 | 6 (member change) |
 | R17 | 6 (epoch keys), 12; erasure is by key destruction only |
 | R18 | 7 |
@@ -379,6 +379,7 @@ flowchart LR
       H1["party identifiers"]
       H2["agreement type"]
       H3["CDM event type and date"]
+      H4["previous streamId, opening envelope only"]
     end
     subgraph pub["Public fields"]
       S["streamId, random"]
@@ -463,7 +464,8 @@ flowchart TD
 - **Member change (R16).** Novation or porting closes the stream and opens a new one with a new root key exchanged
   offline. The continuing members give the new member the current state and its salt. The new member checks that
   they hash to the last state commitment on-chain. It receives no earlier keys, so earlier envelopes stay unreadable
-  to it.
+  to it. The new stream's opening header names the immediately previous stream, so the regulator can follow a
+  deal's history back one stream at a time (section 11).
 - **Loss.** A member that loses its data recovers it from the chain with its keys. A member that loses an HSM uses
   its duplicate (section 6.1).
 
@@ -1023,7 +1025,13 @@ sequenceDiagram
   breach it escalates outside the chain. It can identify the parties from the header of that stream's other
   envelopes, if the header key is valid, or ask the submission node operator that forwarded the opening envelope
   otherwise (section 10.2).
-- **Header fields:** party identifiers, agreement type, and the CDM event type and date.
+- **Header fields:** party identifiers, agreement type, the CDM event type and date, and, in an opening envelope that
+  follows a member change, the identifier of the immediately previous stream.
+- **Following a deal's history across member changes** (owner, 2026-12-03). An opening envelope's header names only
+  the immediately previous stream, never the full list. To go further back, the regulator opens that stream's
+  opening envelope and reads its header, and so on until it reaches an opening envelope with no previous stream. The
+  regulator holds the header key of every stream, so it can follow the whole chain; header size stays fixed however
+  many times a deal changes members.
 
 ## 12. Risks
 
@@ -1107,6 +1115,8 @@ are operating rules of the network. The design constrains them only as stated.
 4. **Validator set.** The number of validators and who runs them. The design needs at least one validator that is
    party to no deal (R4).
 5. **Logic build upgrades.** The activation procedure for new builds (section 8.1).
+6. **Redundancy and conduct.** Redundancy required of members that belong to many deals and of network services, and
+   the consequences for a member that withholds acknowledgements or acts in bad faith (R15).
 
 ## 15. Sources
 
