@@ -87,11 +87,12 @@ Section 10 lists what the visible flow can still reveal by inference.
 ### 2.2 Proposed by the maintainer for the collateral context
 
 These follow from the flows in the prototype and from `docs/analysis/bank-use-of-besu.md`. None is stated by the
-owner. Each needs acceptance, change or removal.
+owner. Each needs acceptance, change or removal; the owner is reviewing them in order (konspekt id:
+`nw-decision-requirements-r11-r19`).
 
 | # | Requirement | Reason |
 |---|---|---|
-| R11 | **Single encumbrance.** The same asset lot cannot be pledged in two deals at once, and this is enforced without revealing the lot or the deals. | Collateral is only worth holding if it is not pledged elsewhere. |
+| R11 | **Single encumbrance.** In flows where the asset stays in the giver's name while it secures the deal (section 9.1), the same lot cannot be encumbered in two deals at once. The shared chain enforces this without revealing the lot, the holder's client or the deals. It relies on the holder of record's committed books being accurate (R19). | Collateral is only worth holding if it is not pledged elsewhere. **Accepted by the owner, 2026-12-03.** |
 | R12 | **Timeliness.** A step can be proved, recorded and consented within the deadline the agreement sets, including same-day margin call and intraday repo deadlines. | Proving time is the main unknown in section 8. |
 | R13 | **Credit events stay inside the deal.** Disputes, default notices, close-out and enforcement are not distinguishable from routine steps by a non-participant. | A visible default signal about a firm can itself cause harm. |
 | R14 | **Proof by one party.** A single member can prove a deal's content and history to an arbitrator, court or insolvency practitioner without the other member's cooperation. | Default and insolvency are the cases where the counterparty will not cooperate. |
