@@ -84,10 +84,10 @@ and matches the earlier proposal on metadata visible to non-participants
 (konspekt id: `nw-proposal-visibility-metadata-scope`); the owner's choice of this design accepts a visible flow.
 Section 10 lists what the visible flow can still reveal by inference.
 
-### 2.2 Proposed by the maintainer for the collateral context
+### 2.2 Proposed by the maintainer, accepted by the owner
 
 These follow from the flows in the prototype and from `docs/analysis/bank-use-of-besu.md`. None is stated by the
-owner. Each needs acceptance, change or removal; the owner is reviewing them in order (konspekt id:
+owner. The owner reviewed each one on 2026-12-03 and accepted all nine with the revised texts below (konspekt id:
 `nw-decision-requirements-r11-r19`).
 
 | # | Requirement | Reason |
@@ -100,7 +100,7 @@ owner. Each needs acceptance, change or removal; the owner is reviewing them in 
 | R16 | **Change of parties.** Novation, porting, CCP clearing and a change of holder of record change a deal's members by closing its stream and opening a new one. A joining member receives the current state, checkable against the last state commitment, and no earlier keys; earlier history reaches it only if the continuing members hand over epoch keys for specific business days. A leaving member keeps access to the history up to its exit and nothing after. The new stream's header names only the immediately previous stream; earlier streams are reached by following each opening header back in turn (section 11). | These are existing flows (`CcpClearing`, `RepoSettlement`). **Accepted by the owner, 2026-12-03; previous-stream link narrowed by the owner to the immediate predecessor.** |
 | R17 | **Retention and erasure.** A deal's records stay readable to its members and the regulator for the longest retention period that applies to any member. After it, the deal is made unreadable on the chain by destroying every copy of its keys: in members' HSMs and their duplicates, the escrow shares, the regulator's header key, and any keys released in a dispute. Ciphertext and public metadata stay on the chain permanently, so encryption, including public-key encryption of escrow shares and header keys, must remain secure beyond the retention period, and personal data stays out of envelopes. Members are free to keep their own copies of their deals' data outside the chain under their own retention policies; key destruction does not reach those copies. | Drex was shut down partly over a data-protection conflict (press reports). **Accepted by the owner, 2026-12-03, with the clause on members' own copies added.** |
 | R18 | **Finality stated precisely.** The design distinguishes three points. Recorded: the envelope is in a QBFT block, which cannot be reorganized. Final on the ledger: every member has acknowledged, or a ruling upheld the step; a Final step is never reversed on the chain, and a correction is a new step. Legally settled: when the agreement, the holder's terms or the law say so, for example on the holder's book entry or the record keeper's confirmation (section 9.6). The design never presents the first two as the third. | BIS Agorá report, cited in `docs/analysis/bank-use-of-besu.md`. **Accepted by the owner, 2026-12-03.** |
-| R19 | **Link to the real asset.** The on-chain record of a pledge is tied to the asset's home ledger or custodian record. | A pledge record with no control over the asset has no value as collateral. |
+| R19 | **Link to the real asset.** Every encumbered lot is held by a holder of record that is a member of the deal and acts on its Final steps: the holder node or custodian for bearer tokens, the record keeper for Registered and Claim assets, the triparty agent for triparty. The secured party's control rests on the holder's agreement with the parties and on the holder carrying out Final enforcement steps; a holder that fails to do so faces legal action outside the chain. For bearer tokens, the holder's committed books reconcile with its on-chain omnibus balance (section 9.7). | A pledge record with no control over the asset has no value as collateral. **Accepted by the owner, 2026-12-03.** |
 
 ### 2.3 Where the design addresses each requirement
 
@@ -111,7 +111,7 @@ owner. Each needs acceptance, change or removal; the owner is reviewing them in 
 | R4, R10 | 4, 7, 11 |
 | R5, R8 | 5, 7, 8 |
 | R6 | 6 |
-| R11, R19 | 9; pledge-style flows only (section 9.1) |
+| R11, R19 | 9; pledge-style flows only (section 9.1); books reconciled with the chain (9.7) |
 | R12 | 7, 13; no general proof per step; acknowledgement and circuit times to be measured |
 | R7 | 7, 9; as relaxed in section 2.1 |
 | R13 | 5 (opaque state), 9.6, 10, 10.1; protocol events visible (14.1) |
@@ -119,7 +119,7 @@ owner. Each needs acceptance, change or removal; the owner is reviewing them in 
 | R15 | 7 (deadlines, timed-out state), 10.2, 14.3 (redundancy) |
 | R16 | 5, 6 (member change), 11 |
 | R17 | 6, 6.1, 12; erasure is by key destruction only; members' own copies are outside it |
-| R18 | 7 |
+| R18 | 7, 9.6 |
 
 ## 3. Why existing solutions do not fully fit
 
@@ -855,6 +855,14 @@ Open for production: batching insertions per block to remove the conflict betwee
 whether daily batched pruning of retired nullifiers (with a proof that their lots are absent from the new inventory
 commitment) is still worth having once the set is a single root.
 
+### 9.7 Reconciling a holder's books with the chain
+
+Agreed by the project owner on 2026-12-03 (R19). For bearer tokens, each daily inventory commitment carries a proof
+that, for each token, the lots in the committed books add up to the holder's on-chain omnibus balance at the
+commitment block. The contract verifies it when the commitment is published. This catches books that show more than
+the holder holds. Registered and Claim assets have no on-chain balance; for them the link rests on the record keeper's
+register alone. Built in phase 3 with the encumbrance circuit.
+
 ## 10. Who sees what
 
 "Participant" means a deal member under R1.
@@ -1062,7 +1070,7 @@ has run.
 flowchart LR
   P1["Phase 1<br/>Envelope log, member replay,<br/>acknowledgements<br/>one margin call flow"]
   P2["Phase 2<br/>Regulator header key<br/>proof by one party with epoch keys"]
-  P3["Phase 3<br/>Encumbrance circuit<br/>holder inventory commitment<br/>lot lifecycle"]
+  P3["Phase 3<br/>Encumbrance circuit<br/>holder inventory commitment<br/>lot lifecycle<br/>books-to-balance proof"]
   P4["Phase 4<br/>Threshold escrow, member change,<br/>remaining flows"]
   P1 --> P2 --> P3 --> P4
 ```
@@ -1102,7 +1110,7 @@ deadlines are enforced on-chain. Parked by the owner on 2026-11-24 as an open de
 
 ### 14.2 Decisions still open
 
-1. **Requirements.** Accept, change or remove each of R11 to R19 in section 2.2.
+None. Every decision listed in earlier revisions has been taken; section 14.3 lists the rulebook items.
 
 ### 14.3 Network rulebook items
 
