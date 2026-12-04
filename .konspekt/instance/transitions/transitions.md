@@ -1738,3 +1738,5 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-assumption-design-metadata-exposure | status |  | unvalidated | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
 | edge:e-note-onchainprotect-metaexp | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
 | edge:e-sup-metaexp-besuvisibility | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
+| noteworthy:nw-decision-requirements-r11-r19 | review |  | proposed | 2026-12-04T00:52:49Z | ni:///sha-256;fYibSCfJ8hvlfjCGnj3kZRCDEHka6XtSmDj8WSBMOw8 |  |
+| edge:e-note-onchainprotect-reqs | review |  | proposed | 2026-12-04T00:52:49Z | ni:///sha-256;fYibSCfJ8hvlfjCGnj3kZRCDEHka6XtSmDj8WSBMOw8 |  |
