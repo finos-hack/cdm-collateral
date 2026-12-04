@@ -766,6 +766,31 @@ The two alternatives are weaker. The submission nodes (section 10.2) are designe
 and computing nullifiers would give them lot identifiers. A key held by the pledgor would let it derive two
 nullifiers for one lot unless another party commits the lot to its nullifier, and that party is the holder node.
 
+### 9.5 Nullifier set growth
+
+The nullifier set is append-only and unpruned in the prototype (phases 1 to 4). Each entry is 32 bytes plus the
+overhead of a Besu storage slot. At 100,000 pledges a day across the network (an assumption, not a measured figure)
+the set grows by a few GB a year. Decided by the project owner on 2026-11-26 (konspekt id:
+`nw-decision-nullifier-decommission-and-set-growth`).
+
+#### Production: nullifier set as an on-chain Merkle root
+
+For production, the contract stores only the root of an indexed Merkle tree of nullifiers, the construction used by
+Aztec, in place of one storage slot per nullifier.
+
+| Aspect | Prototype: stored set | Production: indexed Merkle root |
+|---|---|---|
+| On-chain storage | One slot per nullifier, growing without bound | One 32-byte root |
+| Check that a nullifier is unused | Contract looks up the value | The pledge proof includes a non-membership proof against the current root |
+| Insertion | Contract writes the slot | The pledge proof includes the new root after insertion; the contract checks and stores it |
+| Who keeps the full tree | The chain | Every member node, rebuilt from the `NullifierInserted` events on the chain |
+| Concurrent pledges | Independent | Two pledges built against the same root conflict; the second is rebuilt against the new root and resubmitted |
+| Circuit | Derivation and inventory membership | Adds non-membership and insertion; larger proof time |
+
+Open for production: batching insertions per block to remove the conflict between concurrent pledges, and
+whether daily batched pruning of retired nullifiers (with a proof that their lots are absent from the new inventory
+commitment) is still worth having once the set is a single root.
+
 ### 9.6 Asset-level contracts
 
 Proposed by the maintainer and agreed by the project owner on 2026-12-02 (konspekt ids:
@@ -829,31 +854,6 @@ What this costs:
   pledgor and secured party at the custodian. In this model that segregation is in the holder's books, inside one
   on-chain account. Whether that meets the rules needs legal review per jurisdiction before production. The
   prototype segregates in the holder's books (owner, 2026-12-02).
-
-### 9.5 Nullifier set growth
-
-The nullifier set is append-only and unpruned in the prototype (phases 1 to 4). Each entry is 32 bytes plus the
-overhead of a Besu storage slot. At 100,000 pledges a day across the network (an assumption, not a measured figure)
-the set grows by a few GB a year. Decided by the project owner on 2026-11-26 (konspekt id:
-`nw-decision-nullifier-decommission-and-set-growth`).
-
-#### Production: nullifier set as an on-chain Merkle root
-
-For production, the contract stores only the root of an indexed Merkle tree of nullifiers, the construction used by
-Aztec, in place of one storage slot per nullifier.
-
-| Aspect | Prototype: stored set | Production: indexed Merkle root |
-|---|---|---|
-| On-chain storage | One slot per nullifier, growing without bound | One 32-byte root |
-| Check that a nullifier is unused | Contract looks up the value | The pledge proof includes a non-membership proof against the current root |
-| Insertion | Contract writes the slot | The pledge proof includes the new root after insertion; the contract checks and stores it |
-| Who keeps the full tree | The chain | Every member node, rebuilt from the `NullifierInserted` events on the chain |
-| Concurrent pledges | Independent | Two pledges built against the same root conflict; the second is rebuilt against the new root and resubmitted |
-| Circuit | Derivation and inventory membership | Adds non-membership and insertion; larger proof time |
-
-Open for production: batching insertions per block to remove the conflict between concurrent pledges, and
-whether daily batched pruning of retired nullifiers (with a proof that their lots are absent from the new inventory
-commitment) is still worth having once the set is a single root.
 
 ### 9.7 Reconciling a holder's books with the chain
 
