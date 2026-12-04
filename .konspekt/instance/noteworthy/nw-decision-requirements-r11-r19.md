@@ -8,7 +8,7 @@ provenance:
   timestamp: 2026-12-04T00:52:49Z
   confidence: 0.9
 createdAt: 2026-12-04T00:52:49Z
-updatedAt: 2026-12-04T00:57:08Z
+updatedAt: 2026-12-04T00:58:33Z
 ```
 # Decision: the owner's verdicts on the maintainer-proposed requirements R11 to R19
 
@@ -21,3 +21,4 @@ Reviewed one at a time by the project owner, starting 2026-12-03. Text as record
 | R12 Timeliness | Accepted with revised text (acknowledgement round trip; deadline ordering) | 2026-12-04 |
 | R13 Credit events stay inside the deal | Accepted with revised text (business events hidden; protocol events visible) | 2026-12-04 |
 | R14 Proof by one party | Accepted with revised text (other members; escrow route; admissibility outside scope) | 2026-12-04 |
+| R15 Independence between deals | Accepted with revised text and an added clause on off-chain legal action against bad-faith actors | 2026-12-04 |
