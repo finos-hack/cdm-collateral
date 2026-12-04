@@ -514,3 +514,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-sup-fullvis-besuvisibility | supersedes | noteworthy:nw-assumption-prototype-full-visibility | noteworthy:nw-assumption-besu-visibility |  | proposed |
 | e-note-onchainprotect-metaexp | notes | node:investigation-onchain-data-protection | noteworthy:nw-assumption-design-metadata-exposure |  | proposed |
 | e-sup-metaexp-besuvisibility | supersedes | noteworthy:nw-assumption-design-metadata-exposure | noteworthy:nw-assumption-besu-visibility |  | proposed |
+| e-note-onchainprotect-reqs | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-requirements-r11-r19 |  | proposed |

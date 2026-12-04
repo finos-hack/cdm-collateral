@@ -1,0 +1,20 @@
+```yaml
+id: nw-decision-requirements-r11-r19
+kind: decision
+review: proposed
+provenance:
+  conversationId: onchain-data-protection
+  sourceRef: ni:///sha-256;fYibSCfJ8hvlfjCGnj3kZRCDEHka6XtSmDj8WSBMOw8
+  timestamp: 2026-12-04T00:52:49Z
+  confidence: 0.9
+createdAt: 2026-12-04T00:52:49Z
+updatedAt: 2026-12-04T00:52:49Z
+```
+# Decision: the owner's verdicts on the maintainer-proposed requirements R11 to R19
+
+Reviewed one at a time by the project owner, starting 2026-12-03. Text as recorded in
+`docs/architecture/onchain-privacy.md` section 2.2.
+
+| Requirement | Verdict | Date |
+|---|---|---|
+| R11 Single encumbrance | Accepted with revised text (pledge-style flows; relies on holder's books) | 2026-12-03 |
