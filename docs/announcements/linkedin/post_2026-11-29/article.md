@@ -2,7 +2,7 @@
 platform: linkedin
 format: article
 date: 2026-11-29
-url:
+url: https://www.linkedin.com/pulse/cdm-collateral-finos-tokenized-workflows-permissioned-denis-urusov-snexc/
 title: "CDM Collateral at FINOS: tokenized collateral workflows in CDM on a permissioned ledger, and how the project was recorded"
 cover: images/cover.png
 announces: "the CDM Collateral prototype at FINOS, how konspekt recorded its decisions, and what it has built so far"
