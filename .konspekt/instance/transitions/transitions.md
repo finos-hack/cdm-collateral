@@ -1751,3 +1751,4 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-sup-metaexp-besuvisibility | review |  | proposed | 2026-12-03T13:13:36Z | ni:///sha-256;X-g-NMWOTZhXnJxyNlxbQNlLPjH5h4t887kEpv7_CAM |  |
 | noteworthy:nw-decision-requirements-r11-r19 | review |  | proposed | 2026-12-04T00:52:49Z | ni:///sha-256;fYibSCfJ8hvlfjCGnj3kZRCDEHka6XtSmDj8WSBMOw8 |  |
 | edge:e-note-onchainprotect-reqs | review |  | proposed | 2026-12-04T00:52:49Z | ni:///sha-256;fYibSCfJ8hvlfjCGnj3kZRCDEHka6XtSmDj8WSBMOw8 |  |
+| noteworthy:nw-decision-requirements-r11-r19 | review | proposed | proposed | 2026-12-04T00:55:05Z | ni:///sha-256;Zx_LJJ6OhyUyFWIWngi-wOKAidve3DvHqMnbqQzkhvk |  |
