@@ -1744,3 +1744,4 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-requirements-r11-r19 | review | proposed | proposed | 2026-12-04T00:56:31Z | ni:///sha-256;UMiIfy8JzO9uzAZpbFh-jp2EFaLhXCw0sHwSCWx-il8 |  |
 | noteworthy:nw-decision-requirements-r11-r19 | review | proposed | proposed | 2026-12-04T00:57:08Z | ni:///sha-256;hTmfHfw1HYRumS33xv4dUT0ZagCBmSjgJH-3jwzMbts |  |
 | noteworthy:nw-decision-requirements-r11-r19 | review | proposed | proposed | 2026-12-04T00:58:33Z | ni:///sha-256;YCL-lgdQ6Ew7sJRf3NX7fIrKAgdNfKYTXwdh_FVs0JY |  |
+| noteworthy:nw-decision-requirements-r11-r19 | review | proposed | proposed | 2026-12-04T01:05:15Z | ni:///sha-256;Cr6cGJryCuBAlt-lsJgtcUsZbAss7QRoOrTlJzWTbz4 |  |
