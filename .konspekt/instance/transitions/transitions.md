@@ -1741,3 +1741,4 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-requirements-r11-r19 | review |  | proposed | 2026-12-04T00:52:49Z | ni:///sha-256;fYibSCfJ8hvlfjCGnj3kZRCDEHka6XtSmDj8WSBMOw8 |  |
 | edge:e-note-onchainprotect-reqs | review |  | proposed | 2026-12-04T00:52:49Z | ni:///sha-256;fYibSCfJ8hvlfjCGnj3kZRCDEHka6XtSmDj8WSBMOw8 |  |
 | noteworthy:nw-decision-requirements-r11-r19 | review | proposed | proposed | 2026-12-04T00:55:05Z | ni:///sha-256;Zx_LJJ6OhyUyFWIWngi-wOKAidve3DvHqMnbqQzkhvk |  |
+| noteworthy:nw-decision-requirements-r11-r19 | review | proposed | proposed | 2026-12-04T00:56:31Z | ni:///sha-256;UMiIfy8JzO9uzAZpbFh-jp2EFaLhXCw0sHwSCWx-il8 |  |
