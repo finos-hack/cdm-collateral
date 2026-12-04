@@ -126,7 +126,7 @@ Every row is designed and none is built. "Phase" is the prototype phase that fir
 | R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader replays with the registered build; escrow if the member cannot act. | 6, 6.1, 11 | 2; escrow 4 |
 | R15 | Independence between deals | A member stalls only its own deals; timeout leads to a ruling; redundancy for shared members and network services; legal action outside the chain for bad faith. | 7, 10.2, 14.3 | 1 |
 | R16 | Change of parties | Stream closed and reopened under a new root key; the joining member checks state and salt against the last commitment; the opening header names only the previous stream, and earlier streams are followed back in turn. | 5, 6, 11 | 4 |
-| R17 | Retention and erasure | Readable for the longest retention period of any member; erasure by destroying every copy of the keys; post-quantum or hybrid public-key encryption; members' own copies outside the chain are theirs. | 6, 6.1, 12 | Not demonstrated |
+| R17 | Retention and erasure | Readable for the longest retention period of any member; erasure by destroying every copy of the keys; post-quantum or hybrid public-key encryption; members' own copies outside the chain are theirs. | 6, 6.1, 12 | 4 |
 | R18 | Finality stated precisely | Three points: recorded, final on the ledger, legally settled. | 7, 9.6 | 1 |
 | R19 | Link to the real asset | Holder of record per asset type, a member of the deal acting on Final steps; control under its agreement with the parties; books reconciled with the on-chain omnibus balance. | 9, 9.6, 9.7 | 3 |
 
@@ -1080,7 +1080,7 @@ flowchart LR
   P1["Phase 1<br/>Envelope log, member replay,<br/>acknowledgements<br/>one margin call flow"]
   P2["Phase 2<br/>Regulator header key<br/>proof by one party with epoch keys"]
   P3["Phase 3<br/>Encumbrance circuit<br/>holder inventory commitment<br/>lot lifecycle<br/>books-to-balance proof"]
-  P4["Phase 4<br/>Threshold escrow, member change,<br/>remaining flows"]
+  P4["Phase 4<br/>Threshold escrow, member change,<br/>key destruction, remaining flows"]
   P1 --> P2 --> P3 --> P4
 ```
 
@@ -1089,7 +1089,7 @@ flowchart LR
 | 1 | R1, R3, R4, R6, R9, R10, R15; deterministic replay on one flow, with findings 1 to 8 of the replay review fixed | What an outsider can infer; acknowledgement cost |
 | 2 | R2, R14 | Regulator model; key derivation |
 | 3 | R11 with the lot lifecycle of section 9.2; proving time of the circuit | Production nullifier set (section 9.5) |
-| 4 | R16, R8 across the flows | Readiness for a wider trial |
+| 4 | R16, R8 across the flows; R17 by destroying every key copy of one closed test deal and showing its envelopes no longer open | Readiness for a wider trial |
 
 Effect on the current contracts:
 
