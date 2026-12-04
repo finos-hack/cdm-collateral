@@ -8,7 +8,7 @@ provenance:
   timestamp: 2026-12-04T00:52:49Z
   confidence: 0.9
 createdAt: 2026-12-04T00:52:49Z
-updatedAt: 2026-12-04T03:16:44Z
+updatedAt: 2026-12-04T03:25:03Z
 ```
 # Decision: the owner's verdicts on the maintainer-proposed requirements R11 to R19
 
@@ -25,3 +25,4 @@ Reviewed one at a time by the project owner, starting 2026-12-03. Text as record
 | R16 Change of parties | Accepted with revised text; header carries only the immediately previous stream id, earlier streams traversed recursively | 2026-12-04 |
 | R17 Retention and erasure | Accepted with revised text; members may keep off-chain copies under their own retention policies; post-quantum choice for public-key wrapping goes to the phase 1 specification | 2026-12-04 |
 | R18 Finality stated precisely | Accepted with revised text (recorded, final on the ledger, legally settled) | 2026-12-04 |
+| R19 Link to the real asset | Accepted with revised text; books-to-balance proof added to the daily inventory commitment (section 9.7, phase 3) | 2026-12-04 |
