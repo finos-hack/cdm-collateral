@@ -1955,3 +1955,11 @@ excluded.
 | task-linkedin-post-2026-11-29 | ee678e90a52e525b9e3277c1af010b5a582e6cfd | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-11-28T21:23:02Z |
 | task-linkedin-post-2026-11-29 | 3e1de3d7872ce9192d924bc9118943eca1845979 | docs/announcements/linkedin/article_html.py | 2026-11-28T21:27:09Z |
 | task-linkedin-post-2026-11-29 | 3e1de3d7872ce9192d924bc9118943eca1845979 | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-11-28T21:27:09Z |
+| task-linkedin-post-2026-11-29 | 68cddea6023e4583f90505ba9d29f3a9669739e6 | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-12-04T13:44:43Z |
+| task-linkedin-post-2026-11-29 | 68cddea6023e4583f90505ba9d29f3a9669739e6 | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-12-04T13:44:43Z |
+| task-linkedin-post-2026-11-29 | 024e4d376094ee8bd29f65eb354b599ed5682614 | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-12-04T13:44:43Z |
+| task-linkedin-post-2026-11-29 | 024e4d376094ee8bd29f65eb354b599ed5682614 | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-12-04T13:44:43Z |
+| task-linkedin-post-2026-11-29 | 20a28ee71b1f051d556105b46f1b8554c674da0b | docs/announcements/linkedin/article_html.py | 2026-12-04T13:44:43Z |
+| task-linkedin-post-2026-11-29 | 20a28ee71b1f051d556105b46f1b8554c674da0b | docs/announcements/linkedin/post_2026-11-29/article.html | 2026-12-04T13:44:43Z |
+| task-linkedin-post-2026-11-29 | 13f00cdf6fc96194a101f8596809323357ee8e7a | docs/announcements/linkedin/README.md | 2026-12-04T13:44:43Z |
+| task-linkedin-post-2026-11-29 | 13f00cdf6fc96194a101f8596809323357ee8e7a | docs/announcements/linkedin/post_2026-11-29/article.md | 2026-12-04T13:44:43Z |
