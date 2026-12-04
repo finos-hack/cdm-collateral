@@ -76,7 +76,7 @@ are commercially sensitive, and a deal's record has to stand as evidence in a di
 | R5 | Public logic | Deal logic is public and identified by a hash. Terms and data are encrypted. In this design the hash identifies a build of the CDM workflow service (section 5). | Owner, design discussion |
 | R6 | Keys | Keys are distributed to deal members offline. | Owner, design discussion |
 | R7 | Enforcement | First stated as: rules over hidden values are enforced on-chain by zero-knowledge proofs. Relaxed by the owner's choice of this design: single encumbrance is enforced on-chain by a proof; every other rule is enforced by member replay with an explicit acknowledgement. | Owner's decision to try this design (konspekt id: `nw-decision-onchain-privacy-encrypted-streams`) |
-| R8 | Scale | The prototype has 47 workflows (`docs/analysis/cdm-workflow-task-map.md`, `README.md`; Observed) and two tokenized test assets (`architecture/README.md`; Observed). The design must carry that number of flows, thousands of rules and asset types in the high hundreds. A circuit per rule or per asset type does not meet this. | Owner's requirements statement (konspekt id: `nw-requirements-onchain-privacy`) |
+| R8 | Scale | The prototype has 47 workflows (`docs/analysis/cdm-workflow-task-map.md`, `README.md`; Observed) and four tokenized test assets, tUST, tMMF, tUSD and tAGY (`contracts/scripts/deploy.ts`; Observed). The design must carry that number of flows, thousands of rules and asset types in the high hundreds. A circuit per rule or per asset type does not meet this. | Owner's requirements statement (konspekt id: `nw-requirements-onchain-privacy`) |
 
 **R3 and R9 together.** A non-participant sees that some deal step happened and can check that it was recorded in
 order. It sees no content and cannot identify the parties. This is the maintainer's reading of the two statements
@@ -102,24 +102,33 @@ owner. The owner reviewed each one on 2026-12-03 and accepted all nine with the 
 | R18 | **Finality stated precisely.** The design distinguishes three points. Recorded: the envelope is in a QBFT block, which cannot be reorganized. Final on the ledger: every member has acknowledged, or a ruling upheld the step; a Final step is never reversed on the chain, and a correction is a new step. Legally settled: when the agreement, the holder's terms or the law say so, for example on the holder's book entry or the record keeper's confirmation (section 9.6). The design never presents the first two as the third. | BIS Agorá report, cited in `docs/analysis/bank-use-of-besu.md`. **Accepted by the owner, 2026-12-03.** |
 | R19 | **Link to the real asset.** Every encumbered lot is held by a holder of record that is a member of the deal and acts on its Final steps: the holder node or custodian for bearer tokens, the record keeper for Registered and Claim assets, the triparty agent for triparty. The secured party's control rests on the holder's agreement with the parties and on the holder carrying out Final enforcement steps; a holder that fails to do so faces legal action outside the chain. For bearer tokens, the holder's committed books reconcile with its on-chain omnibus balance (section 9.7). | A pledge record with no control over the asset has no value as collateral. **Accepted by the owner, 2026-12-03.** |
 
-### 2.3 Where the design addresses each requirement
+### 2.3 How the design meets each requirement
 
-| Requirement | Section |
-|---|---|
-| R1, R2, R3 | 5, 6, 10, 11 |
-| R9 | 4, 5, 10 |
-| R4, R10 | 4, 7, 11 |
-| R5, R8 | 5, 7, 8 |
-| R6 | 6 |
-| R11, R19 | 9; pledge-style flows only (section 9.1); books reconciled with the chain (9.7) |
-| R12 | 7, 13; no general proof per step; acknowledgement and circuit times to be measured |
-| R7 | 7, 9; as relaxed in section 2.1 |
-| R13 | 5 (opaque state), 9.6, 10, 10.1; protocol events visible (14.1) |
-| R14 | 6, 6.1, 11 |
-| R15 | 7 (deadlines, timed-out state), 10.2, 14.3 (redundancy) |
-| R16 | 5, 6 (member change), 11 |
-| R17 | 6, 6.1, 12; erasure is by key destruction only; members' own copies are outside it |
-| R18 | 7, 9.6 |
+Every row is designed and none is built. "Phase" is the prototype phase that first shows the requirement running
+(section 13). R1 to R10 are the owner's; R11 to R19 were proposed by the maintainer and accepted by the owner on
+2026-12-03.
+
+| Req. | Requirement | What the design does | Sections | Phase |
+|---|---|---|---|---|
+| R1 | Members see all | Deal root key exchanged offline among all members; header and body keys derived from it. Every role the deal names is a member. | 5, 6 | 1 |
+| R2 | Regulator sees part | Header key delivered encrypted to the regulator's public key in each opening envelope. The header holds parties, agreement type, CDM event type and date, and the previous stream. | 5, 11 | 2 |
+| R3 | Others see no data | Header and body encrypted; random stream identifier; submission through designated nodes from a fresh account per stream; tokens held in holder omnibus accounts; the oracle's default flag moved into deal streams. | 5, 9.6, 10, 10.2 | 1 |
+| R9 | Flow visible to all | Envelopes, hash chain and acknowledgements are on every validator in clear. The metadata this exposes is recorded (konspekt id: `nw-assumption-design-metadata-exposure`). | 4, 5, 10, 10.1 | 1 |
+| R4 | Record beyond the deal's parties | Every QBFT validator stores every envelope; at least one validator is party to no deal. | 4, 14.3 | 1 |
+| R10 | Evidence beyond the deal's parties | Order, hash chain, signed acknowledgements, proofs and rulings are on the chain. | 7, 11 | 1 |
+| R5 | Public logic | Logic registry entry per release: tag, commit hash, artifact digest, SLSA provenance, activation block. One build hash covers all flows. Signed reference datasets. | 8.1, 8.2 | 1 |
+| R6 | Keys distributed offline | Root key exchanged at agreement signing. Body key wrapped by an HSM key-encryption key; one-business-day epoch keys derived in the HSM with HKDF. Duplicate HSM for own loss; 2-of-3 escrow for third parties. | 6, 6.1 | 1; escrow 4 |
+| R7 | Enforcement (as relaxed) | Single encumbrance enforced on-chain by a proof and the nullifier set. Every other rule enforced by member replay of one deal with an explicit acknowledgement; replay made deterministic. | 7, 8.3, 8.4, 9 | 1; proof 3 |
+| R8 | Scale | Rules stay in the CDM Java engine; one fixed circuit independent of flow and asset type. | 8, 9 | 4 |
+| R11 | Single encumbrance | Holder of record derives each lot's nullifier and commits its inventory daily; lot lifecycle (split, retire and renumber, substitution, enforcement); title-transfer flows exempt; decommission records in the encrypted body; append-only nullifier set, Merkle root for production. | 9.1 to 9.5 | 3 |
+| R12 | Timeliness | One network acknowledgement deadline, shorter than the shortest business deadline; only pledges carry a proof. Acknowledgement latency and proving time are measured. | 7, 10.1, 14.3 | 1 and 3 |
+| R13 | Credit events stay inside the deal | Disputes, default notices, close-out and enforcement are ordinary encrypted steps; enforcement is a book entry at the holder. Protocol events (rejection, timeout, ruling) stay visible: open challenge. | 9.6, 10, 10.1, 14.1 | 1 |
+| R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader replays with the registered build; escrow if the member cannot act. | 6, 6.1, 11 | 2; escrow 4 |
+| R15 | Independence between deals | A member stalls only its own deals; timeout leads to a ruling; redundancy for shared members and network services; legal action outside the chain for bad faith. | 7, 10.2, 14.3 | 1 |
+| R16 | Change of parties | Stream closed and reopened under a new root key; the joining member checks state and salt against the last commitment; the opening header names only the previous stream, and earlier streams are followed back in turn. | 5, 6, 11 | 4 |
+| R17 | Retention and erasure | Readable for the longest retention period of any member; erasure by destroying every copy of the keys; post-quantum or hybrid public-key encryption; members' own copies outside the chain are theirs. | 6, 6.1, 12 | Not demonstrated |
+| R18 | Finality stated precisely | Three points: recorded, final on the ledger, legally settled. | 7, 9.6 | 1 |
+| R19 | Link to the real asset | Holder of record per asset type, a member of the deal acting on Final steps; control under its agreement with the parties; books reconciled with the on-chain omnibus balance. | 9, 9.6, 9.7 | 3 |
 
 ## 3. Why existing solutions do not fully fit
 
