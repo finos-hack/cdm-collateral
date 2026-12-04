@@ -6,8 +6,8 @@ evidence on the shared chain.
 | | |
 |---|---|
 | Status | Draft, 2026-12-04. The design chosen to try. Nothing in this document is implemented or measured. |
-| Open items | Section 14: one open design challenge and the network rulebook items. |
-| Inputs | The prototype's contracts and architecture; `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md`; design document versions 1.1 to 1.3 (section 15) |
+| Open items | Section 15: one open design challenge and the network rulebook items. |
+| Inputs | The prototype's contracts and architecture; `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md`; design document versions 1.1 to 1.3 (section 16) |
 
 **How to read this document.** Statements about the current prototype were read from this repository on the branch
 `investigation/onchain-data-protection` and name the file they come from. Everything else is design: it has not been
@@ -23,8 +23,8 @@ row). Every participant therefore holds the full chain state. The contracts put 
 amounts and credit events on that chain in clear.
 
 Every contract below is fully visible in the current prototype. That is acceptable while the prototype uses test
-data, and holds for each flow until the flow moves to encrypted streams (section 13). Under this design, the metadata
-listed in section 10 stays visible to every participant.
+data, and holds for each flow until the flow moves to encrypted streams (section 14). Under this design, the metadata
+listed in section 11 stays visible to every participant.
 
 Leak inventory (`contracts/contracts/*.sol`, event signatures):
 
@@ -38,7 +38,7 @@ Leak inventory (`contracts/contracts/*.sol`, event signatures):
 | `TripartySettlement` | `TermsProposed` (giver, receiver, agent), `Deposited` (token, amount), `RepoRequested` (purchase price), `TradeEndPrepared` (repurchase price) |
 | `PortfolioReconciliation` | `SnapshotCommitted` (party, counterparty), `ResultCommitted` (break count) |
 | `OracleFeed` | `DefaultPublished(party, inDefault)`: a network-wide flag that a firm is in default. `PricePublished` is market data. |
-| `ProvenanceAnchors`, `RecordKeeperRegister`, `TokenizedCollateral` | Asset-level records: token balances and transfers, token documents, record keeper confirmations. Assessed in section 9.6. |
+| `ProvenanceAnchors`, `RecordKeeperRegister`, `TokenizedCollateral` | Asset-level records: token balances and transfers, token documents, record keeper confirmations. Assessed in section 10.6. |
 
 CDM document bodies are already off-chain in the payload store, readable by the call's two counterparties
 (`architecture/README.md`, CDM payload store row). The exposure is the on-chain record.
@@ -66,7 +66,7 @@ are commercially sensitive, and a deal's record has to stand as evidence in a di
 
 **R3 and R9 together.** A non-participant sees that some deal step happened and can check that it was recorded in
 order. It sees no content and cannot identify the parties. This design accepts a visible flow on that basis.
-Section 10 lists what the visible flow can still reveal by inference.
+Section 11 lists what the visible flow can still reveal by inference.
 
 ### 2.2 Requirements for the collateral context
 
@@ -74,42 +74,42 @@ These follow from the flows in the prototype and from `docs/analysis/bank-use-of
 
 | # | Requirement | Reason |
 |---|---|---|
-| R11 | **Single encumbrance.** In flows where the asset stays in the giver's name while it secures the deal (section 9.1), the same lot cannot be encumbered in two deals at once. The shared chain enforces this without revealing the lot, the holder's client or the deals. It relies on the holder of record's committed books being accurate (R19). | Collateral is only worth holding if it is not pledged elsewhere. |
+| R11 | **Single encumbrance.** In flows where the asset stays in the giver's name while it secures the deal (section 10.1), the same lot cannot be encumbered in two deals at once. The shared chain enforces this without revealing the lot, the holder's client or the deals. It relies on the holder of record's committed books being accurate (R19). | Collateral is only worth holding if it is not pledged elsewhere. |
 | R12 | **Timeliness.** Within the business deadlines the agreement sets, including same-day margin call and intraday repo and triparty deadlines, a step is recorded, replayed and acknowledged by every member, and on pledge steps the encumbrance proof is produced and verified. The network acknowledgement deadline is shorter than the shortest business deadline of any flow. | Acknowledgement latency (measured in phase 1) and proving time of the encumbrance circuit (measured in phase 3) are the unknowns. |
-| R13 | **Credit events stay inside the deal.** Business credit events (margin disputes, default notices, close-out and enforcement) are deal steps that a non-participant cannot tell apart from routine steps. Protocol events (a member's rejection of a replay, a timeout, a ruling) are visible as such; hiding them is the open design challenge in section 14.1. | A visible default signal about a firm can itself cause harm. |
+| R13 | **Credit events stay inside the deal.** Business credit events (margin disputes, default notices, close-out and enforcement) are deal steps that a non-participant cannot tell apart from routine steps. Protocol events (a member's rejection of a replay, a timeout, a ruling) are visible as such; hiding them is the open design challenge in section 15.1. | A visible default signal about a firm can itself cause harm. |
 | R14 | **Proof by one party.** A single member can prove a deal's content and history to an arbitrator, court or insolvency practitioner without the cooperation of the other members: it hands over the epoch keys for the business days in question, and the reader checks order against the chain and replays with the registered logic build. If the member itself cannot act, threshold escrow releases the body key (section 6.1). Whether this evidence is admissible is a legal question outside this design. | Default and insolvency are the cases where the counterparty will not cooperate. |
 | R15 | **Independence between deals.** An offline or uncooperative member stalls only the deals it is a member of: their steps wait until the network acknowledgement deadline, then go to a ruling. Members that belong to many deals (holder of record, CCP, triparty agent) and network services (submission nodes, validators, the arbitrator) run with redundancy so that one outage does not stall many deals. A member that withholds acknowledgements or acts in bad faith remains exposed to legal action outside the chain under its agreements and the network rulebook; the signed, ordered record on the chain serves as evidence (R14). | A network-wide stall on one firm's outage is not acceptable in a margin process. |
-| R16 | **Change of parties.** Novation, porting, CCP clearing and a change of holder of record change a deal's members by closing its stream and opening a new one. A joining member receives the current state, checkable against the last state commitment, and no earlier keys; earlier history reaches it only if the continuing members hand over epoch keys for specific business days. A leaving member keeps access to the history up to its exit and nothing after. The new stream's header names only the immediately previous stream; earlier streams are reached by following each opening header back in turn (section 11). | These are existing flows (`CcpClearing`, `RepoSettlement`). |
+| R16 | **Change of parties.** Novation, porting, CCP clearing and a change of holder of record change a deal's members by closing its stream and opening a new one. A joining member receives the current state, checkable against the last state commitment, and no earlier keys; earlier history reaches it only if the continuing members hand over epoch keys for specific business days. A leaving member keeps access to the history up to its exit and nothing after. The new stream's header names only the immediately previous stream; earlier streams are reached by following each opening header back in turn (section 12). | These are existing flows (`CcpClearing`, `RepoSettlement`). |
 | R17 | **Retention and erasure.** A deal's records stay readable to its members and the regulator for the longest retention period that applies to any member. After it, the deal is made unreadable on the chain by destroying every copy of its keys: in members' HSMs and their duplicates, the escrow shares, the regulator's header key, and any keys released in a dispute. Ciphertext and public metadata stay on the chain permanently, so encryption, including public-key encryption of escrow shares and header keys, must remain secure beyond the retention period, and personal data stays out of envelopes. Members are free to keep their own copies of their deals' data outside the chain under their own retention policies; key destruction does not reach those copies. | Drex was shut down partly over a data-protection conflict (press reports). |
-| R18 | **Finality stated precisely.** The design distinguishes three points. Recorded: the envelope is in a QBFT block, which cannot be reorganized. Final on the ledger: every member has acknowledged, or a ruling upheld the step; a Final step is never reversed on the chain, and a correction is a new step. Legally settled: when the agreement, the holder's terms or the law say so, for example on the holder's book entry or the record keeper's confirmation (section 9.6). The design never presents the first two as the third. | BIS Agorá report, cited in `docs/analysis/bank-use-of-besu.md`. |
-| R19 | **Link to the real asset.** Every encumbered lot is held by a holder of record that is a member of the deal and acts on its Final steps: the holder node or custodian for bearer tokens, the record keeper for Registered and Claim assets, the triparty agent for triparty. The secured party's control rests on the holder's agreement with the parties and on the holder carrying out Final enforcement steps; a holder that fails to do so faces legal action outside the chain. For bearer tokens, the holder's committed books reconcile with its on-chain omnibus balance (section 9.7). | A pledge record with no control over the asset has no value as collateral. |
+| R18 | **Finality stated precisely.** The design distinguishes three points. Recorded: the envelope is in a QBFT block, which cannot be reorganized. Final on the ledger: every member has acknowledged, or a ruling upheld the step; a Final step is never reversed on the chain, and a correction is a new step. Legally settled: when the agreement, the holder's terms or the law say so, for example on the holder's book entry or the record keeper's confirmation (section 10.6). The design never presents the first two as the third. | BIS Agorá report, cited in `docs/analysis/bank-use-of-besu.md`. |
+| R19 | **Link to the real asset.** Every encumbered lot is held by a holder of record that is a member of the deal and acts on its Final steps: the holder node or custodian for bearer tokens, the record keeper for Registered and Claim assets, the triparty agent for triparty. The secured party's control rests on the holder's agreement with the parties and on the holder carrying out Final enforcement steps; a holder that fails to do so faces legal action outside the chain. For bearer tokens, the holder's committed books reconcile with its on-chain omnibus balance (section 10.7). | A pledge record with no control over the asset has no value as collateral. |
 
 ### 2.3 How the design meets each requirement
 
 Every row is designed and none is built. "Phase" is the prototype phase that first shows the requirement running
-(section 13).
+(section 14).
 
 | Req. | Requirement | What the design does | Sections | Phase |
 |---|---|---|---|---|
 | R1 | Members see all | Deal root key exchanged offline among all members; header and body keys derived from it. Every role the deal names is a member. | 5, 6 | 1 |
-| R2 | Regulator sees part | Header key delivered encrypted to the regulator's public key in each opening envelope. The header holds parties, agreement type, CDM event type and date, and the previous stream. | 5, 11 | 2 |
-| R3 | Others see no data | Header and body encrypted; random stream identifier; submission through designated nodes from a fresh account per stream; tokens held in holder omnibus accounts; the oracle's default flag moved into deal streams. | 5, 9.6, 10, 10.2 | 1 |
-| R9 | Flow visible to all | Envelopes, hash chain and acknowledgements are on every validator in clear. The metadata this exposes is listed in section 10. | 4, 5, 10, 10.1 | 1 |
-| R4 | Record beyond the deal's parties | Every QBFT validator stores every envelope; at least one validator is party to no deal. | 4, 14.3 | 1 |
-| R10 | Evidence beyond the deal's parties | Order, hash chain, signed acknowledgements, proofs and rulings are on the chain. | 7, 11 | 1 |
-| R5 | Public logic | Logic registry entry per release: tag, commit hash, artifact digest, SLSA provenance, activation block. One build hash covers all flows. Signed reference datasets. | 8.1, 8.2 | 1 |
+| R2 | Regulator sees part | Header key delivered encrypted to the regulator's public key in each opening envelope. The header holds parties, agreement type, CDM event type and date, and the previous stream. | 5, 12 | 2 |
+| R3 | Others see no data | Header and body encrypted; random stream identifier; submission through designated nodes from a fresh account per stream; tokens held in holder omnibus accounts; the oracle's default flag moved into deal streams. | 5, 10.6, 11, 11.2 | 1 |
+| R9 | Flow visible to all | Envelopes, hash chain and acknowledgements are on every validator in clear. The metadata this exposes is listed in section 11. | 4, 5, 8, 11, 11.1 | 1 |
+| R4 | Record beyond the deal's parties | Every QBFT validator stores every envelope; at least one validator is party to no deal. | 4, 8, 15.3 | 1 |
+| R10 | Evidence beyond the deal's parties | Order, hash chain, signed acknowledgements, proofs and rulings are on the chain. | 7, 8, 12 | 1 |
+| R5 | Public logic | Logic registry entry per release: tag, commit hash, artifact digest, SLSA provenance, activation block. One build hash covers all flows. Signed reference datasets. | 9.1, 9.2 | 1 |
 | R6 | Keys distributed offline | Root key exchanged at agreement signing. Body key wrapped by an HSM key-encryption key; one-business-day epoch keys derived in the HSM with HKDF. Duplicate HSM for own loss; 2-of-3 escrow for third parties. | 6, 6.1 | 1; escrow 4 |
-| R7 | Enforcement (as relaxed) | Single encumbrance enforced on-chain by a proof and the nullifier set. Every other rule enforced by member replay of one deal with an explicit acknowledgement; replay made deterministic. | 7, 8.3, 8.4, 9 | 1; proof 3 |
-| R8 | Scale | Rules stay in the CDM Java engine; one fixed circuit independent of flow and asset type. | 8, 9 | 4 |
-| R11 | Single encumbrance | Holder of record derives each lot's nullifier and commits its inventory daily; lot lifecycle (split, retire and renumber, substitution, enforcement); title-transfer flows exempt; decommission records in the encrypted body; append-only nullifier set, Merkle root for production. | 9.1 to 9.5 | 3 |
-| R12 | Timeliness | One network acknowledgement deadline, shorter than the shortest business deadline; only pledges carry a proof. Acknowledgement latency and proving time are measured. | 7, 10.1, 14.3 | 1 and 3 |
-| R13 | Credit events stay inside the deal | Disputes, default notices, close-out and enforcement are ordinary encrypted steps; enforcement is a book entry at the holder. Protocol events (rejection, timeout, ruling) stay visible: open challenge. | 9.6, 10, 10.1, 14.1 | 1 |
-| R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader replays with the registered build; escrow if the member cannot act. | 6, 6.1, 11 | 2; escrow 4 |
-| R15 | Independence between deals | A member stalls only its own deals; timeout leads to a ruling; redundancy for shared members and network services; legal action outside the chain for bad faith. | 7, 10.2, 14.3 | 1 |
-| R16 | Change of parties | Stream closed and reopened under a new root key; the joining member checks state and salt against the last commitment; the opening header names only the previous stream, and earlier streams are followed back in turn. | 5, 6, 11 | 4 |
-| R17 | Retention and erasure | Readable for the longest retention period of any member; erasure by destroying every copy of the keys; post-quantum or hybrid public-key encryption; members' own copies outside the chain are theirs. | 6, 6.1, 12 | 4 |
-| R18 | Finality stated precisely | Three points: recorded, final on the ledger, legally settled. | 7, 9.6 | 1 |
-| R19 | Link to the real asset | Holder of record per asset type, a member of the deal acting on Final steps; control under its agreement with the parties; books reconciled with the on-chain omnibus balance. | 9, 9.6, 9.7 | 3 |
+| R7 | Enforcement (as relaxed) | Single encumbrance enforced on-chain by a proof and the nullifier set. Every other rule enforced by member replay of one deal with an explicit acknowledgement; replay made deterministic. | 7, 9.3, 9.4, 10 | 1; proof 3 |
+| R8 | Scale | Rules stay in the CDM Java engine; one fixed circuit independent of flow and asset type. | 9, 10 | 4 |
+| R11 | Single encumbrance | Holder of record derives each lot's nullifier and commits its inventory daily; lot lifecycle (split, retire and renumber, substitution, enforcement); title-transfer flows exempt; decommission records in the encrypted body; append-only nullifier set, Merkle root for production. | 10.1 to 10.5 | 3 |
+| R12 | Timeliness | One network acknowledgement deadline, shorter than the shortest business deadline; only pledges carry a proof. Acknowledgement latency and proving time are measured. | 7, 8, 11.1, 15.3 | 1 and 3 |
+| R13 | Credit events stay inside the deal | Disputes, default notices, close-out and enforcement are ordinary encrypted steps; enforcement is a book entry at the holder. Protocol events (rejection, timeout, ruling) stay visible: open challenge. | 10.6, 11, 11.1, 15.1 | 1 |
+| R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader replays with the registered build; escrow if the member cannot act. | 6, 6.1, 12 | 2; escrow 4 |
+| R15 | Independence between deals | A member stalls only its own deals; timeout leads to a ruling; redundancy for shared members and network services; legal action outside the chain for bad faith. | 7, 8, 11.2, 15.3 | 1 |
+| R16 | Change of parties | Stream closed and reopened under a new root key; the joining member checks state and salt against the last commitment; the opening header names only the previous stream, and earlier streams are followed back in turn. | 5, 6, 12 | 4 |
+| R17 | Retention and erasure | Readable for the longest retention period of any member; erasure by destroying every copy of the keys; post-quantum or hybrid public-key encryption; members' own copies outside the chain are theirs. | 6, 6.1, 13 | 4 |
+| R18 | Finality stated precisely | Three points: recorded, final on the ledger, legally settled. | 7, 8, 10.6 | 1 |
+| R19 | Link to the real asset | Holder of record per asset type, a member of the deal acting on Final steps; control under its agreement with the parties; books reconciled with the on-chain omnibus balance. | 10, 10.6, 10.7 | 3 |
 
 ## 3. Why existing solutions do not fully fit
 
@@ -263,13 +263,13 @@ marks the feature deprecated, and the Besu version the prototype uses has no pri
   Canton does not rest on immutability. It rests on a flow visible to all participants (R9), history held by every
   validator, and continued use of the existing Besu network and CDM Java service.
 - **Canton hides more.** Under Canton a non-participant does not learn that a deal step happened. Under this design
-  it does, by requirement (R9), and can draw inferences from timing and volume (section 10).
+  it does, by requirement (R9), and can draw inferences from timing and volume (section 11).
 - **Paladin and Canton exist.** Both have running code, documentation and users. This design has none and the
-  project would own the protocol (section 12).
+  project would own the protocol (section 13).
 - **Rules are enforced by the deal's members, as in Paladin and Canton.** Only single encumbrance is enforced
-  on-chain by a proof (section 9).
+  on-chain by a proof (section 10).
 - **Canton prevents double pledging without a circuit.** This design needs a custom circuit, a nullifier set and the
-  lot lifecycle of section 9.2.
+  lot lifecycle of section 10.2.
 - **A new key scheme.** Canton and Paladin handle key distribution themselves. This design needs the scheme in
   section 6 and the operations around it.
 
@@ -385,7 +385,7 @@ flowchart LR
 Rules for the fields:
 
 - `streamId` is random and agreed offline. It is not derived from the parties.
-- The opening envelope also carries the header key encrypted to the regulator's public key (section 11).
+- The opening envelope also carries the header key encrypted to the regulator's public key (section 12).
 - The state commitment is an opaque salted hash. No lifecycle label is public.
 - **The logic build hash is a declaration by the submitter.** The contract checks that the hash is in the logic
   registry. It cannot check that the submitter ran that build. The other members' replay with the same build is what
@@ -450,7 +450,7 @@ flowchart TD
   offline. The continuing members give the new member the current state and its salt. The new member checks that
   they hash to the last state commitment on-chain. It receives no earlier keys, so earlier envelopes stay unreadable
   to it. The new stream's opening header names the immediately previous stream, so the regulator can follow a
-  deal's history back one stream at a time (section 11).
+  deal's history back one stream at a time (section 12).
 - **Loss.** A member that loses its data recovers it from the chain with its keys. A member that loses an HSM uses
   its duplicate (section 6.1).
 
@@ -559,13 +559,15 @@ Rules:
   dispute are steps of the deal logic. Each is its own envelope, submitted by the consenting member, and
   acknowledged by the others.
 - **A rejection** is a signed statement that the member's replay produced a different result. It moves the step to
-  Contested and to the dispute path (section 11).
+  Contested and to the dispute path (section 12).
 - **One step at a time per stream.** The contract accepts the next sequence number only after the previous step is
   Final or Voided. If two members submit the same sequence number, the first ordered is accepted and the other is
   rejected and retried.
 - **Deadlines.** The acknowledgement deadline is one network-wide number of blocks, held by the envelope log
-  contract and set in the network rulebook (section 14.3). No stream carries its own value (section 10.1). An
+  contract and set in the network rulebook (section 15.3). No stream carries its own value (section 11.1). An
   unresponsive member stalls only the streams it belongs to (R15).
+
+The envelope log contract that carries out these rules is specified in section 8.
 
 What enforces what:
 
@@ -582,7 +584,71 @@ No node outside the deal checks a CDM rule. All of a deal's members acting toget
 record a step that breaks a rule. Canton and Paladin have the same property. Block finality under QBFT is ledger
 finality; it is not legal settlement finality (`docs/analysis/bank-use-of-besu.md`).
 
-## 8. Rules, flows and asset types at scale
+## 8. Envelope log contract
+
+The envelope log contract is the one on-chain component that every deal uses. It orders each deal's steps, records
+acknowledgements, decides when a step is final, enforces the acknowledgement deadline and accepts rulings. It never
+sees plaintext and knows nothing about CDM or collateral: it handles stream identifiers, sequence numbers, hashes,
+signatures, block numbers and step states only. A fault in it affects every deal on the network, so it is kept as
+small as the design allows. Function, field and event names are the names chosen for it; none is implemented.
+
+### 8.1 What it stores
+
+The envelopes themselves are carried in transaction call data, which every validator keeps in its block history. The
+contract stores only what it needs for its checks.
+
+| Scope | Stored |
+|---|---|
+| Per stream | Stream identifier; the members' per-deal signing public keys, fixed at opening; sequence number of the latest step; hash of the latest envelope; state of the latest step; the block at which its acknowledgement deadline passes; which members have acknowledged it; whether the stream is closed |
+| Network-wide | `ackDeadlineBlocks`; `arbitratorKey`; the addresses of the logic registry, the reference data registry, the proof verifier, the nullifier set and the inventory commitments |
+
+Every validator must keep full block history, since the call data is the only copy of each envelope on the chain.
+
+### 8.2 Functions
+
+| Function | Called by | Checks | Effect |
+|---|---|---|---|
+| `openStream` | Any account (a fresh account per stream, section 11.2) | The stream identifier is unused; the opening envelope is signed by every member key it lists; a regulator header-key field is present | Stream opened with its member keys; step 0 Recorded |
+| `submitEnvelope` | Any account, carrying a member's signature | The stream is open; the previous step is Final or Voided; the sequence number is the next one; the previous-envelope hash matches; the signature verifies against a member key; the logic build and reference datasets are registered and active; the epoch number is not later than the block's business date. On pledge steps: the proof verifies against the current or previous inventory commitment, and the nullifier is not in the set | Step Recorded; deadline set to the current block plus `ackDeadlineBlocks`; on pledge steps the nullifier is inserted |
+| `acknowledge` | Any account, carrying a member's signature | The step is Recorded and its deadline has not passed; the signer is a member other than the submitter and has not acknowledged it yet; the state commitment matches the recorded one | Acknowledgement recorded; when every other member has acknowledged, the step is Final |
+| `reject` | Any account, carrying a member's signature | The step is Recorded; the signer is a member other than the submitter | Step Contested |
+| `markTimedOut` | Any account | The step is Recorded and its deadline has passed | Step TimedOut |
+| `submitRuling` | Any account, carrying the arbitrator's signature | The step is Contested or TimedOut; the signature verifies against `arbitratorKey` | Step Final or Voided, as the ruling says |
+| `closeStream` | Any account, carrying every member's signature | The latest step is Final or Voided | Stream closed; no further steps accepted |
+
+A contract cannot act on its own, so a passed deadline takes effect only when someone calls `markTimedOut`. Any
+member, or the arbitrator, has reason to.
+
+The logic registry, the reference data registry, the inventory commitments with their books-to-balance proof
+(section 10.7), the nullifier set and the escrow release record are separate contracts. The envelope log reads them
+and, on pledge steps, writes to the nullifier set; it does not manage them.
+
+### 8.3 Events
+
+`StreamOpened`, `EnvelopeRecorded` (stream, sequence number, envelope hash), `Acknowledged` (stream, sequence number,
+member index), `StepFinal`, `StepContested`, `StepTimedOut`, `StepRuled` (outcome), `StreamClosed` and
+`NullifierInserted`. Member services follow their streams from these events. Several of them show the type of a step
+to any reader (section 11.1).
+
+### 8.4 What it checks and what it leaves to others
+
+| Checked by the contract | Left to others |
+|---|---|
+| Order and the hash chain of each stream | That a step obeys the CDM rules: the other members' replay |
+| That a submission, acknowledgement or rejection is signed by a member of the stream | That the submitter ran the build it declared: the other members' replay with that build |
+| That the declared logic build and reference datasets are registered and active | That the ciphertexts decrypt, and that the state commitment is correct: the members' replay |
+| The acknowledgement deadline, and the TimedOut state | That the regulator's encrypted header key is valid: the regulator's monitoring (section 12) |
+| That a ruling is signed with the arbitrator key | What the ruling decides: the arbitrator |
+| On pledge steps, the proof and that the nullifier is unused | That the holder's books match the real asset: the books-to-balance proof and the holder's agreement (section 10.7) |
+| When a step is Final | When a step is legally settled (R18) |
+
+### 8.5 Load
+
+Each step costs one envelope transaction and one acknowledgement transaction per other member, all sent to this one
+contract. A two-member deal therefore makes two transactions per step, and a deal with a custodian three. Phase 1
+measures the cost and the throughput the network can carry.
+
+## 9. Rules, flows and asset types at scale
 
 Replay runs off-chain, in each member's collateral workflow service. The chain records each envelope, the state
 commitment it claims, and every member's acknowledgement. It does not execute the CDM rules (section 7).
@@ -591,7 +657,7 @@ commitment it claims, and every member's acknowledgement. It does not execute th
   (`architecture/README.md`). No second implementation is written. Adding a rule or an asset type is a change to the service or its
   reference data.
 
-### 8.1 Logic build identity
+### 9.1 Logic build identity
 
 The logic build hash in each envelope identifies exactly one released build of the workflow service. A registry entry
 holds:
@@ -617,7 +683,7 @@ holds:
   a future activation block, so members can install it before it applies. The procedure belongs in the network
   rulebook.
 
-### 8.2 Signed reference data
+### 9.2 Signed reference data
 
 Eligibility schedules, haircut tables and prices change independently of the code, so they are versioned separately.
 
@@ -634,7 +700,7 @@ Eligibility schedules, haircut tables and prices change independently of the cod
 - A deal-specific schedule is part of the deal's terms. Putting even its hash in a public registry would let an
   outsider match two deals that use the same schedule, so it stays inside the deal's state.
 
-### 8.3 Replay scope
+### 9.3 Replay scope
 
 A replay covers **one deal**: one stream, one step at a time.
 
@@ -647,9 +713,9 @@ A replay covers **one deal**: one stream, one step at a time.
 - **Consequence:** rules that span several agreements, such as concentration limits across a member's whole
   collateral book, or cross-agreement netting, cannot be part of the shared replay. They remain checks each member
   runs on its own data before it submits or acknowledges. A rule that must be shared across agreements needs a
-  stream whose members cover all of those agreements, as with the CCP rulebook stream (section 10).
+  stream whose members cover all of those agreements, as with the CCP rulebook stream (section 11).
 
-### 8.4 Deterministic replay
+### 9.4 Deterministic replay
 
 Every member has to compute the same state commitment from the same envelope. Beyond the inputs in 8.3, that needs:
 
@@ -660,14 +726,14 @@ Every member has to compute the same state commitment from the same envelope. Be
 The current service reads prices, haircuts and the business date live instead of from the envelope. Phase 1 fixes
 findings 1 to 8 of `docs/analysis/replay-determinism-review.md`.
 
-## 9. Collateral assets
+## 10. Collateral assets
 
 Option A1 is the design: the asset stays on its home ledger or with its holder of record, and the deal records an
 encumbrance. Confidential tokens (A2, for example Zeto) are deferred.
 
 **Holder of record.** The party that holds a lot while it is encumbered: the custodian under a control agreement, the
 triparty agent, or the CCP. In the prototype, initial margin sits in the collateral control contract, which has no
-operator. A designated holder node plays the custodian's part for it (section 9.4).
+operator. A designated holder node plays the custodian's part for it (section 10.4).
 
 - The holder of record is a member of every deal that encumbers its lots (R1). Once each business day it publishes a
   commitment to its inventory of lots.
@@ -692,7 +758,7 @@ sequenceDiagram
   C->>C: Check nullifier not in the set, then insert it
 ```
 
-### 9.1 Which flows carry an encumbrance proof
+### 10.1 Which flows carry an encumbrance proof
 
 Only flows where the asset stays in the giver's name while it secures the deal: initial margin pledged under a
 control agreement or into the control contract, triparty allocations, and pledge-style CSAs. These are the flows in
@@ -702,7 +768,7 @@ Title-transfer flows (variation margin under a title-transfer CSA, bilateral rep
 Ownership passes to the receiver, and the token ledger or CSD prevents a second transfer of the same asset as it
 prevents any double spend. Rehypothecation by the receiver is its right under title transfer.
 
-### 9.2 Lot lifecycle
+### 10.2 Lot lifecycle
 
 | Event | Rule |
 |---|---|
@@ -724,14 +790,14 @@ The example below follows one lot of five apples held by a custodian.
 | 5 | Deal X ends; L2 is retired and reissued as L4 | tag-7f3a |
 | 6 | L4 is pledged to deal Y with its own nullifier | tag-7f3a, tag-c91e |
 
-### 9.3 Decommission records
+### 10.3 Decommission records
 
 Every step that releases a lot (return, substitution, enforcement) carries, inside its encrypted body, the nullifier
 it releases and the retired and new lot identifiers. Deal participants and the regulator can therefore account for
 every nullifier from pledge to release. The release is not recorded in clear: a public link between a release and
-its pledge would show each pledge's duration and the timing of returns (section 10.1).
+its pledge would show each pledge's duration and the timing of returns (section 11.1).
 
-### 9.4 Holder of record for contract-held initial margin
+### 10.4 Holder of record for contract-held initial margin
 
 A designated holder node, one per asset ledger,
 publishes the daily inventory commitment for the lots the control contract holds and derives their nullifiers with
@@ -739,11 +805,11 @@ a key in its HSM. It learns which lots are pledged and when, which is what a cus
 knows today. It is a member of the deals whose lots it holds, and it can be run by the asset ledger's operator. In
 production the role falls to the real custodian, tokenization platform or triparty agent.
 
-The two alternatives are weaker. The submission nodes (section 10.2) are designed to learn nothing about any deal,
+The two alternatives are weaker. The submission nodes (section 11.2) are designed to learn nothing about any deal,
 and computing nullifiers would give them lot identifiers. A key held by the pledgor would let it derive two
 nullifiers for one lot unless another party commits the lot to its nullifier, and that party is the holder node.
 
-### 9.5 Nullifier set growth
+### 10.5 Nullifier set growth
 
 The nullifier set is append-only and unpruned in the prototype (phases 1 to 4). Each entry is 32 bytes plus the
 overhead of a Besu storage slot. At 100,000 pledges a day across the network (an assumption, not a measured figure)
@@ -767,7 +833,7 @@ Open for production: batching insertions per block to remove the conflict betwee
 whether daily batched pruning of retired nullifiers (with a proof that their lots are absent from the new inventory
 commitment) is still worth having once the set is a single root.
 
-### 9.6 Asset-level contracts
+### 10.6 Asset-level contracts
 
 What each contract exposes today (`contracts/contracts/*.sol`, `contracts/scripts/deploy.ts`):
 
@@ -784,7 +850,7 @@ Design:
 
 | Contract | Proposal |
 |---|---|
-| `TokenizedCollateral` | **Omnibus accounts at the holder of record.** Members' tokens sit in one account per holder of record. Who owns which lot, and what is encumbered, is kept in the holder's books. The holder commits to those books once each business day through the inventory commitment (section 9). Pledge, title transfer, return, substitution and enforcement between two clients of the same holder are book entries made by the holder when the deal step is Final, and no token moves on-chain. The holder is a member of the deal, replays the step and acknowledges it, so it acts only on steps it has checked. A token moves on-chain only between two holders' omnibus accounts. That shows the asset, the quantity and the two holders, but not the clients. Tokens are minted straight into an omnibus account, so a member's holdings never sit in a public account of its own. `mint` is restricted to the issuer. |
+| `TokenizedCollateral` | **Omnibus accounts at the holder of record.** Members' tokens sit in one account per holder of record. Who owns which lot, and what is encumbered, is kept in the holder's books. The holder commits to those books once each business day through the inventory commitment (section 10). Pledge, title transfer, return, substitution and enforcement between two clients of the same holder are book entries made by the holder when the deal step is Final, and no token moves on-chain. The holder is a member of the deal, replays the step and acknowledges it, so it acts only on steps it has checked. A token moves on-chain only between two holders' omnibus accounts. That shows the asset, the quantity and the two holders, but not the clients. Tokens are minted straight into an omnibus account, so a member's holdings never sit in a public account of its own. `mint` is restricted to the issuer. |
 | `ProvenanceAnchors` | **Unchanged.** Issuance, terms, custody arrangements, constitution and valuation describe the asset and are public in the real market too. The anchoring account is the issuer or record keeper, whose identity is public. Rule: a document about one holder's position, or one deal, goes in that deal's stream, never in this contract. |
 | `RecordKeeperRegister` | **Retired.** The record keeper of a Registered or Claim asset is the holder of record for that asset. It keeps the register (its books), publishes the inventory commitment and derives the nullifiers. It is a member of every deal that moves its asset. Its confirmation is an envelope it submits into the deal stream, carrying its own register reference in the encrypted body. Rules REG-1, REG-2 and REG-4 become deal logic: the transfer or enforcement step completes only on a Final confirmation envelope. The record keeper's acknowledgement does not do this job: an acknowledgement says that its replay matched, while the confirmation says that its register has been updated (section 7). |
 
@@ -809,7 +875,7 @@ Holder of record by asset type, which follows from this:
 
 | Asset type | Holder of record | Books kept by |
 |---|---|---|
-| Bearer token on the shared chain (tUST, tUSD, tAGY in the prototype) | Designated holder node (section 9.4); in production the custodian or tokenization platform | Holder node |
+| Bearer token on the shared chain (tUST, tUSD, tAGY in the prototype) | Designated holder node (section 10.4); in production the custodian or tokenization platform | Holder node |
 | Registered or Claim asset (tMMF) | The record keeper (the fund's transfer agent) | Record keeper's register |
 | Asset held by a triparty agent | The triparty agent | Triparty agent |
 
@@ -817,7 +883,7 @@ What this costs:
 
 - **Ownership rests on the holder's books (R19).** A client's evidence of its holding is the deal streams it is
   a member of, plus the holder's daily inventory commitment. This matches holding through a custodian omnibus account
-  at a CSD today. A holder that misstates its books is the risk already listed in section 12.
+  at a CSD today. A holder that misstates its books is the risk already listed in section 13.
 - **Inter-holder movements stay visible.** With one holder node in the prototype there are none. Production with
   several custodians shows the holder-to-holder flows.
 - **The holder learns every movement of its clients' assets.** That is what a custodian knows today, and it is a
@@ -828,7 +894,7 @@ What this costs:
   on-chain account. Whether that meets the rules needs legal review per jurisdiction before production. The
   prototype segregates in the holder's books.
 
-### 9.7 Reconciling a holder's books with the chain
+### 10.7 Reconciling a holder's books with the chain
 
 For bearer tokens, each daily inventory commitment carries a proof
 that, for each token, the lots in the committed books add up to the holder's on-chain omnibus balance at the
@@ -836,7 +902,7 @@ commitment block. The contract verifies it when the commitment is published. Thi
 the holder holds. Registered and Claim assets have no on-chain balance; for them the link rests on the record keeper's
 register alone. Built in phase 3 with the encumbrance circuit.
 
-## 10. Who sees what
+## 11. Who sees what
 
 "Participant" means a deal member under R1.
 
@@ -859,11 +925,11 @@ Residual exposure:
 - **Activity pattern.** Stream count, step count and timing are visible by requirement (R9). A burst of steps on one
   stream can suggest a dispute.
 - **Credit-relevant steps are distinguishable (R13 is partly met).** A nullifier and proof appear only on
-  encumbrance steps. Rejections, timeouts and ruling envelopes are visible as such (section 10.1 lists the exact attributes). Measures that would hide them
+  encumbrance steps. Rejections, timeouts and ruling envelopes are visible as such (section 11.1 lists the exact attributes). Measures that would hide them
   (a dummy proof on every step, acknowledgement-shaped rejections) add cost and are not in the baseline. This is an
-  open design challenge (section 14.1).
+  open design challenge (section 15.1).
 - **Submitter.** Envelopes reach the chain through designated submission nodes from a fresh account per stream
-  (section 10.2).
+  (section 11.2).
 - **Oracle default status.** `DefaultPublished(party, inDefault)` cannot stay a network-wide event. The oracle posts
   a default envelope into each affected deal stream, as a member of those deals.
 - **CCP data.** Each member's margin statement belongs in the stream of that member's deal with the CCP. Default
@@ -871,7 +937,7 @@ Residual exposure:
 - Measures available for production: batching, randomized submission delay, padding. Phase 1 measures the exposure
   before any of them is chosen.
 
-### 10.1 Metadata that identifies a step type
+### 11.1 Metadata that identifies a step type
 
 Function, field and event names are the names chosen for the envelope log contract; none is implemented.
 Every attribute below is on every validator in clear. Each one is read by the envelope log contract or by
@@ -918,9 +984,9 @@ stream, or it tells streams apart:
 - **One arbitrator key for the whole network.** A key per deal or per counterparty pair would let an observer group
   streams by key.
 
-The values themselves are rulebook items (section 14.3).
+The values themselves are rulebook items (section 15.3).
 
-### 10.2 Submission path
+### 11.2 Submission path
 
 Every Besu transaction carries a
 sender account, and a transaction first appears on the network from the node it was submitted to. Without measures,
@@ -959,14 +1025,14 @@ distributes. This design takes that structure and adds to it.
 | Spreading what operators learn | A participant can connect to several sequencers to reduce its trust in any one. | Members rotate among submission nodes, so each operator sees only part of a member's activity. | **Enhancement:** rotation is a stated rule of the design. |
 | Censorship by one operator | Fewer than one third of the BFT ordering nodes may be faulty; a participant can use several sequencers. | Resubmission of the same signed transaction to another submission node; QBFT tolerates fewer than one third faulty validators. | Equivalent. |
 | Separation from other trust roles | Sequencer operators also hold the retained message history (section 3.3). | Submission is separate from escrow (section 6.1); a submission node holds no keys and no deal data. | **Enhancement:** knowledge of submitters is not combined with recovery powers. |
-| What other participants learn | Nothing: there is no broadcast to participants. | That some stream is active and when, by requirement R9 (section 10.1). | Canton hides more here. This design shows the flow by requirement. |
+| What other participants learn | Nothing: there is no broadcast to participants. | That some stream is active and when, by requirement R9 (section 11.1). | Canton hides more here. This design shows the flow by requirement. |
 
 Canton sources: ordering and consensus (https://docs.canton.network/overview/reference/ordering-consensus),
 decentralization of sequencers and sequencer connections (https://docs.canton.network/overview/reference/decentralization).
 Read 2026-11-24; Canton was not run. The statement that Canton's retained history records the sender of each message
 follows from participants being authenticated sequencer members; the storage format was not checked.
 
-## 11. Regulator access and disputes
+## 12. Regulator access and disputes
 
 ```mermaid
 sequenceDiagram
@@ -1003,7 +1069,7 @@ sequenceDiagram
   An opening envelope whose encrypted header key it cannot decrypt, or whose header does not open with that key, is a
   breach it escalates outside the chain. It can identify the parties from the header of that stream's other
   envelopes, if the header key is valid, or ask the submission node operator that forwarded the opening envelope
-  otherwise (section 10.2).
+  otherwise (section 11.2).
 - **Header fields:** party identifiers, agreement type, the CDM event type and date, and, in an opening envelope that
   follows a member change, the identifier of the immediately previous stream.
 - **Following a deal's history across member changes.** An opening envelope's header names only
@@ -1012,12 +1078,12 @@ sequenceDiagram
   regulator holds the header key of every stream, so it can follow the whole chain; header size stays fixed however
   many times a deal changes members.
 
-## 12. Risks
+## 13. Risks
 
 | Risk | Effect | Measure |
 |---|---|---|
 | No rule check outside the deal | All members of a deal together can record an invalid step | Holder of record as a member of asset steps; same property as Canton and Paladin |
-| Replay is not deterministic | Honest members compute different commitments; steps are contested for no reason | Determinism requirements in section 8; replay tests across builds |
+| Replay is not deterministic | Honest members compute different commitments; steps are contested for no reason | Determinism requirements in section 9; replay tests across builds |
 | Uncoordinated upgrade | Members on different builds cannot acknowledge each other | Logic registry with activation blocks; rulebook procedure |
 | Member offline | Its streams stall until the deadline, then go to a ruling | Deadlines; operational standards for members |
 | Member loses an HSM | Cannot read its deals or derive epoch keys until restored | Duplicate HSM or HSM cluster with the same key-encryption key (section 6.1) |
@@ -1025,14 +1091,14 @@ sequenceDiagram
 | Ciphertext is permanent | Data cannot be erased, only made unreadable by destroying keys. Brazil's central bank cited a data-protection conflict when it shut Drex down (press reports) | Keep personal data out of envelopes; legal review per jurisdiction (R17) |
 | Flaw in the encumbrance circuit | A lot could be encumbered twice, or a valid pledge refused | Small fixed circuit; independent review |
 | Holder of record misstates its inventory | Encumbrances of assets that do not exist | Inherent to A1; holder controls and audit |
-| Book segregation of initial margin not accepted by regulators | Omnibus model unusable for initial margin in production | Legal review per jurisdiction before production (section 9.6) |
+| Book segregation of initial margin not accepted by regulators | Omnibus model unusable for initial margin in production | Legal review per jurisdiction before production (section 10.6) |
 | Public-key encryption broken while ciphertext is still on the chain | Escrow shares and header keys become readable, and with them deal bodies and headers | Post-quantum or hybrid algorithms for escrow shares and header-key delivery, chosen in the phase 1 specification (R17) |
-| Submission node operator logs origins | It learns which member submitted the transactions it forwarded | Operators party to no deal; rotation among submission nodes; submission kept separate from escrow (section 10.2) |
+| Submission node operator logs origins | It learns which member submitted the transactions it forwarded | Operators party to no deal; rotation among submission nodes; submission kept separate from escrow (section 11.2) |
 | Validator collusion | Reordering or censorship. QBFT tolerates fewer than one third faulty validators | Validator set larger than any deal, with at least one validator that is party to no deal |
 | The project owns the protocol | No vendor support and no outside review by default | Standard primitives; commission a review before production use |
 | Acknowledgement volume | One transaction per member per step | Measure in phase 1 |
 
-## 13. Prototype plan
+## 14. Prototype plan
 
 Each phase ends with something that runs on the local Besu network. No requirement is claimed as met until its phase
 has run.
@@ -1050,7 +1116,7 @@ flowchart LR
 |---|---|---|
 | 1 | R1, R3, R4, R6, R9, R10, R15; deterministic replay on one flow, with findings 1 to 8 of the replay review fixed | What an outsider can infer; acknowledgement cost |
 | 2 | R2, R14 | Regulator model; key derivation |
-| 3 | R11 with the lot lifecycle of section 9.2; proving time of the circuit | Production nullifier set (section 9.5) |
+| 3 | R11 with the lot lifecycle of section 10.2; proving time of the circuit | Production nullifier set (section 10.5) |
 | 4 | R16, R8 across the flows; R17 by destroying every key copy of one closed test deal and showing its envelopes no longer open | Readiness for a wider trial |
 
 Effect on the current contracts:
@@ -1058,43 +1124,44 @@ Effect on the current contracts:
 | Current contract | In this design |
 |---|---|
 | `MarginCall`, `RepoSettlement`, `SecuritiesLoan`, `TripartySettlement`, `PortfolioReconciliation` | State machines move into the workflow service's replay logic. Events become envelopes. |
-| `CollateralControl` | Escrow rules move into the replay logic. Asset movement becomes an encumbrance under section 9. |
+| `CollateralControl` | Escrow rules move into the replay logic. Asset movement becomes an encumbrance under section 10. |
 | `CcpClearing` | One stream per member with the CCP, and one stream for the rulebook's members. |
 | `OracleFeed` | `PricePublished` stays public as committed reference data. `DefaultPublished` becomes per-deal envelopes. |
-| `TokenizedCollateral` | Balances move into holder omnibus accounts; client holdings and movements are book entries of the holder of record (section 9.6). |
+| `TokenizedCollateral` | Balances move into holder omnibus accounts; client holdings and movements are book entries of the holder of record (section 10.6). |
 | `ProvenanceAnchors` | Unchanged: token documents stay public. |
-| `RecordKeeperRegister` | Retired. The record keeper confirms inside the deal stream (section 9.6). |
+| `RecordKeeperRegister` | Retired. The record keeper confirms inside the deal stream (section 10.6). |
 
 The prototype builds all four phases, one after another. Until a flow moves, it keeps full visibility on test data.
 
-## 14. Open items
+## 15. Open items
 
-### 14.1 Open design challenge
+### 15.1 Open design challenge
 
 **Distinguishable steps.** Outsiders can tell pledge, rejection, timeout, ruling and member-change steps apart by the
-metadata listed in section 10.1, which the contract or the Besu client must read in clear. Pledge steps could be
+metadata listed in section 11.1, which the contract or the Besu client must read in clear. Pledge steps could be
 hidden with a dummy nullifier and proof on every step; rejections and timeouts cannot be hidden while finality and
 deadlines are enforced on-chain. The prototype runs with the exposure; phase 1 measures it.
 
-### 14.2 Decisions still open
+### 15.2 Decisions still open
 
-None.
+1. **Changes to the envelope log contract in production** (section 8). A new contract for new streams, with existing
+   streams moved by closing and reopening them, or an upgradeable contract whose changes the rulebook governs.
 
-### 14.3 Network rulebook items
+### 15.3 Network rulebook items
 
 These are operating rules of the network, outside this design. The design constrains them only as stated.
 
-1. **Acknowledgement deadline value.** One value for the network (section 10.1).
+1. **Acknowledgement deadline value.** One value for the network (section 11.1).
 2. **TimedOut handling.** Late acceptance or voiding by ruling, as in the state diagram in section 7.
-3. **Arbitrator.** Who holds the single network arbitrator key (section 10.1); the market operator in the prototype is
+3. **Arbitrator.** Who holds the single network arbitrator key (section 11.1); the market operator in the prototype is
    a candidate.
 4. **Validator set.** The number of validators and who runs them. The design needs at least one validator that is
    party to no deal (R4).
-5. **Logic build upgrades.** The activation procedure for new builds (section 8.1).
+5. **Logic build upgrades.** The activation procedure for new builds (section 9.1).
 6. **Redundancy and conduct.** Redundancy required of members that belong to many deals and of network services, and
    the consequences for a member that withholds acknowledgements or acts in bad faith (R15).
 
-## 15. Sources
+## 16. Sources
 
 Repository: `contracts/contracts/*.sol`; `contracts/scripts/deploy.ts`; `architecture/README.md`;
 `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md`.
