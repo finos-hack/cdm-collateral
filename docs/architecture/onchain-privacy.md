@@ -642,11 +642,47 @@ to any reader (section 11.1).
 | On pledge steps, the proof and that the nullifier is unused | That the holder's books match the real asset: the books-to-balance proof and the holder's agreement (section 10.7) |
 | When a step is Final | When a step is legally settled (R18) |
 
-### 8.5 Load
+### 8.5 Load and scale
 
-Each step costs one envelope transaction and one acknowledgement transaction per other member, all sent to this one
-contract. A two-member deal therefore makes two transactions per step, and a deal with a custodian three. Phase 1
-measures the cost and the throughput the network can carry.
+**One contract does not limit throughput.** The EVM processes the transactions of a block one after another; a
+transaction to a shared contract costs the same gas and time as one to a contract of its own. Each stream has its own
+storage slots, and the contract keeps no network-wide counter or list that every step updates, so steps of different
+deals never write the same storage. The only shared write is the nullifier set, a lookup keyed by nullifier, touched
+by pledge steps only. State grows with the number of streams, not steps: a step overwrites its stream's few slots, and
+the envelopes sit in block history.
+
+**The limit is the chain's sustained throughput.** Each step costs one envelope transaction and one acknowledgement
+transaction per other member:
+
+transactions per day = active deals × steps per deal per day × members per deal
+
+Illustration, on assumptions that are not market data (one margin cycle per agreement per day, about 5 steps, 2.3
+members on average, activity within a 3-hour window):
+
+| Active agreements | Transactions per day | Peak transactions per second |
+|---|---|---|
+| 20,000 | about 230,000 | about 21 |
+| 100,000 | about 1.15 million | about 107 |
+| 300,000 | about 3.5 million | about 320 |
+
+Besu's maintainers report QBFT results with four validators from about 430 to 1,200 transactions per second,
+depending on the workload, and note that the rate a chain can sustain is lower than its short peak. Envelopes are
+heavier than those test transactions (1 to 2 KB of ciphertext and signature checks). A sustained few hundred
+transactions per second is the working assumption until phase 1 measures it. Pledge steps cost more gas for the proof
+check but are a small share of steps. At 20,000 agreements the envelopes add about 25 GB a year to block history.
+
+**If the chain becomes the limit**, in this order:
+
+1. **Batch acknowledgements at the submission node.** A submission node, which is party to no deal, combines
+   acknowledgements from unrelated members into one transaction. Acknowledgements are about half of all
+   transactions. Batching by member is not used: one account acknowledging many streams would link those streams to
+   the same member, which the fresh account per stream prevents (section 11.2).
+2. **Network settings.** A shorter block period and a higher block gas limit, within what the validators can process.
+3. **More than one network**, each with its own envelope log. Each network is a smaller crowd for a deal to hide in,
+   and assets moving between networks need a bridge.
+
+Phase 1 measures sustained throughput with envelope-sized transactions, and whether Besu executes transactions to
+the same contract that touch different storage slots in parallel.
 
 ### 8.6 Instances
 
@@ -1130,7 +1166,7 @@ sequenceDiagram
 | Submission node operator logs origins | It learns which member submitted the transactions it forwarded | Operators party to no deal; rotation among submission nodes; submission kept separate from escrow (section 11.2) |
 | Validator collusion | Reordering or censorship. QBFT tolerates fewer than one third faulty validators | Validator set larger than any deal, with at least one validator that is party to no deal |
 | The project owns the protocol | No vendor support and no outside review by default | Standard primitives; commission a review before production use |
-| Acknowledgement volume | One transaction per member per step | Measure in phase 1 |
+| Chain throughput | One transaction per envelope and per acknowledgement; at high deal volume the chain, not the contract, is the limit | Measure sustained throughput in phase 1; batch acknowledgements at the submission node; then network settings (section 8.5) |
 
 ## 14. Prototype plan
 
@@ -1148,7 +1184,7 @@ flowchart LR
 
 | Phase | Shows | Informs |
 |---|---|---|
-| 1 | R1, R3, R4, R6, R9, R10, R15; deterministic replay on one flow, with findings 1 to 8 of the replay review fixed | What an outsider can infer; acknowledgement cost |
+| 1 | R1, R3, R4, R6, R9, R10, R15; deterministic replay on one flow, with findings 1 to 8 of the replay review fixed | What an outsider can infer; acknowledgement cost; sustained throughput with envelope-sized transactions (section 8.5) |
 | 2 | R2, R14 | Regulator model; key derivation |
 | 3 | R11 with the lot lifecycle of section 10.2; proving time of the circuit | Production nullifier set (section 10.5) |
 | 4 | R16, R8 across the flows; R17 by destroying every key copy of one closed test deal and showing its envelopes no longer open | Readiness for a wider trial |
@@ -1205,10 +1241,12 @@ Earlier versions: "On-Chain Privacy Design: Encrypted Deal Streams with Shared-C
 versions 1.1 to 1.3, 24 November 2026. This document adopts version 1.3's decisions (no private virtual machine,
 member replay, selective proof for encumbrance only, threshold escrow) and adds explicit acknowledgement.
 
-External, read 2026-11-23 and 2026-11-24, not exercised:
+External, read 2026-11-23 to 2026-12-05, not exercised:
 
 - Hulek, Peresini, Homoliak, "A Unified Framework for Contract-Validated Benchmarking of Zero-Knowledge Proving
   Systems", IACR ePrint 2026/1729, https://eprint.iacr.org/2026/1729 (cost of general proofs; reason for section 4.1)
+- Besu QBFT performance test results, Hyperledger wiki, https://wiki.hyperledger.org/x/HQPBBw and
+  https://wiki.hyperledger.org/x/-wGsBw (throughput figures in section 8.5)
 - Paladin documentation, https://lfdt-paladin.github.io/paladin/head/
 - Canton documentation, https://docs.canton.network/overview/learn/privacy-model
 - Besu documentation, private transaction processing (deprecated),
