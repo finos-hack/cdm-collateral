@@ -521,3 +521,14 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-onchainprotect-privateevm | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-private-evm-per-deal |  | proposed |
 | e-sup-privateevm-replayintegrity | supersedes | noteworthy:nw-decision-private-evm-per-deal | noteworthy:nw-decision-replay-integrity |  | proposed |
 | e-note-onchainprotect-gateway | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-member-gateway |  | proposed |
+| e-prod-onchainprotect-reviewv111 | produces | node:investigation-onchain-data-protection | artifact:artifact-review-onchain-privacy-v1-11 |  | proposed |
+| e-dec-privacy-private-evm-conformance | decomposes | node:task-onchain-privacy | node:task-private-evm-conformance |  | proposed |
+| e-lnk-reviewv111-private-evm-conformance | links | artifact:artifact-review-onchain-privacy-v1-11 | node:task-private-evm-conformance |  | proposed |
+| e-dec-privacy-ack-throughput-measurement | decomposes | node:task-onchain-privacy | node:task-ack-throughput-measurement |  | proposed |
+| e-lnk-reviewv111-ack-throughput-measurement | links | artifact:artifact-review-onchain-privacy-v1-11 | node:task-ack-throughput-measurement |  | proposed |
+| e-dec-privacy-im-segregation-blocker | decomposes | node:task-onchain-privacy | node:task-im-segregation-blocker |  | proposed |
+| e-lnk-reviewv111-im-segregation-blocker | links | artifact:artifact-review-onchain-privacy-v1-11 | node:task-im-segregation-blocker |  | proposed |
+| e-dec-privacy-logic-amendment-cutover | decomposes | node:task-onchain-privacy | node:task-logic-amendment-cutover |  | proposed |
+| e-lnk-reviewv111-logic-amendment-cutover | links | artifact:artifact-review-onchain-privacy-v1-11 | node:task-logic-amendment-cutover |  | proposed |
+| e-dec-privacy-r13-protocol-events-decision | decomposes | node:task-onchain-privacy | node:task-r13-protocol-events-decision |  | proposed |
+| e-lnk-reviewv111-r13-protocol-events-decision | links | artifact:artifact-review-onchain-privacy-v1-11 | node:task-r13-protocol-events-decision |  | proposed |
