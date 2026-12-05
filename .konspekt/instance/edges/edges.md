@@ -515,3 +515,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-onchainprotect-reqs | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-requirements-r11-r19 |  | proposed |
 | e-note-onchainprotect-plaindoc | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-design-doc-plain-language |  | proposed |
 | e-note-onchainprotect-logversioning | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-envelope-log-versioning |  | proposed |
+| e-note-onchainprotect-logscale | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-envelope-log-scale |  | proposed |
