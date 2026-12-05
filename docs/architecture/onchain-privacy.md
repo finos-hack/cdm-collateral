@@ -361,6 +361,7 @@ flowchart LR
   subgraph env["Envelope"]
     direction TB
     subgraph body["Body ciphertext, epoch key"]
+      B0["EVM transaction for the deal contracts"]
       B1["CDM event document"]
       B2["amounts, assets, state detail"]
       B3["salt of the state commitment"]
