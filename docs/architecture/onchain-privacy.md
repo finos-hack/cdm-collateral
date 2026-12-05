@@ -59,9 +59,9 @@ are commercially sensitive, and a deal's record has to stand as evidence in a di
 | R9 | Transparency of the data flow | Every network participant can see that a deal step was recorded: the envelope, its hashes and its position in the order. Seeing the flow gives no access to the data. |
 | R4 | Immutability of data | A deal's record must not depend on the deal's own two or three parties alone. |
 | R10 | Immutability of evidence | The evidence for each step (order, time, proof, consents) is immutable in the same way as the data. |
-| R5 | Public logic | Deal logic is public and identified by a hash. Terms and data are encrypted. In this design the hash identifies a build of the CDM workflow service (section 5). |
+| R5 | Public logic | Deal logic is public and identified by a hash. Terms and data are encrypted. In this design the hash identifies a release of the deal contracts, the same for every flow, fixed for each deal at opening (section 9). |
 | R6 | Keys | Keys are distributed to deal members offline. |
-| R7 | Enforcement | First stated as: rules over hidden values are enforced on-chain by zero-knowledge proofs. Relaxed in this design: single encumbrance is enforced on-chain by a proof; every other rule is enforced by member replay with an explicit acknowledgement. |
+| R7 | Enforcement | First stated as: rules over hidden values are enforced on-chain by zero-knowledge proofs. Relaxed in this design: single encumbrance is enforced on-chain by a proof; every other rule is enforced by every member executing the deal's private EVM, with an explicit acknowledgement. |
 | R8 | Scale | The prototype has 47 workflows (`docs/analysis/cdm-workflow-task-map.md`, `README.md`) and four tokenized test assets, tUST, tMMF, tUSD and tAGY (`contracts/scripts/deploy.ts`). The design must carry that number of flows, thousands of rules and asset types in the high hundreds. A circuit per rule or per asset type does not meet this. |
 
 **R3 and R9 together.** A non-participant sees that some deal step happened and can check that it was recorded in
@@ -77,7 +77,7 @@ These follow from the flows in the prototype and from `docs/analysis/bank-use-of
 | R11 | **Single encumbrance.** In flows where the asset stays in the giver's name while it secures the deal (section 10.1), the same lot cannot be encumbered in two deals at once. The shared chain enforces this without revealing the lot, the holder's client or the deals. It relies on the holder of record's committed books being accurate (R19). | Collateral is only worth holding if it is not pledged elsewhere. |
 | R12 | **Timeliness.** Within the business deadlines the agreement sets, including same-day margin call and intraday repo and triparty deadlines, a step is recorded, replayed and acknowledged by every member, and on pledge steps the encumbrance proof is produced and verified. The network acknowledgement deadline is shorter than the shortest business deadline of any flow. | Acknowledgement latency (measured in phase 1) and proving time of the encumbrance circuit (measured in phase 3) are the unknowns. |
 | R13 | **Credit events stay inside the deal.** Business credit events (margin disputes, default notices, close-out and enforcement) are deal steps that a non-participant cannot tell apart from routine steps. Protocol events (a member's rejection of a replay, a timeout, a ruling) are visible as such; hiding them is the open design challenge in section 15.1. | A visible default signal about a firm can itself cause harm. |
-| R14 | **Proof by one party.** A single member can prove a deal's content and history to an arbitrator, court or insolvency practitioner without the cooperation of the other members: it hands over the epoch keys for the business days in question, and the reader checks order against the chain and replays with the registered logic build. If the member itself cannot act, threshold escrow releases the body key (section 6.1). Whether this evidence is admissible is a legal question outside this design. | Default and insolvency are the cases where the counterparty will not cooperate. |
+| R14 | **Proof by one party.** A single member can prove a deal's content and history to an arbitrator, court or insolvency practitioner without the cooperation of the other members: it hands over the epoch keys for the business days in question, and the reader checks order against the chain and executes the stream in a private EVM under the deal's logic release. If the member itself cannot act, threshold escrow releases the body key (section 6.1). Whether this evidence is admissible is a legal question outside this design. | Default and insolvency are the cases where the counterparty will not cooperate. |
 | R15 | **Independence between deals.** An offline or uncooperative member stalls only the deals it is a member of: their steps wait until the network acknowledgement deadline, then go to a ruling. Members that belong to many deals (holder of record, CCP, triparty agent) and network services (submission nodes, validators, the arbitrator) run with redundancy so that one outage does not stall many deals. A member that withholds acknowledgements or acts in bad faith remains exposed to legal action outside the chain under its agreements and the network rulebook; the signed, ordered record on the chain serves as evidence (R14). | A network-wide stall on one firm's outage is not acceptable in a margin process. |
 | R16 | **Change of parties.** Novation, porting, CCP clearing and a change of holder of record change a deal's members by closing its stream and opening a new one. A joining member receives the current state, checkable against the last state commitment, and no earlier keys; earlier history reaches it only if the continuing members hand over epoch keys for specific business days. A leaving member keeps access to the history up to its exit and nothing after. The new stream's header names only the immediately previous stream; earlier streams are reached by following each opening header back in turn (section 12). | These are existing flows (`CcpClearing`, `RepoSettlement`). |
 | R17 | **Retention and erasure.** A deal's records stay readable to its members and the regulator for the longest retention period that applies to any member. After it, the deal is made unreadable on the chain by destroying every copy of its keys: in members' HSMs and their duplicates, the escrow shares, the regulator's header key, and any keys released in a dispute. Ciphertext and public metadata stay on the chain permanently, so encryption, including public-key encryption of escrow shares and header keys, must remain secure beyond the retention period, and personal data stays out of envelopes. Members are free to keep their own copies of their deals' data outside the chain under their own retention policies; key destruction does not reach those copies. | Drex was shut down partly over a data-protection conflict (press reports). |
@@ -97,14 +97,14 @@ Every row is designed and none is built. "Phase" is the prototype phase that fir
 | R9 | Flow visible to all | Envelopes, hash chain and acknowledgements are on every validator in clear. The metadata this exposes is listed in section 11. | 4, 5, 8, 11, 11.1 | 1 |
 | R4 | Record beyond the deal's parties | Every QBFT validator stores every envelope; at least one validator is party to no deal. | 4, 8, 15.3 | 1 |
 | R10 | Evidence beyond the deal's parties | Order, hash chain, signed acknowledgements, proofs and rulings are on the chain. | 7, 8, 12 | 1 |
-| R5 | Public logic | Logic registry entry per release: tag, commit hash, artifact digest, SLSA provenance, activation block. One build hash covers all flows. Signed reference datasets. | 9.1, 9.2 | 1 |
+| R5 | Public logic | Deal contracts published as a logic release: tag, commit, compiler settings, bytecode hashes, release hash, SLSA provenance. Each deal fixes its release at opening; one release hash covers all flows. Signed reference datasets. | 9.1, 9.2, 9.5 | 1 |
 | R6 | Keys distributed offline | Root key exchanged at agreement signing. Body key wrapped by an HSM key-encryption key; one-business-day epoch keys derived in the HSM with HKDF. Duplicate HSM for own loss; 2-of-3 escrow for third parties. | 6, 6.1 | 1; escrow 4 |
-| R7 | Enforcement (as relaxed) | Single encumbrance enforced on-chain by a proof and the nullifier set. Every other rule enforced by member replay of one deal with an explicit acknowledgement; replay made deterministic. | 7, 9.3, 9.4, 10 | 1; proof 3 |
-| R8 | Scale | Rules stay in the CDM Java engine; one fixed circuit independent of flow and asset type. | 9, 10 | 4 |
+| R7 | Enforcement (as relaxed) | Single encumbrance enforced on-chain by a proof and the nullifier set. Every other rule enforced by every member executing the deal's private EVM and acknowledging the same state commitment. | 7, 9.3, 9.7, 10 | 1; proof 3 |
+| R8 | Scale | Rules stay in the existing Solidity contracts, run per deal in a private EVM; one fixed circuit independent of flow and asset type. | 9, 10 | 4 |
 | R11 | Single encumbrance | Holder of record derives each lot's nullifier and commits its inventory daily; lot lifecycle (split, retire and renumber, substitution, enforcement); title-transfer flows exempt; decommission records in the encrypted body; append-only nullifier set, Merkle root for production. | 10.1 to 10.5 | 3 |
 | R12 | Timeliness | One network acknowledgement deadline, shorter than the shortest business deadline; only pledges carry a proof. Acknowledgement latency and proving time are measured. | 7, 8, 11.1, 15.3 | 1 and 3 |
 | R13 | Credit events stay inside the deal | Disputes, default notices, close-out and enforcement are ordinary encrypted steps; enforcement is a book entry at the holder. Protocol events (rejection, timeout, ruling) stay visible: open challenge. | 10.6, 11, 11.1, 15.1 | 1 |
-| R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader replays with the registered build; escrow if the member cannot act. | 6, 6.1, 12 | 2; escrow 4 |
+| R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader executes the stream in the private EVM under the deal's release; escrow if the member cannot act. | 6, 6.1, 12 | 2; escrow 4 |
 | R15 | Independence between deals | A member stalls only its own deals; timeout leads to a ruling; redundancy for shared members and network services; legal action outside the chain for bad faith. | 7, 8, 11.2, 15.3 | 1 |
 | R16 | Change of parties | Stream closed and reopened under a new root key; the joining member checks state and salt against the last commitment; the opening header names only the previous stream, and earlier streams are followed back in turn. | 5, 6, 12 | 4 |
 | R17 | Retention and erasure | Readable for the longest retention period of any member; erasure by destroying every copy of the keys; post-quantum or hybrid public-key encryption; members' own copies outside the chain are theirs. | 6, 6.1, 13 | 4 |
@@ -135,7 +135,7 @@ different approach to the same concern.
 | R5 public logic | No | No | No | Part | Yes | Yes |
 | R6 keys distributed offline | n/a | n/a | n/a | n/a | Part | Yes |
 | R7 rules over hidden values enforced on-chain | No | Part | No | n/a | No | Part: single encumbrance only |
-| R8 scale of flows, rules, asset types | Yes | Yes | Yes | Part | Yes | Target: rules stay in the CDM engine |
+| R8 scale of flows, rules, asset types | Yes | Yes | Yes | Part | Yes | Target: rules stay in the existing contracts, run per deal |
 | R11 single encumbrance, hidden | No | Part | Yes | No | No | Target: lifecycle designed, not built |
 | Status | Deprecated | Pre-version 1 | In production use elsewhere | Buildable today | Buildable today | Not built |
 
@@ -213,22 +213,26 @@ Why it does not fully fit:
 
 ### 3.4 Paladin (Pente privacy groups with Noto or Zeto tokens)
 
-What it does well: it runs on unmodified Besu. Pente executes deal logic privately among a group's members and
-records commitments and member signatures on the shared chain, which covers R1, R3, R9 and R10. Zeto provides
-confidential tokens with zero-knowledge proofs. It is the nearest existing design to this one.
+What it does well: it runs on unmodified Besu. Pente runs the Besu EVM as a library inside the Paladin runtime;
+group members re-execute each transaction and sign only if the result matches, and the shared chain records salted
+commitments and the members' signatures. That covers R1, R3, R9 and R10. This design takes the same execution model
+for its deal logic (section 9.3). Zeto provides confidential tokens with zero-knowledge proofs.
 
 Why it does not fully fit:
 
-- **Pente cannot run the deal logic.** Pente executes Solidity contracts in a private EVM. The deal logic in this
-  design is the CDM Java engine. Using Pente would mean rewriting the rules in Solidity.
-- **Deal data is held only by the members (R4).** Validators hold commitments. If the members lose or alter their
-  copies, the commitment shows a mismatch and cannot restore the content. SUERF Policy Note 420 names off-chain state
-  management as the main open issue.
+- **Deal data is held only by the members (R4).** Transactions and state travel between members off-chain; the
+  shared chain holds commitments, not an encrypted copy. If the members lose or alter their copies, the commitment
+  shows a mismatch and cannot restore the content, and the documentation describes no recovery for a member that
+  missed data. SUERF Policy Note 420 names off-chain state management as the main open issue. This design posts every
+  transaction, encrypted, on the shared chain for that reason.
 - **Logic is private to the group (R5).** The contract is deployed inside the privacy group. Non-members cannot see
-  or check it.
+  or check it. In this design the release hash is public and the release is published (section 9.1).
 - **Rules are enforced by member endorsement (R7).** Validators verify signatures and state transitions between
   commitments. They do not verify that a value rule held. Zeto's proofs cover token transfers with fixed circuits and
   do not cover deal rules. This design, with R7 relaxed, enforces deal rules the same way.
+- **The rest of this design is not in Pente:** acknowledgement deadlines and rulings, the regulator's header key,
+  epoch keys and escrow, and the encumbrance proof. Using the Paladin runtime would mean adapting it to all of these;
+  this design uses the Besu EVM library directly.
 - **Regulator sees all or nothing (R2).** A group member sees all of the group's data and has to endorse. A partial
   view needs application code.
 - **Membership is fixed at group creation.** A change of parties needs a new group and a state migration (R16).
@@ -261,7 +265,7 @@ marks the feature deprecated, and the Besu version the prototype uses has no pri
 
 - **Canton can meet R4.** With a retained, multi-operator synchronizer (section 3.3), the case for this design over
   Canton does not rest on immutability. It rests on a flow visible to all participants (R9), history held by every
-  validator, and continued use of the existing Besu network and CDM Java service.
+  validator, and continued use of the existing Besu network, Solidity contracts and CDM Java service.
 - **Canton hides more.** Under Canton a non-participant does not learn that a deal step happened. Under this design
   it does, by requirement (R9), and can draw inferences from timing and volume (section 11).
 - **Paladin and Canton exist.** Both have running code, documentation and users. This design has none and the
@@ -278,29 +282,30 @@ marks the feature deprecated, and the Besu version the prototype uses has no pri
 The shared Besu chain stops executing deal logic on clear data. It does three things:
 
 1. **Orders and stores** one encrypted envelope per deal step on every validator (R4, R9, R10).
-2. **Records acknowledgements.** Every other member replays the step and posts an explicit acknowledgement. A step is
+2. **Records acknowledgements.** Every other member executes the step and posts an explicit acknowledgement. A step is
    final only when every member has acknowledged it. Silence never counts as acceptance.
 3. **Verifies one small proof** on steps that encumber an asset lot, and rejects a lot that is already encumbered
    (R11).
 
-Deal members hold the keys, received offline (R6). Each member runs the existing CDM Java engine in its own workflow
-service: it reads envelopes from the chain, decrypts, replays and acknowledges. That is the whole private execution
-model. No private virtual machine is used. A regulator holds a key that opens only the header section of each
-envelope (R2).
+Deal members hold the keys, received offline (R6). Each member runs a private EVM for each of its deals, holding the
+deal's state. The deal's contracts are the existing Solidity contracts, fixed for the deal at opening (section 9). A
+member's service reads envelopes from the chain, decrypts each step's transaction, executes it and acknowledges. A
+regulator holds a key that opens only the header section of each envelope (R2).
 
 Terms used below:
 
 - **Deal stream**: the ordered sequence of envelopes for one deal, identified by a random stream identifier.
 - **Envelope**: one on-chain record for one deal step.
-- **State commitment**: a salted hash of the deal's full state after a step.
-- **Acknowledgement**: a member's signature stating that its own replay of the step produced the same state
+- **Private EVM**: an EVM instance a member runs for one deal, holding that deal's contracts and state.
+- **State commitment**: a salted hash of the deal's private state root after a step.
+- **Acknowledgement**: a member's signature stating that its own execution of the step produced the same state
   commitment.
-- **Logic build**: one released build of the collateral workflow service with its CDM version, identified by a hash.
+- **Logic release**: the published set of deal contracts for all flows, identified by one hash.
 
 ```mermaid
 flowchart TB
   subgraph memberA["Deal member stack, one per participant"]
-    WS["Collateral workflow service<br/>CDM 7.7.0 Java engine<br/>decrypt, replay, acknowledge"]
+    WS["Collateral workflow service<br/>private EVM per deal, CDM documents<br/>decrypt, execute, acknowledge"]
     SP["Selective prover<br/>encumbrance steps only"]
     KS["Hardware security module<br/>key-encryption key, wrapped deal keys,<br/>signing keys"]
     LG["Ledger gateway"]
@@ -313,7 +318,7 @@ flowchart TB
   subgraph chain["Shared Besu network, QBFT, validators beyond any one deal"]
     EL["Envelope log contract<br/>order, hash chain, acknowledgements, finality"]
     PV["Proof verifier contract<br/>encumbrance proof"]
-    LR["Logic registry<br/>hashes of permitted logic builds"]
+    LR["Logic registry<br/>published logic releases"]
     RD["Reference data registry<br/>commitments to eligibility, haircut, price tables"]
     NS["Encumbrance nullifier set"]
     IC["Holder-of-record inventory commitments"]
@@ -341,10 +346,10 @@ flowchart TB
 ### 4.1 What is not built
 
 - **A general proof of the rule engine for every step.** Earlier drafts proposed it. It needed a second
-  implementation of the CDM rules in a prover-compatible language and its proving time was unmeasured against
+  implementation of the deal rules in a prover-compatible language and its proving time was unmeasured against
   intraday deadlines. This design uses a selective proof instead.
-- **A private virtual machine.** Paladin's Pente runs Solidity contracts. The deal logic here is the CDM Java engine,
-  which Pente cannot run.
+- **The Paladin runtime.** The private EVM uses the Besu EVM library directly, as Pente does, without Paladin's
+  off-chain transport and state store (section 3.4).
 - **Besu private transactions.** Deprecated (section 3.5).
 
 ## 5. Envelope
@@ -371,14 +376,14 @@ flowchart LR
       Q["sequence number"]
       EP["epoch number, business date"]
       P["hash of previous envelope"]
-      L["logic build hash"]
+      L["logic release hash, opening and amendment only"]
       C["new state commitment"]
       T["reference data commitments used"]
       N["encumbrance nullifier and proof, on encumbrance steps"]
       G["submitter signature"]
     end
   end
-  ACK["Acknowledgements<br/>one per other member<br/>posted after replay"]
+  ACK["Acknowledgements<br/>one per other member<br/>posted after execution"]
   env --> ACK
 ```
 
@@ -387,11 +392,9 @@ Rules for the fields:
 - `streamId` is random and agreed offline. It is not derived from the parties.
 - The opening envelope also carries the header key encrypted to the regulator's public key (section 12).
 - The state commitment is an opaque salted hash. No lifecycle label is public.
-- **The logic build hash is a declaration by the submitter.** The contract checks that the hash is in the logic
-  registry. It cannot check that the submitter ran that build. The other members' replay with the same build is what
-  enforces it.
-- **One build hash covers all flows.** It identifies the service build, not a rule set per flow, so it does not
-  reveal which kind of flow a stream runs.
+- **The logic release hash appears only in opening and amendment envelopes.** It is fixed for the stream until every
+  member signs an amendment (section 9.2). One release covers all flows, so it does not reveal which kind of flow a
+  stream runs.
 - Envelopes are padded to fixed size classes.
 
 ## 6. Keys
@@ -514,19 +517,19 @@ sequenceDiagram
   participant U as Holder of record
   participant R as Regulator
 
-  A->>A: Read latest final envelope, decrypt, apply CDM event with the Java engine
+  A->>A: Build the step's transaction and CDM documents; execute it in the deal's private EVM
   A->>A: Compute new state commitment
   opt Step encumbers an asset lot
     A->>A: Produce encumbrance proof and nullifier
   end
   A->>C: Submit encrypted envelope
-  C->>C: Check sequence, previous hash, registered logic build
+  C->>C: Check sequence, previous hash, signature, reference datasets
   C->>C: On encumbrance steps: verify proof, check nullifier unused
   C->>V: Envelope ordered in a QBFT block
   V-->>B: Envelope
   V-->>U: Envelope
-  B->>B: Decrypt and replay with the same logic build
-  U->>U: Decrypt and replay with the same logic build
+  B->>B: Decrypt and execute in its own private EVM for the deal
+  U->>U: Decrypt and execute in its own private EVM for the deal
   B->>C: Acknowledgement
   U->>C: Acknowledgement
   C->>C: All members acknowledged: mark step final
@@ -536,7 +539,7 @@ sequenceDiagram
 ```mermaid
 stateDiagram-v2
   [*] --> Submitted
-  Submitted --> Rejected: sequence, logic build, proof or nullifier check fails
+  Submitted --> Rejected: sequence, signature, proof or nullifier check fails
   Submitted --> Recorded: contract checks pass
   Recorded --> Final: every other member has acknowledged
   Recorded --> Contested: a member posts a rejection
@@ -553,12 +556,12 @@ stateDiagram-v2
 Rules:
 
 - **Explicit acknowledgement on every step.** Every member other than the submitter posts an acknowledgement
-  for every envelope. An acknowledgement states one thing: "my replay of this envelope produced this state
+  for every envelope. An acknowledgement states one thing: "my execution of this envelope produced this state
   commitment". Silence is never acceptance.
 - **Acknowledgement is not business consent.** Agreeing to a called amount, accepting a substitution or answering a
   dispute are steps of the deal logic. Each is its own envelope, submitted by the consenting member, and
   acknowledged by the others.
-- **A rejection** is a signed statement that the member's replay produced a different result. It moves the step to
+- **A rejection** is a signed statement that the member's execution produced a different result. It moves the step to
   Contested and to the dispute path (section 12).
 - **One step at a time per stream.** The contract accepts the next sequence number only after the previous step is
   Final or Voided. If two members submit the same sequence number, the first ordered is accepted and the other is
@@ -574,9 +577,9 @@ What enforces what:
 | Check | Enforced by | Needs plaintext |
 |---|---|---|
 | Step order, no insertion or removal | Envelope log contract, hash chain | No |
-| Logic build is a permitted one | Logic registry | No |
+| The deal runs the logic its members agreed | Release hash fixed at opening; amendment needs every member | No |
 | An asset lot is not encumbered twice | Encumbrance proof, nullifier set | No |
-| Every CDM rule | Each member's replay, shown by its acknowledgement | Yes, members only |
+| Every business rule | Each member's execution in its private EVM, shown by its acknowledgement | Yes, members only |
 | Business consent | The consenting member's own envelope | Yes, members only |
 | Response deadlines | Envelope log contract, block count | No |
 
@@ -599,7 +602,7 @@ contract stores only what it needs for its checks.
 
 | Scope | Stored |
 |---|---|
-| Per stream | Stream identifier; the members' per-deal signing public keys, fixed at opening; sequence number of the latest step; hash of the latest envelope; state of the latest step; the block at which its acknowledgement deadline passes; which members have acknowledged it; whether the stream is closed |
+| Per stream | Stream identifier; the members' per-deal signing public keys, fixed at opening; logic release hash and EVM rule set; sequence number of the latest step; hash of the latest envelope; state of the latest step; the block at which its acknowledgement deadline passes; which members have acknowledged it; whether the stream is closed |
 | Network-wide | `ackDeadlineBlocks`; `arbitratorKey`; the addresses of the logic registry, the reference data registry, the proof verifier, the nullifier set and the inventory commitments |
 
 Every validator must keep full block history, since the call data is the only copy of each envelope on the chain.
@@ -608,8 +611,8 @@ Every validator must keep full block history, since the call data is the only co
 
 | Function | Called by | Checks | Effect |
 |---|---|---|---|
-| `openStream` | Any account (a fresh account per stream, section 11.2) | The stream identifier is unused; the opening envelope is signed by every member key it lists; a regulator header-key field is present | Stream opened with its member keys; step 0 Recorded |
-| `submitEnvelope` | Any account, carrying a member's signature | The stream is open; the previous step is Final or Voided; the sequence number is the next one; the previous-envelope hash matches; the signature verifies against a member key; the logic build and reference datasets are registered and active; the epoch number is not later than the block's business date. On pledge steps: the proof verifies against the current or previous inventory commitment, and the nullifier is not in the set | Step Recorded; deadline set to the current block plus `ackDeadlineBlocks`; on pledge steps the nullifier is inserted |
+| `openStream` | Any account (a fresh account per stream, section 11.2) | The stream identifier is unused; the opening envelope is signed by every member key it lists; the logic release is registered; a regulator header-key field is present | Stream opened with its member keys, logic release and EVM rule set; step 0 Recorded |
+| `submitEnvelope` | Any account, carrying a member's signature | The stream is open; the previous step is Final or Voided; the sequence number is the next one; the previous-envelope hash matches; the signature verifies against a member key; the reference datasets are registered and active; on an amendment step, every member has signed and the new release is registered; the epoch number is not later than the block's business date. On pledge steps: the proof verifies against the current or previous inventory commitment, and the nullifier is not in the set | Step Recorded; deadline set to the current block plus `ackDeadlineBlocks`; on pledge steps the nullifier is inserted |
 | `acknowledge` | Any account, carrying a member's signature | The step is Recorded and its deadline has not passed; the signer is a member other than the submitter and has not acknowledged it yet; the state commitment matches the recorded one | Acknowledgement recorded; when every other member has acknowledged, the step is Final |
 | `reject` | Any account, carrying a member's signature | The step is Recorded; the signer is a member other than the submitter | Step Contested |
 | `markTimedOut` | Any account | The step is Recorded and its deadline has passed | Step TimedOut |
@@ -634,9 +637,9 @@ to any reader (section 11.1).
 
 | Checked by the contract | Left to others |
 |---|---|
-| Order and the hash chain of each stream | That a step obeys the CDM rules: the other members' replay |
-| That a submission, acknowledgement or rejection is signed by a member of the stream | That the submitter ran the build it declared: the other members' replay with that build |
-| That the declared logic build and reference datasets are registered and active | That the ciphertexts decrypt, and that the state commitment is correct: the members' replay |
+| Order and the hash chain of each stream | That a step obeys the business rules: the other members' execution in their private EVMs |
+| That a submission, acknowledgement or rejection is signed by a member of the stream | That the CDM documents are valid: each member's CDM service |
+| That the logic release is registered and fixed for the stream, and that reference datasets are registered and active | That the ciphertexts decrypt, and that the state commitment is correct: the members' execution |
 | The acknowledgement deadline, and the TimedOut state | That the regulator's encrypted header key is valid: the regulator's monitoring (section 12) |
 | That a ruling is signed with the arbitrator key | What the ruling decides: the arbitrator |
 | On pledge steps, the proof and that the nullifier is unused | That the holder's books match the real asset: the books-to-balance proof and the holder's agreement (section 10.7) |
@@ -718,42 +721,72 @@ address. The contract has no upgrade mechanism and no administrator functions.
 The cost is that two versions may run side by side for as long as old streams stay open, and member services must
 support every version still in use.
 
-## 9. Rules, flows and asset types at scale
+## 9. Deal logic
 
-Replay runs off-chain, in each member's collateral workflow service. The chain records each envelope, the state
-commitment it claims, and every member's acknowledgement. It does not execute the CDM rules (section 7).
+The deal's business rules run in a private EVM that each member runs for each of its deals. The shared chain carries
+each step as an encrypted EVM transaction inside an envelope, together with the state commitment it produces and every
+member's acknowledgement. The shared chain never executes the deal logic. The design meets three aims for the logic:
+it is agreed by every member and visible to authorised observers, it cannot change without every member's agreement,
+and every step carries evidence that exactly that logic was executed.
 
-- **The rules stay where they are.** The 47 workflows and the CDM rules run in the existing Java workflow service
-  (`architecture/README.md`). No second implementation is written. Adding a rule or an asset type is a change to the service or its
-  reference data.
+### 9.1 Logic agreed at opening
 
-### 9.1 Logic build identity
+- **Logic release.** The deal logic is the set of Solidity contracts for all flows, compiled with a fixed compiler
+  version and settings. One hash, the logic release hash, covers the bytecode of every contract in the release. It is
+  the same for every flow, so it does not reveal which kind of deal a stream runs.
+- **Logic registry.** Each release is published network-wide with its release tag and commit hash in
+  `finos-hack/cdm-collateral`, the compiler version and settings, the hash of each contract's bytecode, the release
+  hash, the CDM version its documents follow, and the signed SLSA provenance of the published artifacts. Anyone
+  holding a release hash can fetch the source, rebuild the bytecode and compare (R5).
+- **Agreement.** The opening envelope names the logic release hash and the EVM rule set (the Ethereum fork rules the
+  private EVM applies) in its public fields. Every member signs the opening envelope, which is each member's agreement
+  to that logic for this deal. Its body carries the deployment transactions of the deal's contracts, and each member
+  checks that the deployed bytecode matches the release before it acknowledges.
+- **Observers.** The regulator and the arbitrator see the release hash and can check it against the registry. They
+  do not sign it.
 
-The logic build hash in each envelope identifies exactly one released build of the workflow service. A registry entry
-holds:
+### 9.2 Logic fixed for the life of the deal
 
-| Field | Content |
+- The envelope log contract stores each stream's release hash and EVM rule set at opening. Later envelopes do not
+  name the logic.
+- The logic changes only through an amendment step that every member signs. It names the new release hash and
+  carries the migration transactions. The contract accepts it only if the new release is in the registry. The change
+  of release hash is visible on the chain; the reason is not.
+- Each step is executed under the release in force when it was recorded, so its meaning never changes afterwards.
+
+### 9.3 Execution and evidence
+
+- **A step is an EVM transaction.** The encrypted body carries the call to the deal's contracts and the CDM
+  documents the call refers to. The contracts hold the documents' hashes, as they do today.
+- **The submitter** executes the transaction against its copy of the deal's private state and computes the new
+  private state root. The state commitment is a salted hash of that root, with the salt derived from the epoch key and
+  the sequence number, so that an outsider cannot test guesses of a small state against it.
+- **Every other member** executes the same transaction against its own copy of the state, under the same release and
+  EVM rule set, and acknowledges only if it reaches the same commitment. The EVM is deterministic, so honest members
+  always agree. A difference means a fault in one member's software or state, and the step goes to Contested.
+- **Block context.** Inside the private EVM, the block number and timestamp are those of the shared-chain block that
+  recorded the envelope. No other outside value is visible to the contracts.
+- **Evidence of execution.** The acknowledgements on the chain are each member's signed statement that executing
+  that transaction under that release produced that commitment. Anyone given the keys (an arbitrator, a court, an
+  observer given the body key) can execute the stream from its opening and check every commitment (R14).
+- **Implementation.** Each member's service runs the Besu EVM as a library, holding one private world state per
+  deal. Paladin's Pente uses the Besu EVM the same way. This design differs from Pente in carrying every transaction,
+  encrypted, on the shared chain (section 3.4).
+
+### 9.4 The existing contracts in the private EVM
+
+The seven flow contracts and `CollateralTypes.sol` (about 3,800 lines) carry over with three kinds of change:
+
+| Today | In the private EVM |
 |---|---|
-| Release tag | The GitHub release tag of `finos-hack/cdm-collateral`, for example `v0.3.0` |
-| Commit hash | The full commit hash the tag points to. It fixes every source file, including the CDM version and every other dependency version pinned in the build files. |
-| Artifact digest | The SHA-256 digest of the built artifact (service JAR or container image) |
-| Provenance attestation | Digest of the SLSA build provenance for the artifact |
-| Activation block | The block from which envelopes may declare this build |
+| Calls to contracts on the shared chain (`OracleFeed` prices, default flag) | Prices and haircuts arrive as transaction inputs from signed reference data (section 9.5); default notices arrive as transactions from the oracle, a member of the deal |
+| Token transfers through `TokenizedCollateral` | Instructions to the holder of record, carried out in its books when the step is Final (section 10.6) |
+| Roles from public account addresses | Roles from the members' per-deal signing keys, which are the senders inside the private EVM |
 
-- **SLSA build provenance.** Releases are built by the repository's CI, which produces a signed SLSA provenance
-  statement linking the artifact digest to the commit, the build workflow and the build inputs. Before installing a
-  release, each member verifies the provenance and the artifact digest against the registry entry. SLSA Build Level
-  3 is the target; the level reached was not assessed.
-- **Reproducible build.** A member can rebuild from the commit and compare digests, so trust does not rest on
-  GitHub or the CI alone. The current build is not reproducible; phase 1 fixes it (`docs/analysis/replay-determinism-review.md`,
-  finding 8).
-- **The hash is a declaration.** The contract checks that a declared build is registered and active. It cannot check
-  what a member actually runs; the other members' replay with the same build is what enforces it.
-- **Upgrades are coordinated.** Every member of a stream must run a registered build. A new build is registered with
-  a future activation block, so members can install it before it applies. The procedure belongs in the network
-  rulebook.
+The CDM Java service keeps its present role: it builds and validates the CDM documents, and the transactions carry
+their hashes. A member that finds a document invalid under the CDM version of the release rejects the step.
 
-### 9.2 Signed reference data
+### 9.5 Signed reference data
 
 Eligibility schedules, haircut tables and prices change independently of the code, so they are versioned separately.
 
@@ -763,38 +796,38 @@ Eligibility schedules, haircut tables and prices change independently of the cod
 | Market-wide eligibility and haircut tables (for example a CCP's or triparty agent's schedule) | The publishing institution | Published to its members; hash committed in the registry |
 | Deal-specific eligibility and haircut schedules (agreed in the CSA) | Both counterparties, jointly | Inside the deal's encrypted state, never in a public registry |
 
-- Each dataset version is signed by its publisher. A replay uses only dataset versions whose signature verifies and
-  whose hash is committed.
-- Each envelope names the dataset versions it used. Members replay against exactly those versions, so a price
-  update between submission and replay does not change the result.
+- Each dataset version is signed by its publisher. A transaction may use only dataset versions whose signature
+  verifies and whose hash is committed.
+- Each envelope names the dataset versions it used, and the transaction carries the values it needs from them. A
+  price update between submission and execution by the other members does not change the result.
 - A deal-specific schedule is part of the deal's terms. Putting even its hash in a public registry would let an
   outsider match two deals that use the same schedule, so it stays inside the deal's state.
 
-### 9.3 Replay scope
+### 9.6 Scope of a deal's logic
 
-A replay covers **one deal**: one stream, one step at a time.
+A deal's private EVM holds **one deal**: one stream, one step at a time.
 
-- **Inputs, and only these:** the deal's previous state (from its own stream), the new envelope, the declared logic
-  build, and the dataset versions the envelope names.
-- **Time** comes from the envelope's business date and its block timestamp, never from the member's clock.
+- **Inputs, and only these:** the deal's private state, the new transaction, and the dataset values it carries.
 - **Excluded:** other deals' state, the member's own books, network calls, local configuration, random values.
 - **What a deal is:** one stream per agreement. For a CSA, the deal is the agreement with all trades and margin under
   it, so portfolio-level margin under one CSA is in scope.
 - **Consequence:** rules that span several agreements, such as concentration limits across a member's whole
-  collateral book, or cross-agreement netting, cannot be part of the shared replay. They remain checks each member
-  runs on its own data before it submits or acknowledges. A rule that must be shared across agreements needs a
-  stream whose members cover all of those agreements, as with the CCP rulebook stream (section 11).
+  collateral book, or cross-agreement netting, cannot be part of a deal's logic. They remain checks each member runs
+  on its own data before it submits or acknowledges. A rule that must be shared across agreements needs a stream whose
+  members cover all of those agreements, as with the CCP rulebook stream (section 11).
 
-### 9.4 Deterministic replay
+### 9.7 Determinism
 
-Every member has to compute the same state commitment from the same envelope. Beyond the inputs in 8.3, that needs:
+The EVM is deterministic by construction, so agreement between members does not depend on coding rules in the
+service. What remains to fix:
 
-- decimal arithmetic with fixed scale and rounding rules, no binary floating point;
-- no dependence on locale, time zone, default character set, or hash-map iteration order;
-- canonical serialization of the deal state before hashing (fixed field order and number formats).
-
-The current service reads prices, haircuts and the business date live instead of from the envelope. Phase 1 fixes
-findings 1 to 8 of `docs/analysis/replay-determinism-review.md`.
+- the EVM rule set, named at opening;
+- a reproducible build of the bytecode: fixed compiler version and settings, so anyone can rebuild the release and
+  compare hashes;
+- complete transaction inputs: values the current service reads live (prices, haircuts, the business date) are
+  carried in the transaction instead. This resolves findings 1 to 4 of `docs/analysis/replay-determinism-review.md`
+  for agreement between members; phase 1 fixes the findings that remain for the CDM documents the service builds,
+  including the reproducible service build (finding 8).
 
 ## 10. Collateral assets
 
@@ -939,7 +972,7 @@ holder presenting different books for a past day, and the deal streams, where ev
 matches a Final envelope that the deal's members replayed.
 
 `CollateralControl` stops holding tokens. Its rules (pledge only accepted assets, release against an agreed return,
-enforce after default) become deal logic that the members, including the holder, replay.
+enforce after default) run in the deal's private EVM, which every member, including the holder, executes.
 
 Holder of record by asset type, which follows from this:
 
@@ -1124,7 +1157,7 @@ sequenceDiagram
   M->>C: Rejection or dispute envelope
   M->>X: Epoch keys for the disputed business days, regenerated in the member HSM
   X->>C: Read the stream in chain order
-  X->>X: Decrypt and replay with the registered logic build
+  X->>X: Decrypt and execute the stream in a private EVM under the deal's logic release
   X->>C: Ruling envelope, signed with the network's arbitrator key
 ```
 
@@ -1153,8 +1186,8 @@ sequenceDiagram
 | Risk | Effect | Measure |
 |---|---|---|
 | No rule check outside the deal | All members of a deal together can record an invalid step | Holder of record as a member of asset steps; same property as Canton and Paladin |
-| Replay is not deterministic | Honest members compute different commitments; steps are contested for no reason | Determinism requirements in section 9; replay tests across builds |
-| Uncoordinated upgrade | Members on different builds cannot acknowledge each other | Logic registry with activation blocks; rulebook procedure |
+| Fault in a member's private EVM or state | That member computes a different commitment; the step is contested | EVM determinism; the same Besu EVM library for all members; conformance tests on recorded streams |
+| Logic needs to change during a deal | The deal keeps running the agreed release until every member signs an amendment | Amendment step (section 9.2); releases published in the logic registry |
 | Member offline | Its streams stall until the deadline, then go to a ruling | Deadlines; operational standards for members |
 | Member loses an HSM | Cannot read its deals or derive epoch keys until restored | Duplicate HSM or HSM cluster with the same key-encryption key (section 6.1) |
 | Body key leak | That deal's history is readable by whoever holds the chain data, permanently | Body key wrapped and used only inside the HSM; one-business-day epoch keys online |
@@ -1175,7 +1208,7 @@ has run.
 
 ```mermaid
 flowchart LR
-  P1["Phase 1<br/>Envelope log, member replay,<br/>acknowledgements<br/>one margin call flow"]
+  P1["Phase 1<br/>Envelope log, private EVM per deal,<br/>acknowledgements<br/>one margin call flow"]
   P2["Phase 2<br/>Regulator header key<br/>proof by one party with epoch keys"]
   P3["Phase 3<br/>Encumbrance circuit<br/>holder inventory commitment<br/>lot lifecycle<br/>books-to-balance proof"]
   P4["Phase 4<br/>Threshold escrow, member change,<br/>key destruction, remaining flows"]
@@ -1184,7 +1217,7 @@ flowchart LR
 
 | Phase | Shows | Informs |
 |---|---|---|
-| 1 | R1, R3, R4, R6, R9, R10, R15; deterministic replay on one flow, with findings 1 to 8 of the replay review fixed | What an outsider can infer; acknowledgement cost; sustained throughput with envelope-sized transactions (section 8.5) |
+| 1 | R1, R3, R4, R5, R6, R9, R10, R15; one margin call flow running in private EVMs under an agreed release, with `MarginCall` and `CollateralControl` adapted (section 9.4) and the remaining replay review findings fixed | What an outsider can infer; acknowledgement cost; sustained throughput with envelope-sized transactions (section 8.5) |
 | 2 | R2, R14 | Regulator model; key derivation |
 | 3 | R11 with the lot lifecycle of section 10.2; proving time of the circuit | Production nullifier set (section 10.5) |
 | 4 | R16, R8 across the flows; R17 by destroying every key copy of one closed test deal and showing its envelopes no longer open | Readiness for a wider trial |
@@ -1193,8 +1226,8 @@ Effect on the current contracts:
 
 | Current contract | In this design |
 |---|---|
-| `MarginCall`, `RepoSettlement`, `SecuritiesLoan`, `TripartySettlement`, `PortfolioReconciliation` | State machines move into the workflow service's replay logic. Events become envelopes. |
-| `CollateralControl` | Escrow rules move into the replay logic. Asset movement becomes an encumbrance under section 10. |
+| `MarginCall`, `RepoSettlement`, `SecuritiesLoan`, `TripartySettlement`, `PortfolioReconciliation` | Run in each deal's private EVM, adapted as in section 9.4. Events become envelopes. |
+| `CollateralControl` | Runs in the private EVM; it holds no tokens, and asset movements become instructions to the holder of record (section 10.6). |
 | `CcpClearing` | One stream per member with the CCP, and one stream for the rulebook's members. |
 | `OracleFeed` | `PricePublished` stays public as committed reference data. `DefaultPublished` becomes per-deal envelopes. |
 | `TokenizedCollateral` | Balances move into holder omnibus accounts; client holdings and movements are book entries of the holder of record (section 10.6). |
@@ -1226,7 +1259,7 @@ These are operating rules of the network, outside this design. The design constr
    a candidate.
 4. **Validator set.** The number of validators and who runs them. The design needs at least one validator that is
    party to no deal (R4).
-5. **Logic build upgrades.** The activation procedure for new builds (section 9.1).
+5. **Logic releases.** Registering a new release, and when open deals amend to it (sections 9.1 and 9.2).
 6. **New envelope log versions.** Naming a new contract in the network configuration, adding it to the nullifier
    set's insert list, and when old streams must move (section 8.7).
 7. **Redundancy and conduct.** Redundancy required of members that belong to many deals and of network services, and
@@ -1239,7 +1272,8 @@ Repository: `contracts/contracts/*.sol`; `contracts/scripts/deploy.ts`; `archite
 
 Earlier versions: "On-Chain Privacy Design: Encrypted Deal Streams with Shared-Chain Evidence and Selective Proofs",
 versions 1.1 to 1.3, 24 November 2026. This document adopts version 1.3's decisions (no private virtual machine,
-member replay, selective proof for encumbrance only, threshold escrow) and adds explicit acknowledgement.
+selective proof for encumbrance only, threshold escrow) and replaces their member replay of a Java engine with a private EVM
+per deal, with explicit acknowledgement.
 
 External, read 2026-11-23 to 2026-12-05, not exercised:
 
@@ -1247,7 +1281,9 @@ External, read 2026-11-23 to 2026-12-05, not exercised:
   Systems", IACR ePrint 2026/1729, https://eprint.iacr.org/2026/1729 (cost of general proofs; reason for section 4.1)
 - Besu QBFT performance test results, Hyperledger wiki, https://wiki.hyperledger.org/x/HQPBBw and
   https://wiki.hyperledger.org/x/-wGsBw (throughput figures in section 8.5)
-- Paladin documentation, https://lfdt-paladin.github.io/paladin/head/
+- Paladin documentation, https://lfdt-paladin.github.io/paladin/head/; Pente, https://lfdt-paladin.github.io/paladin/head/architecture/pente/ and
+  https://lfdt-paladin.github.io/paladin/head/concepts/private_evm/; data transports,
+  https://lfdt-paladin.github.io/paladin/head/architecture/data_and_registry/ (read 2026-12-05)
 - Canton documentation, https://docs.canton.network/overview/learn/privacy-model
 - Besu documentation, private transaction processing (deprecated),
   https://besu.hyperledger.org/private-networks/concepts/privacy/private-transactions/processing
