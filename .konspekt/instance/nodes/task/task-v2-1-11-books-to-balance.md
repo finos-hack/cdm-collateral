@@ -1,7 +1,7 @@
 ```yaml
-id: task-v2-3-4-books-to-balance
+id: task-v2-1-11-books-to-balance
 type: task
-title: "3.4 Books-to-balance proof"
+title: "1.11 Books-to-balance proof"
 status: open
 review: proposed
 provenance:
@@ -10,10 +10,10 @@ provenance:
   timestamp: 2026-12-05T21:02:35Z
   confidence: 0.7
 createdAt: 2026-12-05T21:02:35Z
-updatedAt: 2026-12-05T21:02:35Z
+updatedAt: 2026-12-05T21:43:11Z
 ```
-# Task: 3.4 Books-to-balance proof
+# Task: 1.11 Books-to-balance proof
 
 **Books-to-balance proof** with each inventory commitment (section 11.7).
 
-Depends on: 3.3. Done when: A commitment whose books exceed the omnibus balance is rejected. Plan: `docs/plans/implementation-v2.md`.
+Depends on: 1.10. Done when: A commitment whose books exceed the omnibus balance is rejected. Plan: `docs/plans/implementation-v2.md`.

@@ -1,7 +1,7 @@
 ```yaml
-id: task-v2-4-3-key-destruction
+id: task-v2-3-3-key-destruction
 type: task
-title: "4.3 Key destruction demonstration"
+title: "3.3 Key destruction demonstration"
 status: open
 review: proposed
 provenance:
@@ -10,10 +10,10 @@ provenance:
   timestamp: 2026-12-05T21:02:35Z
   confidence: 0.7
 createdAt: 2026-12-05T21:02:35Z
-updatedAt: 2026-12-05T21:02:35Z
+updatedAt: 2026-12-05T21:43:11Z
 ```
-# Task: 4.3 Key destruction demonstration
+# Task: 3.3 Key destruction demonstration
 
 **Key destruction demonstration** (R17): every key copy of one closed test deal destroyed; its envelopes no longer open.
 
-Depends on: 4.1. Done when: No party, escrow holder or the regulator can open the deal afterwards. Plan: `docs/plans/implementation-v2.md`.
+Depends on: 3.1. Done when: No party, escrow holder or the regulator can open the deal afterwards. Plan: `docs/plans/implementation-v2.md`.

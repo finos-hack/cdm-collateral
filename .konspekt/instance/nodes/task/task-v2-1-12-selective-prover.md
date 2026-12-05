@@ -1,7 +1,7 @@
 ```yaml
-id: task-v2-3-5-selective-prover
+id: task-v2-1-12-selective-prover
 type: task
-title: "3.5 Selective prover"
+title: "1.12 Selective prover"
 status: open
 review: proposed
 provenance:
@@ -10,10 +10,10 @@ provenance:
   timestamp: 2026-12-05T21:02:35Z
   confidence: 0.7
 createdAt: 2026-12-05T21:02:35Z
-updatedAt: 2026-12-05T21:02:35Z
+updatedAt: 2026-12-05T21:43:11Z
 ```
-# Task: 3.5 Selective prover
+# Task: 1.12 Selective prover
 
 **Selective prover** in the member stack, and pledge steps carrying nullifier and proof.
 
-Depends on: 3.1, 3.3. Done when: Pledge steps of the IM flow carry verified proofs. Plan: `docs/plans/implementation-v2.md`.
+Depends on: 1.8, 1.10. Done when: Pledge steps of the IM flow carry verified proofs. Plan: `docs/plans/implementation-v2.md`.

@@ -1,7 +1,7 @@
 ```yaml
-id: task-v2-4-9-ccp-flows
+id: task-v2-4-5-ccp-flows
 type: task
-title: "4.9 CCP flows"
+title: "4.5 CCP flows"
 status: open
 review: proposed
 provenance:
@@ -10,10 +10,10 @@ provenance:
   timestamp: 2026-12-05T21:02:35Z
   confidence: 0.7
 createdAt: 2026-12-05T21:02:35Z
-updatedAt: 2026-12-05T21:02:35Z
+updatedAt: 2026-12-05T21:43:11Z
 ```
-# Task: 4.9 CCP flows
+# Task: 4.5 CCP flows
 
 **CCP flows** on `CcpClearing`: one stream per member with the CCP and one rulebook stream; `flow-ccp-clearing`, `flow-ccp-margin`, `flow-ccp-membership`, `flow-ccp-default`, `flow-ccp-porting` (uses 4.2)
 
-Depends on: 4.2, 4.4. Done when: As 4.5. Plan: `docs/plans/implementation-v2.md`.
+Depends on: Phase 3 (uses 3.2). Done when: As 4.1. Plan: `docs/plans/implementation-v2.md`.

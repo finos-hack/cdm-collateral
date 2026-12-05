@@ -1,7 +1,7 @@
 ```yaml
-id: task-v2-3-1-encumbrance-circuit
+id: task-v2-1-8-encumbrance-circuit
 type: task
-title: "3.1 Encumbrance circuit"
+title: "1.8 Encumbrance circuit"
 status: open
 review: proposed
 provenance:
@@ -10,10 +10,10 @@ provenance:
   timestamp: 2026-12-05T21:02:35Z
   confidence: 0.7
 createdAt: 2026-12-05T21:02:35Z
-updatedAt: 2026-12-05T21:02:35Z
+updatedAt: 2026-12-05T21:43:11Z
 ```
-# Task: 3.1 Encumbrance circuit
+# Task: 1.8 Encumbrance circuit
 
 **Encumbrance circuit**: nullifier derivation and inventory membership (section 11); choice of proving system; independent review of the circuit.
 
-Depends on: Phase 2. Done when: Circuit and its review complete. Plan: `docs/plans/implementation-v2.md`.
+Depends on: B3. Done when: Circuit and its review complete. Plan: `docs/plans/implementation-v2.md`.

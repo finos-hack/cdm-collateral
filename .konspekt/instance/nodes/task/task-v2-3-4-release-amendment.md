@@ -1,7 +1,7 @@
 ```yaml
-id: task-v2-4-4-release-amendment
+id: task-v2-3-4-release-amendment
 type: task
-title: "4.4 Moving open deals to a new release"
+title: "3.4 Moving open deals to a new release"
 status: open
 review: proposed
 provenance:
@@ -10,10 +10,10 @@ provenance:
   timestamp: 2026-12-05T21:02:35Z
   confidence: 0.7
 createdAt: 2026-12-05T21:02:35Z
-updatedAt: 2026-12-05T21:02:35Z
+updatedAt: 2026-12-05T21:43:11Z
 ```
-# Task: 4.4 Moving open deals to a new release
+# Task: 3.4 Moving open deals to a new release
 
 **Moving open deals to a new release** (section 10.9): release kinds, migrations, amendment steps, bulk handling.
 
-Depends on: Phase 3. Done when: A required release moves a set of open streams; a stream whose member does not sign stays on its release. Plan: `docs/plans/implementation-v2.md`.
+Depends on: Phase 2. Done when: A required release moves a set of open streams; a stream whose member does not sign stays on its release. Plan: `docs/plans/implementation-v2.md`.

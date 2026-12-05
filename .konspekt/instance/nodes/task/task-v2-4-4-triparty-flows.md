@@ -1,7 +1,7 @@
 ```yaml
-id: task-v2-4-8-triparty-flows
+id: task-v2-4-4-triparty-flows
 type: task
-title: "4.8 Triparty flows"
+title: "4.4 Triparty flows"
 status: open
 review: proposed
 provenance:
@@ -10,10 +10,10 @@ provenance:
   timestamp: 2026-12-05T21:02:35Z
   confidence: 0.7
 createdAt: 2026-12-05T21:02:35Z
-updatedAt: 2026-12-05T21:02:35Z
+updatedAt: 2026-12-05T21:43:11Z
 ```
-# Task: 4.8 Triparty flows
+# Task: 4.4 Triparty flows
 
 **Triparty flows** on `TripartySettlement`, with the triparty agent as holder of record: `flow-triparty-terms`, `flow-triparty-trade-start`, `flow-triparty-trade-end`, `flow-triparty-revaluation`, `flow-triparty-substitution`, `flow-triparty-reporting`, `flow-registered-collateral-triparty`
 
-Depends on: 4.4. Done when: As 4.5. Plan: `docs/plans/implementation-v2.md`.
+Depends on: Phase 3. Done when: As 4.1. Plan: `docs/plans/implementation-v2.md`.

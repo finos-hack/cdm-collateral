@@ -1,7 +1,7 @@
 ```yaml
 id: task-v2-throughput-measurement
 type: task
-title: Measure throughput and latency against the section 8.5 targets in phase 1
+title: "1.16 Measurement"
 status: open
 review: proposed
 provenance:
@@ -10,14 +10,13 @@ provenance:
   timestamp: 2026-12-05T20:49:42Z
   confidence: 0.95
 createdAt: 2026-12-05T20:49:42Z
-updatedAt: 2026-12-05T20:49:42Z
+updatedAt: 2026-12-05T21:43:11Z
 ```
-# Task: Measure throughput and latency against the section 8.5 targets in phase 1
+# Task: 1.16 Measurement
 
 The throughput and latency targets in section 8.5 are still unmeasured. Until Phase 1 numbers exist, R12 remains a
 target.
 
-Done when phase 1 has measured, as section 8.5 sets out: time to Recorded and to Final, sustained throughput under the
-mixed load, gas per transaction, member-side time per step and parallel execution; and has either met the targets
-(at least 110 transactions per second sustained; 99% of steps Final within 60 seconds for 3-member deals) or applied
-the stated actions and recorded the network's capacity.
+**Measurement** (section 8.5): time to Recorded and Final, sustained throughput, gas, member-side time, parallel execution, proving time per pledge step; what an outsider can infer from timing and step types.
+
+Depends on: 1.14. Done when: Targets met, or the stated actions applied and capacity recorded; proving time per pledge within the flow's deadlines; the metadata exposure is measured. Plan: `docs/plans/implementation-v2.md`.

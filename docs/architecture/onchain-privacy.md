@@ -97,18 +97,18 @@ These follow from the flows in the prototype and from `docs/analysis/bank-use-of
 | R4 | Record beyond the deal's parties | Every QBFT validator stores every envelope; at least one validator is party to no deal. | 4, 8, 16.3 | 1 |
 | R10 | Evidence beyond the deal's parties | Order, hash chain, signed acknowledgements, proofs and rulings are on the chain. | 7, 8, 13 | 1 |
 | R5 | Public logic | Deal contracts published as a logic release: tag, commit, compiler settings, bytecode hashes, release hash, SLSA provenance. Each deal fixes its release at opening; one release hash covers all flows. Signed reference datasets. | 10.1, 10.2, 10.5 | 1 |
-| R6 | Keys distributed offline | Root key exchanged at agreement signing. Body key wrapped by an HSM key-encryption key; one-business-day epoch keys derived in the HSM with HKDF. Duplicate HSM for own loss; 2-of-3 escrow for third parties. | 6, 6.1 | 1; escrow 4 |
-| R7 | Enforcement (as relaxed) | Single encumbrance enforced on-chain by a proof and the nullifier set. Every other rule enforced by every member executing the deal's private EVM and acknowledging the same state commitment. | 7, 10.3, 10.7, 11 | 1; proof 3 |
+| R6 | Keys distributed offline | Root key exchanged at agreement signing. Body key wrapped by an HSM key-encryption key; one-business-day epoch keys derived in the HSM with HKDF. Duplicate HSM for own loss; 2-of-3 escrow for third parties. | 6, 6.1 | 1; escrow 3 |
+| R7 | Enforcement (as relaxed) | Single encumbrance enforced on-chain by a proof and the nullifier set. Every other rule enforced by every member executing the deal's private EVM and acknowledging the same state commitment. | 7, 10.3, 10.7, 11 | 1 |
 | R8 | Scale | Rules stay in the existing Solidity contracts, run per deal in a private EVM; one fixed circuit independent of flow and asset type. | 10, 11 | 4 |
-| R11 | Single encumbrance | Holder of record derives each lot's nullifier and commits its inventory daily; lot lifecycle (split, retire and renumber, substitution, enforcement); title-transfer flows exempt; decommission records in the encrypted body; append-only nullifier set, Merkle root for production. | 11.1 to 11.5 | 3 |
-| R12 | Timeliness | One network acknowledgement deadline, shorter than the shortest business deadline; only pledges carry a proof. Acknowledgement latency and proving time are measured. | 7, 8, 12.1, 16.3 | 1 and 3 |
+| R11 | Single encumbrance | Holder of record derives each lot's nullifier and commits its inventory daily; lot lifecycle (split, retire and renumber, substitution, enforcement); title-transfer flows exempt; decommission records in the encrypted body; append-only nullifier set, Merkle root for production. | 11.1 to 11.5 | 1 |
+| R12 | Timeliness | One network acknowledgement deadline, shorter than the shortest business deadline; only pledges carry a proof. Acknowledgement latency and proving time are measured. | 7, 8, 12.1, 16.3 | 1 |
 | R13 | Credit events stay inside the deal | Disputes, default notices, close-out and enforcement are ordinary encrypted steps; enforcement is a book entry at the holder. Protocol events (rejection, timeout, ruling) stay visible, an accepted exposure. | 11.6, 12, 12.1 | 1 |
-| R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader executes the stream in the private EVM under the deal's release; escrow if the member cannot act. | 6, 6.1, 13 | 2; escrow 4 |
+| R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader executes the stream in the private EVM under the deal's release; escrow if the member cannot act. | 6, 6.1, 13 | 2; escrow 3 |
 | R15 | Independence between deals | A member stalls only its own deals; timeout leads to a ruling; redundancy for shared members and network services; legal action outside the chain for bad faith. | 7, 8, 12.2, 16.3 | 1 |
-| R16 | Change of parties | Stream closed and reopened under a new root key; the joining member checks state and salt against the last commitment; the opening header names only the previous stream, and earlier streams are followed back in turn. | 5, 6, 13 | 4 |
-| R17 | Retention and erasure | Readable for the longest retention period of any member; erasure by destroying every copy of the keys; post-quantum or hybrid public-key encryption; members' own copies outside the chain are theirs. | 6, 6.1, 14 | 4 |
+| R16 | Change of parties | Stream closed and reopened under a new root key; the joining member checks state and salt against the last commitment; the opening header names only the previous stream, and earlier streams are followed back in turn. | 5, 6, 13 | 3 |
+| R17 | Retention and erasure | Readable for the longest retention period of any member; erasure by destroying every copy of the keys; post-quantum or hybrid public-key encryption; members' own copies outside the chain are theirs. | 6, 6.1, 14 | 3 |
 | R18 | Finality stated precisely | Three points: recorded, final on the ledger, legally settled. | 7, 8, 11.6 | 1 |
-| R19 | Link to the real asset | Holder of record per asset type, a member of the deal acting on Final steps; control under its agreement with the parties; books reconciled with the on-chain omnibus balance. | 11, 11.6, 11.7 | 3 |
+| R19 | Link to the real asset | Holder of record per asset type, a member of the deal acting on Final steps; control under its agreement with the parties; books reconciled with the on-chain omnibus balance. | 11, 11.6, 11.7 | 1 |
 
 ## 3. Why existing solutions do not fully fit
 
@@ -1389,19 +1389,19 @@ has run.
 
 ```mermaid
 flowchart LR
-  P1["Phase 1<br/>Envelope log, private EVM per deal,<br/>acknowledgements<br/>one margin call flow"]
+  P1["Phase 1<br/>Envelope log, private EVM per deal,<br/>acknowledgements, encumbrance proof,<br/>holder of record<br/>one margin call flow"]
   P2["Phase 2<br/>Regulator header key<br/>proof by one party with epoch keys"]
-  P3["Phase 3<br/>Encumbrance circuit<br/>holder inventory commitment<br/>lot lifecycle<br/>books-to-balance proof"]
-  P4["Phase 4<br/>Threshold escrow, member change,<br/>key destruction, remaining flows"]
+  P3["Phase 3<br/>Threshold escrow, member change,<br/>key destruction, release amendment"]
+  P4["Phase 4<br/>Remaining flows,<br/>retirement of the visible path"]
   P1 --> P2 --> P3 --> P4
 ```
 
 | Phase | Shows | Informs |
 |---|---|---|
-| 1 | R1, R3, R4, R5, R6, R9, R10, R15; the member gateway (section 9); one margin call flow running in private EVMs under an agreed release, with `MarginCall` and `CollateralControl` adapted (section 10.4) and the remaining replay review findings fixed; conformance with the acceptance criteria of section 10.8 | What an outsider can infer; acknowledgement latency and sustained throughput against the targets of section 8.5 |
+| 1 | R1, R3, R4, R5, R6, R9, R10, R11, R15, R18, R19; the member gateway (section 9); one margin call flow running in private EVMs under an agreed release, with `MarginCall` and `CollateralControl` adapted (section 10.4), encumbrance proofs, the holder of record's books and lot lifecycle (section 11), and the remaining replay review findings fixed; conformance with the acceptance criteria of section 10.8 | What an outsider can infer; acknowledgement latency, proving time and sustained throughput against the targets of section 8.5 |
 | 2 | R2, R14 | Regulator model; key derivation |
-| 3 | R11 with the lot lifecycle of section 11.2; proving time of the circuit | Production nullifier set (section 11.5) |
-| 4 | R16, R8 across the flows; R17 by destroying every key copy of one closed test deal and showing its envelopes no longer open | Readiness for a wider trial |
+| 3 | R16; R17 by destroying every key copy of one closed test deal and showing its envelopes no longer open; threshold escrow; moving open deals to a new release (section 10.9) | Production nullifier set (section 11.5) |
+| 4 | R8 across the flows; no flow left on the fully visible path | Readiness for a wider trial |
 
 Effect on the current contracts:
 
