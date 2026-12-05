@@ -2021,3 +2021,4 @@ excluded.
 | goal-implementation-v2 | eb06072df92094dbb06beaeb3a53f2a626ac8cab | docs/plans/implementation-v2.md | 2026-12-05T21:02:35Z |
 | goal-implementation-v2 | d0055e705500fb5057425d9c6c8b0880a445d527 | docs/plans/implementation-v2.md | 2026-12-05T21:43:29Z |
 | investigation-onchain-data-protection | d0055e705500fb5057425d9c6c8b0880a445d527 | docs/architecture/onchain-privacy.md | 2026-12-05T21:43:29Z |
+| investigation-onchain-data-protection | ef89ce1c1d803492df0fb9aa91d2ff226a027360 | docs/architecture/OnChain-Privacy-Design-v1.13.docx | 2026-12-05T22:38:36Z |
