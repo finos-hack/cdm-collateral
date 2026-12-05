@@ -648,6 +648,40 @@ Each step costs one envelope transaction and one acknowledgement transaction per
 contract. A two-member deal therefore makes two transactions per step, and a deal with a custodian three. Phase 1
 measures the cost and the throughput the network can carry.
 
+### 8.6 Instances
+
+There is one envelope log contract per network. The chain does not enforce this: anyone can deploy a copy of the
+code. The network configuration and the rulebook name the address that counts, and members, the gateway, the
+regulator and the arbitrator use only that address. An envelope sent to any other address belongs to no deal.
+
+| Alternative | Why it is not used |
+|---|---|
+| One contract per deal | Each deployment is a visible event from a deploying account, marking every new deal and its timing, and each address becomes another public identifier |
+| One contract per flow or product | The address would show the kind of deal, the leak that uniform parameters close (section 11.1) |
+| Several identical contracts for throughput | Besu's limit is per chain (block gas and block time), not per contract, and each stream's storage is already separate |
+
+The nullifier set is also one per network. With two, the same lot could be pledged once in each. The logic registry
+and the reference data registry likewise have one authoritative instance each.
+
+### 8.7 Changing the contract
+
+A change to the envelope log contract is made by deploying a new contract, never by changing the code at the existing
+address. The contract has no upgrade mechanism and no administrator functions.
+
+- **New streams** open on the new contract once the network configuration names it.
+- **Existing streams** continue on the contract they opened on until they close. A stream that must move sooner,
+  for example after a security fault, is closed and reopened on the new contract by the member-change procedure
+  (section 6). The new stream's opening header names the previous stream, so the deal's history can be followed back
+  across contracts (section 12).
+- **Each step is judged by the code it was recorded under.** An envelope's meaning never changes after it is on the
+  chain, which an upgrade in place could not guarantee.
+- **The nullifier set stays one instance across versions.** Each new envelope log contract is added to the nullifier
+  set's list of contracts allowed to insert, so a lot pledged through the old contract cannot be pledged again
+  through the new one. Adding a contract to that list is a rulebook decision.
+
+The cost is that two versions may run side by side for as long as old streams stay open, and member services must
+support every version still in use.
+
 ## 9. Rules, flows and asset types at scale
 
 Replay runs off-chain, in each member's collateral workflow service. The chain records each envelope, the state
@@ -1144,8 +1178,7 @@ deadlines are enforced on-chain. The prototype runs with the exposure; phase 1 m
 
 ### 15.2 Decisions still open
 
-1. **Changes to the envelope log contract in production** (section 8). A new contract for new streams, with existing
-   streams moved by closing and reopening them, or an upgradeable contract whose changes the rulebook governs.
+None.
 
 ### 15.3 Network rulebook items
 
@@ -1158,7 +1191,9 @@ These are operating rules of the network, outside this design. The design constr
 4. **Validator set.** The number of validators and who runs them. The design needs at least one validator that is
    party to no deal (R4).
 5. **Logic build upgrades.** The activation procedure for new builds (section 9.1).
-6. **Redundancy and conduct.** Redundancy required of members that belong to many deals and of network services, and
+6. **New envelope log versions.** Naming a new contract in the network configuration, adding it to the nullifier
+   set's insert list, and when old streams must move (section 8.7).
+7. **Redundancy and conduct.** Redundancy required of members that belong to many deals and of network services, and
    the consequences for a member that withholds acknowledgements or acts in bad faith (R15).
 
 ## 16. Sources
