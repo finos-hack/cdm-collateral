@@ -2019,3 +2019,5 @@ excluded.
 | task-logic-amendment-cutover | beccc2a072f799352e7126d1f8a60efbbeec6991 | docs/architecture/onchain-privacy.md | 2026-12-05T20:40:00Z |
 | task-r13-protocol-events-decision | ec9c29102078a18e09cb00de46b4d5a4406bae66 | docs/architecture/onchain-privacy.md | 2026-12-05T20:41:29Z |
 | goal-implementation-v2 | eb06072df92094dbb06beaeb3a53f2a626ac8cab | docs/plans/implementation-v2.md | 2026-12-05T21:02:35Z |
+| goal-implementation-v2 | d0055e705500fb5057425d9c6c8b0880a445d527 | docs/plans/implementation-v2.md | 2026-12-05T21:43:29Z |
+| investigation-onchain-data-protection | d0055e705500fb5057425d9c6c8b0880a445d527 | docs/architecture/onchain-privacy.md | 2026-12-05T21:43:29Z |
