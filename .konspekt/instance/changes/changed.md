@@ -2013,3 +2013,4 @@ excluded.
 | investigation-onchain-data-protection | 8b4e8654e796b19fadc273056f2e80ad173de71c | docs/architecture/onchain-privacy.md | 2026-12-05T14:48:24Z |
 | investigation-onchain-data-protection | 66953b789cad476e1dbd4691a4f6e758178646ee | docs/architecture/onchain-privacy.md | 2026-12-05T14:57:21Z |
 | investigation-onchain-data-protection | 5136ddf0a1b3b9b72a19130da18b0ab2ee97fe06 | docs/reviews/onchain-privacy-v1.11-review.md | 2026-12-05T19:40:34Z |
+| task-private-evm-conformance | 7c1d6a469de2d618e6b23dae2038941ddfc170e7 | docs/architecture/onchain-privacy.md | 2026-12-05T19:54:35Z |

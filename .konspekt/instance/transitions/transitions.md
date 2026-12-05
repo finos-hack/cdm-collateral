@@ -1792,3 +1792,4 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-dec-privacy-r13-protocol-events-decision | review |  | proposed | 2026-12-05T19:40:34Z | ni:///sha-256;ZhYwL8jjsu4qbW0fz-tTnPlPoIJynPeHI1Bfr_FsKKE |  |
 | edge:e-lnk-reviewv111-r13-protocol-events-decision | review |  | proposed | 2026-12-05T19:40:34Z | ni:///sha-256;ZhYwL8jjsu4qbW0fz-tTnPlPoIJynPeHI1Bfr_FsKKE |  |
 | node:task-r13-protocol-events-decision | status |  | open | 2026-12-05T19:40:34Z | ni:///sha-256;ZhYwL8jjsu4qbW0fz-tTnPlPoIJynPeHI1Bfr_FsKKE |  |
+| node:task-private-evm-conformance | status | open | resolved | 2026-12-05T19:54:35Z | ni:///sha-256;LHf9FXn-cJk4lk7G_yP0pDosPTfYP-q4KfJtz9bQlUc |  |
