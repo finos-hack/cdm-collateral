@@ -1126,11 +1126,25 @@ What this costs:
   several custodians shows the holder-to-holder flows.
 - **The holder learns every movement of its clients' assets.** That is what a custodian knows today, and it is a
   member of those deals under R1.
-- **Initial margin segregation is a legal question for production.** The uncleared margin rules require initial
-  margin to be segregated and protected if the custodian becomes insolvent, usually through an account per
-  pledgor and secured party at the custodian. In this model that segregation is in the holder's books, inside one
-  on-chain account. Whether that meets the rules needs legal review per jurisdiction before production. The
-  prototype segregates in the holder's books.
+- **Initial margin segregation is a production gate.** The uncleared margin rules require initial margin to be
+  segregated and protected if the custodian becomes insolvent, usually through an account per pledgor and secured
+  party at the custodian. In this model that segregation is in the holder's books, inside one on-chain account. The
+  token ledger stands where a central securities depository stands in conventional custody, and the holder of record
+  where the custodian stands; the question for counsel is whether holder-book segregation over an on-chain omnibus
+  account is treated like custodian-book segregation over a depository omnibus account. Initial margin goes into
+  production under this model only with the legal opinion in section 16.4. The prototype segregates in the holder's
+  books.
+
+**If book segregation is not accepted for initial margin** in a jurisdiction, initial margin there uses segregated
+on-chain accounts:
+
+- One account per pledgor and secured party pair, under the holder's control through the control agreement, at a
+  fresh address that identifies nobody.
+- Pledge, release and enforcement still run in the deal's private EVM with the same encumbrance proof; only where the
+  tokens sit changes.
+- The account's balance, and movements between the holder's omnibus account and the segregated account (amount and
+  timing), are visible on the chain. The parties are not.
+- Variation margin and repo stay in the omnibus model.
 
 ### 11.7 Reconciling a holder's books with the chain
 
@@ -1328,7 +1342,7 @@ sequenceDiagram
 | Ciphertext is permanent | Data cannot be erased, only made unreadable by destroying keys. Brazil's central bank cited a data-protection conflict when it shut Drex down (press reports) | Keep personal data out of envelopes; legal review per jurisdiction (R17) |
 | Flaw in the encumbrance circuit | A lot could be encumbered twice, or a valid pledge refused | Small fixed circuit; independent review |
 | Holder of record misstates its inventory | Encumbrances of assets that do not exist | Inherent to A1; holder controls and audit |
-| Book segregation of initial margin not accepted by regulators | Omnibus model unusable for initial margin in production | Legal review per jurisdiction before production (section 11.6) |
+| Book segregation of initial margin not accepted in a jurisdiction | Initial margin cannot go into production there under the omnibus model | Production gate: legal opinion per jurisdiction (section 16.4); otherwise segregated on-chain accounts (section 11.6) |
 | Public-key encryption broken while ciphertext is still on the chain | Escrow shares and header keys become readable, and with them deal bodies and headers | Post-quantum or hybrid algorithms for escrow shares and header-key delivery, chosen in the phase 1 specification (R17) |
 | Member gateway compromised | Delay or loss of that member's transactions; its streams identified | Gateway holds no deal keys or signing keys (section 9.1); acknowledgement deadline and ruling (section 7) |
 | Submission node operator logs origins | It learns which member submitted the transactions it forwarded | Operators party to no deal; rotation among submission nodes; submission kept separate from escrow (section 12.2) |
@@ -1399,6 +1413,13 @@ These are operating rules of the network, outside this design. The design constr
    set's insert list, and when old streams must move (section 8.7).
 7. **Redundancy and conduct.** Redundancy required of members that belong to many deals and of network services, and
    the consequences for a member that withholds acknowledgements or acts in bad faith (R15).
+
+### 16.4 Conditions before production
+
+1. **Initial margin segregation.** A legal opinion for each jurisdiction where the network operates, confirming that
+   initial margin segregated in the holder of record's books over an on-chain omnibus account meets the margin rules
+   and survives the holder's insolvency. Without it, initial margin in that jurisdiction uses segregated on-chain
+   accounts (section 11.6).
 
 ## 17. Sources
 
