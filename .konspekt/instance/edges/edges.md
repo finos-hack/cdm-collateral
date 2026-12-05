@@ -532,3 +532,5 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-lnk-reviewv111-logic-amendment-cutover | links | artifact:artifact-review-onchain-privacy-v1-11 | node:task-logic-amendment-cutover |  | proposed |
 | e-dec-privacy-r13-protocol-events-decision | decomposes | node:task-onchain-privacy | node:task-r13-protocol-events-decision |  | proposed |
 | e-lnk-reviewv111-r13-protocol-events-decision | links | artifact:artifact-review-onchain-privacy-v1-11 | node:task-r13-protocol-events-decision |  | proposed |
+| e-note-onchainprotect-acceptsteps | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-accept-distinguishable-steps |  | proposed |
+| e-sup-acceptsteps-openchallenge | supersedes | noteworthy:nw-decision-accept-distinguishable-steps | noteworthy:nw-open-challenge-distinguishable-steps |  | proposed |

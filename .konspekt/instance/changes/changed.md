@@ -2017,3 +2017,4 @@ excluded.
 | task-ack-throughput-measurement | 1bd6424d1abbf3b3370ded125e4188886afbc905 | docs/architecture/onchain-privacy.md | 2026-12-05T19:56:56Z |
 | task-im-segregation-blocker | efa247cddf9d4676e25edaf3ac8c404bf7b0c564 | docs/architecture/onchain-privacy.md | 2026-12-05T20:37:59Z |
 | task-logic-amendment-cutover | beccc2a072f799352e7126d1f8a60efbbeec6991 | docs/architecture/onchain-privacy.md | 2026-12-05T20:40:00Z |
+| task-r13-protocol-events-decision | ec9c29102078a18e09cb00de46b4d5a4406bae66 | docs/architecture/onchain-privacy.md | 2026-12-05T20:41:29Z |

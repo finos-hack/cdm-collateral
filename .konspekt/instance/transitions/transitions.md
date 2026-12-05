@@ -1796,3 +1796,7 @@ into state history — an instance without it is v1-conformant and records none.
 | node:task-ack-throughput-measurement | status | open | resolved | 2026-12-05T19:56:56Z | ni:///sha-256;wOTgJJLDTXiyEOffLCtfagtjVFzCcoSJigFYiFE3h6U |  |
 | node:task-im-segregation-blocker | status | open | resolved | 2026-12-05T20:37:59Z | ni:///sha-256;yTfwZeU6H8FWgTTDiHnmXLUUwvhEdJP4A6PR9bh1Mmg |  |
 | node:task-logic-amendment-cutover | status | open | resolved | 2026-12-05T20:40:00Z | ni:///sha-256;U68pY9TS5LA_J9DHlwONs9FhB6BxavOUVb_EDOavaKk |  |
+| noteworthy:nw-decision-accept-distinguishable-steps | review |  | proposed | 2026-12-05T20:41:29Z | ni:///sha-256;JoXQio1IWGPY2-3z8kp3uUTJtRUR2y8S_4CEhURABw4 |  |
+| edge:e-note-onchainprotect-acceptsteps | review |  | proposed | 2026-12-05T20:41:29Z | ni:///sha-256;JoXQio1IWGPY2-3z8kp3uUTJtRUR2y8S_4CEhURABw4 |  |
+| edge:e-sup-acceptsteps-openchallenge | review |  | proposed | 2026-12-05T20:41:29Z | ni:///sha-256;JoXQio1IWGPY2-3z8kp3uUTJtRUR2y8S_4CEhURABw4 |  |
+| node:task-r13-protocol-events-decision | status | open | resolved | 2026-12-05T20:41:29Z | ni:///sha-256;JoXQio1IWGPY2-3z8kp3uUTJtRUR2y8S_4CEhURABw4 |  |
