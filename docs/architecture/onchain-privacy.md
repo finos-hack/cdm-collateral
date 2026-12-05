@@ -851,7 +851,7 @@ and every step carries evidence that exactly that logic was executed.
 
 - The envelope log contract stores each stream's release hash and EVM rule set at opening. Later envelopes do not
   name the logic.
-- The logic changes only through an amendment step that every member signs. It names the new release hash and
+- The logic changes only through an amendment step that every member signs (section 10.9). It names the new release hash and
   carries the migration transactions. The contract accepts it only if the new release is in the registry. The change
   of release hash is visible on the chain; the reason is not.
 - Each step is executed under the release in force when it was recorded, so its meaning never changes afterwards.
@@ -963,6 +963,32 @@ Every member must reach the same state commitment for every step. The sources of
 2. The rebuilt bytecode matches the release hash.
 3. The determinism check passes on both contracts.
 4. A soak run of 10,000 steps ends with no step contested because of divergence.
+
+### 10.9 Moving open deals to a new release
+
+- **Release kinds.** The logic registry marks each release as *optional* (new features; open deals may stay on their
+  release until they close) or *required by date D* (a fault fix or regulatory change that every open deal must
+  adopt by D). Each release also has an end-of-support date, until which members keep its runtime.
+- **Migration.** Each release ships, for each contract, a migration from the previous release that turns the old
+  state into the new one, executed in the private EVM. The conformance suite (section 10.8) includes migrated
+  streams.
+- **The amendment is a step.** Any member submits it, naming the new release hash and carrying the migration. Each
+  other member acknowledges the execution as usual and also signs its consent. The contract applies the new release
+  only when every member has signed, and it takes effect from the next step. One step at a time per stream still
+  applies.
+- **Bulk handling.** Each member's service keeps the list of its streams on an old release. Once the member has
+  approved a release internally, the service proposes or signs the amendment on each of them, spread over quiet
+  hours. At 100,000 streams and about three transactions each, a full cut-over is about 300,000 transactions, about a
+  quarter of one day's load in the daily scenario of section 8.5.
+- **CCP and triparty deals.** The contract applies one rule to every stream: every member signs. A CCP's or triparty
+  agent's right to change its rules is enforced through the rulebook or the triparty agreement: a member that has not
+  signed by date D is in breach, and the operator acts off-chain by closing out, porting or ending the arrangement. A
+  different signing rule per kind of stream would be visible and would identify CCP and triparty streams.
+- **A member that does not sign.** Before date D the stream stays on its release. After D the consequence follows
+  from the agreement and the rulebook (R15). The chain keeps accepting steps under the old release; end of support is
+  a rule for members' software, not something the chain enforces.
+- **Visibility.** Each stream's change of release hash is visible, so anyone can count how many streams have moved,
+  but not which deals they are.
 
 ## 11. Collateral assets
 
@@ -1408,7 +1434,8 @@ These are operating rules of the network, outside this design. The design constr
    a candidate.
 4. **Validator set.** The number of validators and who runs them. The design needs at least one validator that is
    party to no deal (R4).
-5. **Logic releases.** Registering a new release, and when open deals amend to it (sections 10.1 and 10.2).
+5. **Logic releases.** Registering a new release; its kind (optional, or required by a date); its end-of-support
+   date; and the consequences for a member that does not sign a required amendment (sections 10.1, 10.2 and 10.9).
 6. **New envelope log versions.** Naming a new contract in the network configuration, adding it to the nullifier
    set's insert list, and when old streams must move (section 8.7).
 7. **Redundancy and conduct.** Redundancy required of members that belong to many deals and of network services, and
