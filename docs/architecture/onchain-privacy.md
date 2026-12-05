@@ -6,7 +6,7 @@ evidence on the shared chain.
 | | |
 |---|---|
 | Status | Draft, 2026-12-05 |
-| Open items | Section 16: one open design challenge and the network rulebook items. |
+| Open items | Section 16: network rulebook items and conditions before production. |
 | Inputs | The prototype's contracts and architecture; `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md` |
 
 **How to read this document.** Statements about the current prototype were read from this repository on the branch
@@ -75,7 +75,7 @@ These follow from the flows in the prototype and from `docs/analysis/bank-use-of
 |---|---|---|
 | R11 | **Single encumbrance.** In flows where the asset stays in the giver's name while it secures the deal (section 11.1), the same lot cannot be encumbered in two deals at once. The shared chain enforces this without revealing the lot, the holder's client or the deals. It relies on the holder of record's committed books being accurate (R19). | Collateral is only worth holding if it is not pledged elsewhere. |
 | R12 | **Timeliness.** Within the business deadlines the agreement sets, including same-day margin call and intraday repo and triparty deadlines, a step is recorded, replayed and acknowledged by every member, and on pledge steps the encumbrance proof is produced and verified. The network acknowledgement deadline is shorter than the shortest business deadline of any flow. | Acknowledgement latency (measured in phase 1) and proving time of the encumbrance circuit (measured in phase 3) are the unknowns. |
-| R13 | **Credit events stay inside the deal.** Business credit events (margin disputes, default notices, close-out and enforcement) are deal steps that a non-participant cannot tell apart from routine steps. Protocol events (a member's rejection of a replay, a timeout, a ruling) are visible as such; hiding them is the open design challenge in section 16.1. | A visible default signal about a firm can itself cause harm. |
+| R13 | **Credit events stay inside the deal.** Business credit events (margin disputes, default notices, close-out and enforcement) are deal steps that a non-participant cannot tell apart from routine steps. Protocol events (a member's rejection of a replay, a timeout, a ruling) are visible as such; this exposure is accepted (section 12.1). | A visible default signal about a firm can itself cause harm. |
 | R14 | **Proof by one party.** A single member can prove a deal's content and history to an arbitrator, court or insolvency practitioner without the cooperation of the other members: it hands over the epoch keys for the business days in question, and the reader checks order against the chain and executes the stream in a private EVM under the deal's logic release. If the member itself cannot act, threshold escrow releases the body key (section 6.1). Whether this evidence is admissible is a legal question outside this design. | Default and insolvency are the cases where the counterparty will not cooperate. |
 | R15 | **Independence between deals.** An offline or uncooperative member stalls only the deals it is a member of: their steps wait until the network acknowledgement deadline, then go to a ruling. Members that belong to many deals (holder of record, CCP, triparty agent) and network services (submission nodes, validators, the arbitrator) run with redundancy so that one outage does not stall many deals. A member that withholds acknowledgements or acts in bad faith remains exposed to legal action outside the chain under its agreements and the network rulebook; the signed, ordered record on the chain serves as evidence (R14). | A network-wide stall on one firm's outage is not acceptable in a margin process. |
 | R16 | **Change of parties.** Novation, porting, CCP clearing and a change of holder of record change a deal's members by closing its stream and opening a new one. A joining member receives the current state, checkable against the last state commitment, and no earlier keys; earlier history reaches it only if the continuing members hand over epoch keys for specific business days. A leaving member keeps access to the history up to its exit and nothing after. The new stream's header names only the immediately previous stream; earlier streams are reached by following each opening header back in turn (section 13). | These are existing flows (`CcpClearing`, `RepoSettlement`). |
@@ -102,7 +102,7 @@ These follow from the flows in the prototype and from `docs/analysis/bank-use-of
 | R8 | Scale | Rules stay in the existing Solidity contracts, run per deal in a private EVM; one fixed circuit independent of flow and asset type. | 10, 11 | 4 |
 | R11 | Single encumbrance | Holder of record derives each lot's nullifier and commits its inventory daily; lot lifecycle (split, retire and renumber, substitution, enforcement); title-transfer flows exempt; decommission records in the encrypted body; append-only nullifier set, Merkle root for production. | 11.1 to 11.5 | 3 |
 | R12 | Timeliness | One network acknowledgement deadline, shorter than the shortest business deadline; only pledges carry a proof. Acknowledgement latency and proving time are measured. | 7, 8, 12.1, 16.3 | 1 and 3 |
-| R13 | Credit events stay inside the deal | Disputes, default notices, close-out and enforcement are ordinary encrypted steps; enforcement is a book entry at the holder. Protocol events (rejection, timeout, ruling) stay visible: open challenge. | 11.6, 12, 12.1, 16.1 | 1 |
+| R13 | Credit events stay inside the deal | Disputes, default notices, close-out and enforcement are ordinary encrypted steps; enforcement is a book entry at the holder. Protocol events (rejection, timeout, ruling) stay visible, an accepted exposure. | 11.6, 12, 12.1 | 1 |
 | R14 | Proof by one party | A member regenerates epoch keys for the disputed days in its HSM; the reader executes the stream in the private EVM under the deal's release; escrow if the member cannot act. | 6, 6.1, 13 | 2; escrow 4 |
 | R15 | Independence between deals | A member stalls only its own deals; timeout leads to a ruling; redundancy for shared members and network services; legal action outside the chain for bad faith. | 7, 8, 12.2, 16.3 | 1 |
 | R16 | Change of parties | Stream closed and reopened under a new root key; the joining member checks state and salt against the last commitment; the opening header names only the previous stream, and earlier streams are followed back in turn. | 5, 6, 13 | 4 |
@@ -591,7 +591,7 @@ Rules:
   Final or Voided. If two members submit the same sequence number, the first ordered is accepted and the other is
   rejected and retried.
 - **Deadlines.** The acknowledgement deadline is one network-wide number of blocks, held by the envelope log
-  contract and set in the network rulebook (section 16.3). No stream carries its own value (section 12.1). An
+  contract and set in the network rulebook (section 16.2). No stream carries its own value (section 12.1). An
   unresponsive member stalls only the streams it belongs to (R15).
 
 The envelope log contract that carries out these rules is specified in section 8.
@@ -813,7 +813,7 @@ it delivered; the chain holds every envelope, so nothing is lost.
 
 | Event | Effect |
 |---|---|
-| Gateway down | The member's acknowledgements are late; its steps time out and go to a ruling (section 7). Other members' deals are unaffected (R15). The rulebook sets the redundancy expected (section 16.3). |
+| Gateway down | The member's acknowledgements are late; its steps time out and go to a ruling (section 7). Other members' deals are unaffected (R15). The rulebook sets the redundancy expected (section 16.2). |
 | Gateway compromised | An attacker can delay or drop the member's transactions and learn which streams belong to the member. It cannot read a deal or forge a step: it holds no deal keys and no signing keys. |
 
 ### 9.6 The current gateway
@@ -1158,7 +1158,7 @@ What this costs:
   token ledger stands where a central securities depository stands in conventional custody, and the holder of record
   where the custodian stands; the question for counsel is whether holder-book segregation over an on-chain omnibus
   account is treated like custodian-book segregation over a depository omnibus account. Initial margin goes into
-  production under this model only with the legal opinion in section 16.4. The prototype segregates in the holder's
+  production under this model only with the legal opinion in section 16.3. The prototype segregates in the holder's
   books.
 
 **If book segregation is not accepted for initial margin** in a jurisdiction, initial margin there uses segregated
@@ -1202,10 +1202,9 @@ Residual exposure:
 
 - **Activity pattern.** Stream count, step count and timing are visible by requirement (R9). A burst of steps on one
   stream can suggest a dispute.
-- **Credit-relevant steps are distinguishable (R13 is partly met).** A nullifier and proof appear only on
-  encumbrance steps. Rejections, timeouts and ruling envelopes are visible as such (section 12.1 lists the exact attributes). Measures that would hide them
-  (a dummy proof on every step, acknowledgement-shaped rejections) add cost and are not in the baseline. This is an
-  open design challenge (section 16.1).
+- **Protocol events are distinguishable.** A nullifier and proof appear only on pledge steps, and rejections, timeouts
+  and rulings are visible as such (section 12.1 lists the exact attributes). Business credit events are not. This
+  exposure is accepted (section 12.1).
 - **Submitter.** Envelopes reach the chain through designated submission nodes from a fresh account per stream
   (section 12.2).
 - **Oracle default status.** `DefaultPublished(party, inDefault)` cannot stay a network-wide event. The oracle posts
@@ -1244,7 +1243,14 @@ How each step type is identified, with the attribute that gives it away:
 What remains hidden in every case: the parties, the amounts and assets, which lot was pledged, why a member rejected,
 and what a ruling decided beyond `Final` or `Voided`.
 
-Measures that reduce the exposure, none in the baseline:
+**Accepted exposure.** An outsider can tell that some stream had a pledge, a rejection, a timeout, a ruling or a
+member change, but not whose stream it is or why. Rejections, timeouts and rulings usually reflect an operational
+fault (a member offline, a software fault) rather than a credit event, and tying one to a firm would need a timing
+match with public information. Hiding rejections and timeouts would move finality and deadlines off the chain, which
+R10 and R18 rely on. The design therefore accepts this exposure.
+
+Measures that would reduce it. The design uses none of them; the first can be added if phase 1 shows that visible
+pledge steps let outsiders link streams to firms:
 
 | Measure | What it hides | Cost |
 |---|---|---|
@@ -1261,7 +1267,7 @@ stream, or it tells streams apart:
 - **One arbitrator key for the whole network.** A key per deal or per counterparty pair would let an observer group
   streams by key.
 
-The values themselves are rulebook items (section 16.3).
+The values themselves are rulebook items (section 16.2).
 
 ### 12.2 Submission path
 
@@ -1368,7 +1374,7 @@ sequenceDiagram
 | Ciphertext is permanent | Data cannot be erased, only made unreadable by destroying keys. Brazil's central bank cited a data-protection conflict when it shut Drex down (press reports) | Keep personal data out of envelopes; legal review per jurisdiction (R17) |
 | Flaw in the encumbrance circuit | A lot could be encumbered twice, or a valid pledge refused | Small fixed circuit; independent review |
 | Holder of record misstates its inventory | Encumbrances of assets that do not exist | Inherent to A1; holder controls and audit |
-| Book segregation of initial margin not accepted in a jurisdiction | Initial margin cannot go into production there under the omnibus model | Production gate: legal opinion per jurisdiction (section 16.4); otherwise segregated on-chain accounts (section 11.6) |
+| Book segregation of initial margin not accepted in a jurisdiction | Initial margin cannot go into production there under the omnibus model | Production gate: legal opinion per jurisdiction (section 16.3); otherwise segregated on-chain accounts (section 11.6) |
 | Public-key encryption broken while ciphertext is still on the chain | Escrow shares and header keys become readable, and with them deal bodies and headers | Post-quantum or hybrid algorithms for escrow shares and header-key delivery, chosen in the phase 1 specification (R17) |
 | Member gateway compromised | Delay or loss of that member's transactions; its streams identified | Gateway holds no deal keys or signing keys (section 9.1); acknowledgement deadline and ruling (section 7) |
 | Submission node operator logs origins | It learns which member submitted the transactions it forwarded | Operators party to no deal; rotation among submission nodes; submission kept separate from escrow (section 12.2) |
@@ -1413,18 +1419,11 @@ The prototype builds all four phases, one after another. Until a flow moves, it 
 
 ## 16. Open items
 
-### 16.1 Open design challenge
-
-**Distinguishable steps.** Outsiders can tell pledge, rejection, timeout, ruling and member-change steps apart by the
-metadata listed in section 12.1, which the contract or the Besu client must read in clear. Pledge steps could be
-hidden with a dummy nullifier and proof on every step; rejections and timeouts cannot be hidden while finality and
-deadlines are enforced on-chain. The prototype runs with the exposure; phase 1 measures it.
-
-### 16.2 Decisions still open
+### 16.1 Decisions still open
 
 None.
 
-### 16.3 Network rulebook items
+### 16.2 Network rulebook items
 
 These are operating rules of the network, outside this design. The design constrains them only as stated.
 
@@ -1441,7 +1440,7 @@ These are operating rules of the network, outside this design. The design constr
 7. **Redundancy and conduct.** Redundancy required of members that belong to many deals and of network services, and
    the consequences for a member that withholds acknowledgements or acts in bad faith (R15).
 
-### 16.4 Conditions before production
+### 16.3 Conditions before production
 
 1. **Initial margin segregation.** A legal opinion for each jurisdiction where the network operates, confirming that
    initial margin segregated in the holder of record's books over an on-chain omnibus account meets the margin rules
