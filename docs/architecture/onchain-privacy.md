@@ -915,6 +915,36 @@ service. What remains to fix:
   for agreement between members; phase 1 fixes the findings that remain for the CDM documents the service builds,
   including the reproducible service build (finding 8).
 
+### 10.8 Conformance
+
+Every member must reach the same state commitment for every step. The sources of difference, and how each is fixed:
+
+| Source | Fix |
+|---|---|
+| EVM library version | The logic release entry names the Besu EVM library version. A member may run another version only if it passes the conformance suite. |
+| Compiler output | The release fixes the compiler version, optimizer settings and metadata settings. CI rebuilds the bytecode and checks the release hash. |
+| Contract code reading values that differ between nodes | A CI check fails the release if the deal contracts read anything other than the defined block context: no `blockhash`, `prevrandao`, `gasleft`, balance-dependent logic, or calls to unknown addresses. |
+| Execution parameters | Fixed for every transaction: gas limit, zero gas price, a sender address derived from the member's per-deal key, and a private chain identifier derived from the stream identifier. The block context is that of the shared-chain block recording the envelope (section 10.3). |
+| State commitment | The private world-state root as the Besu EVM computes it, salted with a value derived from the epoch key and the sequence number. |
+| Reference data | The transaction carries the values it uses, and the dataset hash is checked on the chain. A member holding a different dataset version rejects the step; it does not reach a different result. |
+
+**Conformance suite.**
+
+- A stored set of recorded streams covering every flow's normal path, disputes, substitutions and enforcement, with
+  the expected commitment after every step.
+- Every release, and every change of a member's EVM library, must reproduce all of it. It runs in CI, and each member
+  runs it before changing its EVM library.
+- Differential testing against a second EVM implementation, for example revm, to catch faults in the Besu library.
+  Optional in phase 1.
+
+**Phase 1 acceptance criteria.**
+
+1. The corpus for `MarginCall` and `CollateralControl` matches on three member nodes, across at least two operating
+   system and JVM combinations.
+2. The rebuilt bytecode matches the release hash.
+3. The determinism check passes on both contracts.
+4. A soak run of 10,000 steps ends with no step contested because of divergence.
+
 ## 11. Collateral assets
 
 Option A1 is the design: the asset stays on its home ledger or with its holder of record, and the deal records an
@@ -1271,7 +1301,7 @@ sequenceDiagram
 | Risk | Effect | Measure |
 |---|---|---|
 | No rule check outside the deal | All members of a deal together can record an invalid step | Holder of record as a member of asset steps; same property as Canton and Paladin |
-| Fault in a member's private EVM or state | That member computes a different commitment; the step is contested | EVM determinism; the same Besu EVM library for all members; conformance tests on recorded streams |
+| Fault in a member's private EVM or state | That member computes a different commitment; the step is contested | Conformance (section 10.8): fixed library, compiler and execution parameters; determinism check; conformance suite on recorded streams |
 | Logic needs to change during a deal | The deal keeps running the agreed release until every member signs an amendment | Amendment step (section 10.2); releases published in the logic registry |
 | Member offline | Its streams stall until the deadline, then go to a ruling | Deadlines; operational standards for members |
 | Member loses an HSM | Cannot read its deals or derive epoch keys until restored | Duplicate HSM or HSM cluster with the same key-encryption key (section 6.1) |
@@ -1303,7 +1333,7 @@ flowchart LR
 
 | Phase | Shows | Informs |
 |---|---|---|
-| 1 | R1, R3, R4, R5, R6, R9, R10, R15; the member gateway (section 9); one margin call flow running in private EVMs under an agreed release, with `MarginCall` and `CollateralControl` adapted (section 10.4) and the remaining replay review findings fixed | What an outsider can infer; acknowledgement cost; sustained throughput with envelope-sized transactions (section 8.5) |
+| 1 | R1, R3, R4, R5, R6, R9, R10, R15; the member gateway (section 9); one margin call flow running in private EVMs under an agreed release, with `MarginCall` and `CollateralControl` adapted (section 10.4) and the remaining replay review findings fixed; conformance with the acceptance criteria of section 10.8 | What an outsider can infer; acknowledgement cost; sustained throughput with envelope-sized transactions (section 8.5) |
 | 2 | R2, R14 | Regulator model; key derivation |
 | 3 | R11 with the lot lifecycle of section 11.2; proving time of the circuit | Production nullifier set (section 11.5) |
 | 4 | R16, R8 across the flows; R17 by destroying every key copy of one closed test deal and showing its envelopes no longer open | Readiness for a wider trial |
