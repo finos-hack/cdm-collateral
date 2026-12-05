@@ -520,3 +520,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-onchainprotect-logscale | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-envelope-log-scale |  | proposed |
 | e-note-onchainprotect-privateevm | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-private-evm-per-deal |  | proposed |
 | e-sup-privateevm-replayintegrity | supersedes | noteworthy:nw-decision-private-evm-per-deal | noteworthy:nw-decision-replay-integrity |  | proposed |
+| e-note-onchainprotect-gateway | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-member-gateway |  | proposed |

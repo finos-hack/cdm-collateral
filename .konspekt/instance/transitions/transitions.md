@@ -1768,3 +1768,5 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-private-evm-per-deal | review |  | proposed | 2026-12-05T14:15:05Z | ni:///sha-256;38ddEzQq-8OoDbOkg6Pv2RN7tqjHPp8a8uzMax-Ptt4 |  |
 | edge:e-note-onchainprotect-privateevm | review |  | proposed | 2026-12-05T14:15:05Z | ni:///sha-256;38ddEzQq-8OoDbOkg6Pv2RN7tqjHPp8a8uzMax-Ptt4 |  |
 | edge:e-sup-privateevm-replayintegrity | review |  | proposed | 2026-12-05T14:15:05Z | ni:///sha-256;38ddEzQq-8OoDbOkg6Pv2RN7tqjHPp8a8uzMax-Ptt4 |  |
+| noteworthy:nw-decision-member-gateway | review |  | proposed | 2026-12-05T14:57:21Z | ni:///sha-256;c-SAq0lPFMs5mTku8XpKOuN1z9jZaCRPdLw8-nH2OOE |  |
+| edge:e-note-onchainprotect-gateway | review |  | proposed | 2026-12-05T14:57:21Z | ni:///sha-256;c-SAq0lPFMs5mTku8XpKOuN1z9jZaCRPdLw8-nH2OOE |  |
