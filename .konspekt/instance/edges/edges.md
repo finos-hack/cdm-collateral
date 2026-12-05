@@ -534,3 +534,6 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-lnk-reviewv111-r13-protocol-events-decision | links | artifact:artifact-review-onchain-privacy-v1-11 | node:task-r13-protocol-events-decision |  | proposed |
 | e-note-onchainprotect-acceptsteps | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-accept-distinguishable-steps |  | proposed |
 | e-sup-acceptsteps-openchallenge | supersedes | noteworthy:nw-decision-accept-distinguishable-steps | noteworthy:nw-open-challenge-distinguishable-steps |  | proposed |
+| e-lnk-implv2-design | links | node:goal-implementation-v2 | artifact:artifact-onchain-privacy-design |  | proposed |
+| e-dec-implv2-conformance-demonstration | decomposes | node:goal-implementation-v2 | node:task-v2-conformance-demonstration |  | proposed |
+| e-dec-implv2-throughput-measurement | decomposes | node:goal-implementation-v2 | node:task-v2-throughput-measurement |  | proposed |

@@ -1800,3 +1800,12 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-onchainprotect-acceptsteps | review |  | proposed | 2026-12-05T20:41:29Z | ni:///sha-256;JoXQio1IWGPY2-3z8kp3uUTJtRUR2y8S_4CEhURABw4 |  |
 | edge:e-sup-acceptsteps-openchallenge | review |  | proposed | 2026-12-05T20:41:29Z | ni:///sha-256;JoXQio1IWGPY2-3z8kp3uUTJtRUR2y8S_4CEhURABw4 |  |
 | node:task-r13-protocol-events-decision | status | open | resolved | 2026-12-05T20:41:29Z | ni:///sha-256;JoXQio1IWGPY2-3z8kp3uUTJtRUR2y8S_4CEhURABw4 |  |
+| node:goal-implementation-v2 | review |  | proposed | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
+| edge:e-lnk-implv2-design | review |  | proposed | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
+| node:goal-implementation-v2 | status |  | open | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
+| node:task-v2-conformance-demonstration | review |  | proposed | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
+| edge:e-dec-implv2-conformance-demonstration | review |  | proposed | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
+| node:task-v2-conformance-demonstration | status |  | open | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
+| node:task-v2-throughput-measurement | review |  | proposed | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
+| edge:e-dec-implv2-throughput-measurement | review |  | proposed | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
+| node:task-v2-throughput-measurement | status |  | open | 2026-12-05T20:49:42Z | ni:///sha-256;tBSAVEq7WB0z7bzcyIn4RVdx2l4rb9yGG8DPnLSc0b8 |  |
