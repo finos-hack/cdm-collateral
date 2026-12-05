@@ -1795,3 +1795,4 @@ into state history — an instance without it is v1-conformant and records none.
 | node:task-private-evm-conformance | status | open | resolved | 2026-12-05T19:54:35Z | ni:///sha-256;LHf9FXn-cJk4lk7G_yP0pDosPTfYP-q4KfJtz9bQlUc |  |
 | node:task-ack-throughput-measurement | status | open | resolved | 2026-12-05T19:56:56Z | ni:///sha-256;wOTgJJLDTXiyEOffLCtfagtjVFzCcoSJigFYiFE3h6U |  |
 | node:task-im-segregation-blocker | status | open | resolved | 2026-12-05T20:37:59Z | ni:///sha-256;yTfwZeU6H8FWgTTDiHnmXLUUwvhEdJP4A6PR9bh1Mmg |  |
+| node:task-logic-amendment-cutover | status | open | resolved | 2026-12-05T20:40:00Z | ni:///sha-256;U68pY9TS5LA_J9DHlwONs9FhB6BxavOUVb_EDOavaKk |  |
