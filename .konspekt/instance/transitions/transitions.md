@@ -1765,3 +1765,6 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-onchainprotect-logversioning | review |  | proposed | 2026-12-05T13:30:09Z | ni:///sha-256;8e6jMC7shW5wExRq7tb66tZSe4fdfbY8nduFJVSg8ic |  |
 | noteworthy:nw-decision-envelope-log-scale | review |  | proposed | 2026-12-05T13:42:28Z | ni:///sha-256;_E8nR4FQ0OpjF_5PKTDSyq3DSLAo8qm4qqBJiBvDxiU |  |
 | edge:e-note-onchainprotect-logscale | review |  | proposed | 2026-12-05T13:42:28Z | ni:///sha-256;_E8nR4FQ0OpjF_5PKTDSyq3DSLAo8qm4qqBJiBvDxiU |  |
+| noteworthy:nw-decision-private-evm-per-deal | review |  | proposed | 2026-12-05T14:15:05Z | ni:///sha-256;38ddEzQq-8OoDbOkg6Pv2RN7tqjHPp8a8uzMax-Ptt4 |  |
+| edge:e-note-onchainprotect-privateevm | review |  | proposed | 2026-12-05T14:15:05Z | ni:///sha-256;38ddEzQq-8OoDbOkg6Pv2RN7tqjHPp8a8uzMax-Ptt4 |  |
+| edge:e-sup-privateevm-replayintegrity | review |  | proposed | 2026-12-05T14:15:05Z | ni:///sha-256;38ddEzQq-8OoDbOkg6Pv2RN7tqjHPp8a8uzMax-Ptt4 |  |
