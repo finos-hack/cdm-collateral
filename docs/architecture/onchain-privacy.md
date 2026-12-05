@@ -683,14 +683,15 @@ transaction per other member:
 
 transactions per day = active deals × steps per deal per day × members per deal
 
-Illustration, on assumptions that are not market data (one margin cycle per agreement per day, about 5 steps, 2.3
-members on average, activity within a 3-hour window):
+Illustration, on assumptions that are not market data (about 5 steps per margin cycle, 2.3 members on average,
+activity within a 3-hour window). The daily scenario has one margin cycle per agreement per day; the intraday scenario
+has four, so the same network supports about a quarter of the agreements.
 
-| Active agreements | Transactions per day | Peak transactions per second |
-|---|---|---|
-| 20,000 | about 230,000 | about 21 |
-| 100,000 | about 1.15 million | about 107 |
-| 300,000 | about 3.5 million | about 320 |
+| Active agreements | Transactions per day, daily | Peak per second, daily | Peak per second, intraday (4 cycles) |
+|---|---|---|---|
+| 20,000 | about 230,000 | about 21 | about 85 |
+| 100,000 | about 1.15 million | about 107 | about 430 |
+| 300,000 | about 3.5 million | about 320 | about 1,280 |
 
 Besu's maintainers report QBFT results with four validators from about 430 to 1,200 transactions per second,
 depending on the workload, and note that the rate a chain can sustain is lower than its short peak. Envelopes are
@@ -708,8 +709,26 @@ check but are a small share of steps. At 20,000 agreements the envelopes add abo
 3. **More than one network**, each with its own envelope log. Each network is a smaller crowd for a deal to hide in,
    and assets moving between networks need a bridge.
 
-Phase 1 measures sustained throughput with envelope-sized transactions, and whether Besu executes transactions to
-the same contract that touch different storage slots in parallel.
+**Measurement in phase 1.**
+
+| Measure | How |
+|---|---|
+| Time to Recorded | Submission to inclusion in a block, for 2- and 3-member deals |
+| Time to Final | Inclusion to the last acknowledgement recorded |
+| Sustained throughput | Highest rate the chain holds for 30 minutes without its transaction pool growing, under a mixed load: envelopes of 1 KB and 2 KB, acknowledgements, and 5% pledge steps carrying a proof |
+| Gas per transaction | Envelope by size class, acknowledgement, pledge step |
+| Member-side time per step | Decryption, private EVM execution and commitment |
+| Parallel execution | Whether Besu executes envelope log transactions touching different streams in parallel |
+
+Setup: four validators, two submission nodes, and a load generator opening synthetic streams with random encrypted
+bodies at rising rates.
+
+Targets, from the 100,000-agreement daily scenario: a sustained rate of at least 110 transactions per second, and at
+that rate 99% of steps Final within 60 seconds for 3-member deals.
+
+If a target is missed: first enable acknowledgement batching at the submission nodes and measure again; then adjust
+the block period and gas limit and measure again; then record the largest number of agreements the network supports,
+which replaces the illustration above as the stated capacity.
 
 ### 8.6 Instances
 
@@ -1333,7 +1352,7 @@ flowchart LR
 
 | Phase | Shows | Informs |
 |---|---|---|
-| 1 | R1, R3, R4, R5, R6, R9, R10, R15; the member gateway (section 9); one margin call flow running in private EVMs under an agreed release, with `MarginCall` and `CollateralControl` adapted (section 10.4) and the remaining replay review findings fixed; conformance with the acceptance criteria of section 10.8 | What an outsider can infer; acknowledgement cost; sustained throughput with envelope-sized transactions (section 8.5) |
+| 1 | R1, R3, R4, R5, R6, R9, R10, R15; the member gateway (section 9); one margin call flow running in private EVMs under an agreed release, with `MarginCall` and `CollateralControl` adapted (section 10.4) and the remaining replay review findings fixed; conformance with the acceptance criteria of section 10.8 | What an outsider can infer; acknowledgement latency and sustained throughput against the targets of section 8.5 |
 | 2 | R2, R14 | Regulator model; key derivation |
 | 3 | R11 with the lot lifecycle of section 11.2; proving time of the circuit | Production nullifier set (section 11.5) |
 | 4 | R16, R8 across the flows; R17 by destroying every key copy of one closed test deal and showing its envelopes no longer open | Readiness for a wider trial |
