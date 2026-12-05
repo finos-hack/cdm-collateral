@@ -302,48 +302,65 @@ Terms used below:
   commitment.
 - **Logic release**: the published set of deal contracts for all flows, identified by one hash.
 
+### 4.1 Architecture overview
+
 ```mermaid
 flowchart TB
-  subgraph memberA["Deal member stack, one per participant"]
-    WS["Collateral workflow service<br/>private EVM per deal, CDM documents<br/>decrypt, execute, acknowledge"]
-    SP["Selective prover<br/>encumbrance steps only"]
-    KS["Hardware security module<br/>key-encryption key, wrapped deal keys,<br/>signing keys"]
-    LG["Ledger gateway"]
-    WS --> SP
-    KS --> WS
-    WS --> LG
-    SP --> LG
+  subgraph P["1. Deal participants: each runs its own node, one private EVM per deal"]
+    direction LR
+    MA["Member bank A<br/>CDM service, private EVMs,<br/>HSM, gateway, selective prover"]
+    MB["Member bank B<br/>CDM service, private EVMs,<br/>HSM, gateway, selective prover"]
+    HR["Holder of record<br/>private EVMs, books,<br/>daily inventory commitment,<br/>nullifier derivation"]
+    OR["Oracle<br/>signed reference data,<br/>default notices as a member"]
   end
-
-  subgraph chain["Shared Besu network, QBFT, validators beyond any one deal"]
-    EL["Envelope log contract<br/>order, hash chain, acknowledgements, finality"]
-    PV["Proof verifier contract<br/>encumbrance proof"]
-    LR["Logic registry<br/>published logic releases"]
-    RD["Reference data registry<br/>commitments to eligibility, haircut, price tables"]
-    NS["Encumbrance nullifier set"]
-    IC["Holder-of-record inventory commitments"]
-    EL --> PV
-    EL --> LR
-    EL --> RD
-    PV --> NS
-    PV --> IC
+  subgraph S["2. Submission nodes: party to no deal, fresh account per stream, rotation"]
+    direction LR
+    S1["Submission node 1<br/>market operator"]
+    S2["Submission node 2<br/>independent operator"]
   end
-
-  REG["Regulator<br/>header key only"]
-  ARB["Arbitrator or court<br/>keys on dispute"]
-  ESC["Threshold escrow holders<br/>shares of the body key"]
-  OFF["Offline key exchange<br/>at agreement signing"]
-
-  LG -- "envelopes, acknowledgements" --> EL
-  EL -- "ordered envelopes" --> LG
-  OFF -. "deal root key" .-> KS
-  OFF -. "header key" .-> REG
-  OFF -. "key shares" .-> ESC
-  EL -- "ciphertext headers" --> REG
-  EL -- "full stream" --> ARB
+  subgraph C["3. Shared Besu network: QBFT validators, one instance of each contract"]
+    direction LR
+    EL["Envelope log"]
+    PV["Proof verifier"]
+    NS["Nullifier set"]
+    IC["Inventory commitments"]
+    ER["Escrow release record"]
+    LR["Logic registry"]
+    RD["Reference data registry"]
+    TC["TokenizedCollateral<br/>omnibus balances"]
+    PA["ProvenanceAnchors"]
+    OF["OracleFeed prices"]
+  end
+  subgraph O["4. Outside the chain"]
+    direction LR
+    REG["Regulator<br/>header key"]
+    ARB["Arbitrator<br/>network key"]
+    ESC["Escrow holders<br/>2 of 3"]
+    REL["Logic releases<br/>GitHub, SLSA"]
+    OFF["Offline key exchange"]
+  end
+  P -- "envelopes, acknowledgements" --> S
+  S -- "transactions" --> EL
+  EL -- "ordered envelopes and events" --> P
+  C -- "headers to the regulator, full stream to the arbitrator" --> O
+  REL -. "release hashes" .-> LR
 ```
 
-### 4.1 What is not built
+| Component | Role | Section |
+|---|---|---|
+| Member node | CDM service that builds and validates documents; one private EVM per deal; HSM holding the deal keys; ledger gateway; selective prover for pledges | 6, 9 |
+| Holder of record | A member of every deal that moves its assets; keeps the books behind its omnibus account; publishes the daily inventory commitment; derives nullifiers | 10 |
+| Oracle | Publishes signed reference data; posts default notices into the deals it is a member of | 9.5, 11 |
+| Submission nodes | Accept members' transactions and send them from a fresh account per stream; batch acknowledgements | 11.2, 8.5 |
+| Envelope log | Orders each deal's steps, records acknowledgements, enforces deadlines, accepts rulings | 8 |
+| Proof verifier, nullifier set, inventory commitments | Single encumbrance without revealing the lot | 10 |
+| Logic registry, reference data registry | Published logic releases; hashes of signed datasets | 9.1, 9.5 |
+| TokenizedCollateral, ProvenanceAnchors, OracleFeed | Omnibus token balances; asset documents; public prices | 10.6 |
+| Escrow release record | A hash naming each recovery from escrow | 6.1 |
+| Regulator, arbitrator, escrow holders | Header key; network arbitrator key; shares of each body key | 6.1, 12 |
+| Offline key exchange | Deal root key, exchanged at agreement signing | 6 |
+
+### 4.2 What is not built
 
 - **A general proof of the rule engine for every step.** Earlier drafts proposed it. It needed a second
   implementation of the deal rules in a prover-compatible language and its proving time was unmeasured against
@@ -1279,7 +1296,7 @@ per deal, with explicit acknowledgement.
 External, read 2026-11-23 to 2026-12-05, not exercised:
 
 - Hulek, Peresini, Homoliak, "A Unified Framework for Contract-Validated Benchmarking of Zero-Knowledge Proving
-  Systems", IACR ePrint 2026/1729, https://eprint.iacr.org/2026/1729 (cost of general proofs; reason for section 4.1)
+  Systems", IACR ePrint 2026/1729, https://eprint.iacr.org/2026/1729 (cost of general proofs; reason for section 4.2)
 - Besu QBFT performance test results, Hyperledger wiki, https://wiki.hyperledger.org/x/HQPBBw and
   https://wiki.hyperledger.org/x/-wGsBw (throughput figures in section 8.5)
 - Paladin documentation, https://lfdt-paladin.github.io/paladin/head/; Pente, https://lfdt-paladin.github.io/paladin/head/architecture/pente/ and
