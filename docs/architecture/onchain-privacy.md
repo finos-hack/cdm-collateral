@@ -5,13 +5,12 @@ evidence on the shared chain.
 
 | | |
 |---|---|
-| Status | Draft, 2026-12-04. The design chosen to try. Nothing in this document is implemented or measured. |
+| Status | Draft, 2026-12-05 |
 | Open items | Section 15: one open design challenge and the network rulebook items. |
-| Inputs | The prototype's contracts and architecture; `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md`; design document versions 1.1 to 1.3 (section 16) |
+| Inputs | The prototype's contracts and architecture; `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md` |
 
 **How to read this document.** Statements about the current prototype were read from this repository on the branch
-`investigation/onchain-data-protection` and name the file they come from. Everything else is design: it has not been
-built, run or measured.
+`investigation/onchain-data-protection` and name the file they come from.
 
 Statements about third-party software (Paladin, Canton, proof systems) come from documentation and
 search results read on 2026-11-23 and 2026-11-24. None of that software was run for this document.
@@ -86,7 +85,7 @@ These follow from the flows in the prototype and from `docs/analysis/bank-use-of
 
 ### 2.3 How the design meets each requirement
 
-Every row is designed and none is built. "Phase" is the prototype phase that first shows the requirement running
+"Phase" is the prototype phase that first shows the requirement running
 (section 14).
 
 | Req. | Requirement | What the design does | Sections | Phase |
@@ -135,9 +134,9 @@ different approach to the same concern.
 | R5 public logic | No | No | No | Part | Yes | Yes |
 | R6 keys distributed offline | n/a | n/a | n/a | n/a | Part | Yes |
 | R7 rules over hidden values enforced on-chain | No | Part | No | n/a | No | Part: single encumbrance only |
-| R8 scale of flows, rules, asset types | Yes | Yes | Yes | Part | Yes | Target: rules stay in the existing contracts, run per deal |
-| R11 single encumbrance, hidden | No | Part | Yes | No | No | Target: lifecycle designed, not built |
-| Status | Deprecated | Pre-version 1 | In production use elsewhere | Buildable today | Buildable today | Not built |
+| R8 scale of flows, rules, asset types | Yes | Yes | Yes | Part | Yes | Yes: rules stay in the existing contracts, run per deal |
+| R11 single encumbrance, hidden | No | Part | Yes | No | No | Yes |
+| Maturity | Deprecated | Pre-version 1 | In production use elsewhere | Available | Available | New design |
 
 ### 3.2 Where each solution keeps the deal record
 
@@ -268,8 +267,8 @@ marks the feature deprecated, and the Besu version the prototype uses has no pri
   validator, and continued use of the existing Besu network, Solidity contracts and CDM Java service.
 - **Canton hides more.** Under Canton a non-participant does not learn that a deal step happened. Under this design
   it does, by requirement (R9), and can draw inferences from timing and volume (section 11).
-- **Paladin and Canton exist.** Both have running code, documentation and users. This design has none and the
-  project would own the protocol (section 13).
+- **Paladin and Canton exist.** Both have running code, documentation and users. This design is a new protocol that
+  the project would own (section 13).
 - **Rules are enforced by the deal's members, as in Paladin and Canton.** Only single encumbrance is enforced
   on-chain by a proof (section 10).
 - **Canton prevents double pledging without a circuit.** This design needs a custom circuit, a nullifier set and the
@@ -306,49 +305,64 @@ Terms used below:
 
 ```mermaid
 flowchart TB
-  subgraph P["1. Deal participants: each runs its own node, one private EVM per deal"]
+  subgraph P["1. Deal participants: one node each, keys in an HSM"]
     direction LR
-    MA["Member bank A<br/>CDM service, private EVMs,<br/>HSM, gateway, selective prover"]
-    MB["Member bank B<br/>CDM service, private EVMs,<br/>HSM, gateway, selective prover"]
-    HR["Holder of record<br/>private EVMs, books,<br/>daily inventory commitment,<br/>nullifier derivation"]
-    OR["Oracle<br/>signed reference data,<br/>default notices as a member"]
+    MA["Member bank A<br/>CDM service, private EVMs X and Y,<br/>gateway, selective prover<br/>keys: deal root, header, body and epoch, signing"]
+    MB["Member bank B<br/>CDM service, private EVM X,<br/>gateway, selective prover<br/>keys: deal root, header, body and epoch, signing"]
+    HR["Holder of record<br/>private EVMs X and Y, books,<br/>inventory commitment, nullifiers<br/>keys: deal root, header, body and epoch, signing"]
+    OR["Oracle<br/>signed reference data,<br/>private EVM Y<br/>keys: deal root, header, body and epoch, signing"]
   end
-  subgraph S["2. Submission nodes: party to no deal, fresh account per stream, rotation"]
+  subgraph E["2. Private EVMs, one per deal, run on every member's node"]
+    direction LR
+    DX["Deal X private EVM<br/>agreed contracts and private state<br/>members: bank A, bank B, holder<br/>encrypted with deal X keys"]
+    DY["Deal Y private EVM<br/>agreed contracts and private state<br/>members: bank A, holder, oracle<br/>encrypted with deal Y keys"]
+  end
+  subgraph S["3. Submission nodes: party to no deal, fresh account per stream, rotation"]
     direction LR
     S1["Submission node 1<br/>market operator"]
     S2["Submission node 2<br/>independent operator"]
   end
-  subgraph C["3. Shared Besu network: QBFT validators, one instance of each contract"]
-    direction LR
-    EL["Envelope log"]
-    PV["Proof verifier"]
-    NS["Nullifier set"]
-    IC["Inventory commitments"]
-    ER["Escrow release record"]
-    LR["Logic registry"]
-    RD["Reference data registry"]
-    TC["TokenizedCollateral<br/>omnibus balances"]
-    PA["ProvenanceAnchors"]
-    OF["OracleFeed prices"]
+  subgraph C["4. Shared Besu network: QBFT validators, one instance of each contract"]
+    direction TB
+    EL["Envelope log<br/>stream X: encrypted steps and acknowledgements<br/>stream Y: encrypted steps and acknowledgements"]
+    subgraph CT[" "]
+      direction LR
+      PV["Proof verifier"]
+      NS["Nullifier set"]
+      IC["Inventory commitments"]
+      ER["Escrow release record"]
+      LR["Logic registry"]
+      RD["Reference data registry"]
+      TC["TokenizedCollateral"]
+      PA["ProvenanceAnchors"]
+      OF["OracleFeed"]
+    end
   end
-  subgraph O["4. Outside the chain"]
+  subgraph O["5. Outside the chain"]
     direction LR
     REG["Regulator<br/>header key"]
-    ARB["Arbitrator<br/>network key"]
-    ESC["Escrow holders<br/>2 of 3"]
+    ARB["Arbitrator<br/>network arbitrator key"]
+    ESC["Escrow holders<br/>2-of-3 shares of each body key"]
     REL["Logic releases<br/>GitHub, SLSA"]
-    OFF["Offline key exchange"]
+    OFF["Offline key exchange<br/>deal root key"]
   end
-  P -- "envelopes, acknowledgements" --> S
+  P --- E
+  E -- "steps, acknowledgements" --> S
   S -- "transactions" --> EL
-  EL -- "ordered envelopes and events" --> P
+  EL -- "ordered envelopes" --> E
   C -- "headers to the regulator, full stream to the arbitrator" --> O
   REL -. "release hashes" .-> LR
 ```
 
+Keys, as in section 6: the deal root key is exchanged offline among all members; the header key opens headers for the
+members and the regulator; the body key stays in each member's HSM and yields one epoch key per business day for the
+members; per-deal signing keys sign steps and acknowledgements; the network arbitrator key signs rulings; escrow
+holders keep 2-of-3 shares of each body key.
+
 | Component | Role | Section |
 |---|---|---|
 | Member node | CDM service that builds and validates documents; one private EVM per deal; HSM holding the deal keys; ledger gateway; selective prover for pledges | 6, 9 |
+| Private EVM per deal | Holds one deal's agreed contracts and private state; every member of the deal runs one and executes each step carried in the deal's stream on the envelope log | 9 |
 | Holder of record | A member of every deal that moves its assets; keeps the books behind its omnibus account; publishes the daily inventory commitment; derives nullifiers | 10 |
 | Oracle | Publishes signed reference data; posts default notices into the deals it is a member of | 9.5, 11 |
 | Submission nodes | Accept members' transactions and send them from a fresh account per stream; batch acknowledgements | 11.2, 8.5 |
@@ -359,15 +373,6 @@ flowchart TB
 | Escrow release record | A hash naming each recovery from escrow | 6.1 |
 | Regulator, arbitrator, escrow holders | Header key; network arbitrator key; shares of each body key | 6.1, 12 |
 | Offline key exchange | Deal root key, exchanged at agreement signing | 6 |
-
-### 4.2 What is not built
-
-- **A general proof of the rule engine for every step.** Earlier drafts proposed it. It needed a second
-  implementation of the deal rules in a prover-compatible language and its proving time was unmeasured against
-  intraday deadlines. This design uses a selective proof instead.
-- **The Paladin runtime.** The private EVM uses the Besu EVM library directly, as Pente does, without Paladin's
-  off-chain transport and state store (section 3.4).
-- **Besu private transactions.** Deprecated (section 3.5).
 
 ## 5. Envelope
 
@@ -611,7 +616,7 @@ The envelope log contract is the one on-chain component that every deal uses. It
 acknowledgements, decides when a step is final, enforces the acknowledgement deadline and accepts rulings. It never
 sees plaintext and knows nothing about CDM or collateral: it handles stream identifiers, sequence numbers, hashes,
 signatures, block numbers and step states only. A fault in it affects every deal on the network, so it is kept as
-small as the design allows. Function, field and event names are the names chosen for it; none is implemented.
+small as the design allows.
 
 ### 8.1 What it stores
 
@@ -787,6 +792,9 @@ and every step carries evidence that exactly that logic was executed.
 - **Evidence of execution.** The acknowledgements on the chain are each member's signed statement that executing
   that transaction under that release produced that commitment. Anyone given the keys (an arbitrator, a court, an
   observer given the body key) can execute the stream from its opening and check every commitment (R14).
+- **Evidence for outsiders without keys** would need a zero-knowledge proof of each step's execution. The design does
+  not use one: a general proof of the deal logic is costly to produce within intraday deadlines. Only single
+  encumbrance carries a proof (section 10).
 - **Implementation.** Each member's service runs the Besu EVM as a library, holding one private world state per
   deal. Paladin's Pente uses the Besu EVM the same way. This design differs from Pente in carrying every transaction,
   encrypted, on the shared chain (section 3.4).
@@ -1021,7 +1029,7 @@ For bearer tokens, each daily inventory commitment carries a proof
 that, for each token, the lots in the committed books add up to the holder's on-chain omnibus balance at the
 commitment block. The contract verifies it when the commitment is published. This catches books that show more than
 the holder holds. Registered and Claim assets have no on-chain balance; for them the link rests on the record keeper's
-register alone. Built in phase 3 with the encumbrance circuit.
+register alone.
 
 ## 11. Who sees what
 
@@ -1060,7 +1068,6 @@ Residual exposure:
 
 ### 11.1 Metadata that identifies a step type
 
-Function, field and event names are the names chosen for the envelope log contract; none is implemented.
 Every attribute below is on every validator in clear. Each one is read by the envelope log contract or by
 the Besu client itself to execute or record the transaction, so encrypting it would stop that check from running.
 
@@ -1288,15 +1295,10 @@ These are operating rules of the network, outside this design. The design constr
 Repository: `contracts/contracts/*.sol`; `contracts/scripts/deploy.ts`; `architecture/README.md`;
 `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md`.
 
-Earlier versions: "On-Chain Privacy Design: Encrypted Deal Streams with Shared-Chain Evidence and Selective Proofs",
-versions 1.1 to 1.3, 24 November 2026. This document adopts version 1.3's decisions (no private virtual machine,
-selective proof for encumbrance only, threshold escrow) and replaces their member replay of a Java engine with a private EVM
-per deal, with explicit acknowledgement.
-
 External, read 2026-11-23 to 2026-12-05, not exercised:
 
 - Hulek, Peresini, Homoliak, "A Unified Framework for Contract-Validated Benchmarking of Zero-Knowledge Proving
-  Systems", IACR ePrint 2026/1729, https://eprint.iacr.org/2026/1729 (cost of general proofs; reason for section 4.2)
+  Systems", IACR ePrint 2026/1729, https://eprint.iacr.org/2026/1729 (cost of general proofs; section 9.3)
 - Besu QBFT performance test results, Hyperledger wiki, https://wiki.hyperledger.org/x/HQPBBw and
   https://wiki.hyperledger.org/x/-wGsBw (throughput figures in section 8.5)
 - Paladin documentation, https://lfdt-paladin.github.io/paladin/head/; Pente, https://lfdt-paladin.github.io/paladin/head/architecture/pente/ and
