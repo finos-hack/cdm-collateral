@@ -1920,3 +1920,12 @@ into state history — an instance without it is v1-conformant and records none.
 | node:task-v2-3-6-proving-time | status | open | abandoned | 2026-12-05T21:43:11Z | ni:///sha-256;HFLxcSQBGYHMctGSX_AZhpux4foEvGgj0M5V4GBZ9HY |  |
 | noteworthy:nw-decision-avalanche-not-base-chain | review |  | proposed | 2026-12-07T12:51:01Z | ni:///sha-256;GFfeF_M2wXnZ_mizRbpxEwxPCSY96Z5HqQMT8qLDAug |  |
 | edge:e-note-onchainprotect-avalanche | review |  | proposed | 2026-12-07T12:51:01Z | ni:///sha-256;GFfeF_M2wXnZ_mizRbpxEwxPCSY96Z5HqQMT8qLDAug |  |
+| edge:e-dec-archdesign-simplerprivacy | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| edge:e-note-simplerprivacy-concern | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| edge:e-note-simplerprivacy-reqs | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| edge:e-lnk-simplerprivacy-design | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| edge:e-lnk-simplerprivacy-onchainprotect | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| node:investigation-simpler-deal-privacy | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| noteworthy:nw-concern-design-complexity | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| noteworthy:nw-requirements-simpler-deal-privacy | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| node:investigation-simpler-deal-privacy | status |  | active | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |

@@ -574,3 +574,8 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-dec-implv2-4-6-retire-visible-path | decomposes | node:goal-implementation-v2 | node:task-v2-4-6-retire-visible-path |  | proposed |
 | e-dec-implv2-4-7-full-mix-throughput | decomposes | node:goal-implementation-v2 | node:task-v2-4-7-full-mix-throughput |  | proposed |
 | e-note-onchainprotect-avalanche | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-avalanche-not-base-chain |  | proposed |
+| e-dec-archdesign-simplerprivacy | decomposes | node:goal-architecture-design | node:investigation-simpler-deal-privacy |  | proposed |
+| e-note-simplerprivacy-concern | notes | node:investigation-simpler-deal-privacy | noteworthy:nw-concern-design-complexity |  | proposed |
+| e-note-simplerprivacy-reqs | notes | node:investigation-simpler-deal-privacy | noteworthy:nw-requirements-simpler-deal-privacy |  | proposed |
+| e-lnk-simplerprivacy-design | links | node:investigation-simpler-deal-privacy | artifact:artifact-onchain-privacy-design |  | proposed |
+| e-lnk-simplerprivacy-onchainprotect | links | node:investigation-simpler-deal-privacy | node:investigation-onchain-data-protection |  | proposed |
