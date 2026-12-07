@@ -123,20 +123,20 @@ Legend: **Yes** meets it; **Part** meets it with a stated limit; **Conditional**
 configuration (section 3.3); **No** does not meet it; **n/a** the solution takes a
 different approach to the same concern.
 
-| Requirement | Besu private transactions (Tessera) | Paladin: Pente with Noto or Zeto | Canton | Besu network per deal | Field measures on today's contracts | This design |
-|---|---|---|---|---|---|---|
-| R1 members see all | Yes | Yes | Yes | Yes | Yes | Yes |
-| R2 regulator sees part | No | Part | Yes | No | Part | Yes |
-| R3 others see no data | Yes | Yes | Yes | Yes | No | Yes |
-| R9 the flow is visible to all | Part | Yes | **No** | No | Yes | Yes |
-| R4 record held beyond the deal's parties | Part | Part | **Conditional** | **No** | Yes | Yes |
-| R10 evidence held beyond the deal's parties | Part | Yes | Conditional | No | Yes | Yes |
-| R5 public logic | No | No | No | Part | Yes | Yes |
-| R6 keys distributed offline | n/a | n/a | n/a | n/a | Part | Yes |
-| R7 rules over hidden values enforced on-chain | No | Part | No | n/a | No | Part: single encumbrance only |
-| R8 scale of flows, rules, asset types | Yes | Yes | Yes | Part | Yes | Yes: rules stay in the existing contracts, run per deal |
-| R11 single encumbrance, hidden | No | Part | Yes | No | No | Yes |
-| Maturity | Deprecated | Pre-version 1 | In production use elsewhere | Available | Available | New design |
+| Requirement | Besu private transactions (Tessera) | Paladin: Pente with Noto or Zeto | Canton | Avalanche L1 per deal | Besu network per deal | Field measures on today's contracts | This design |
+|---|---|---|---|---|---|---|---|
+| R1 members see all | Yes | Yes | Yes | Yes | Yes | Yes | Yes |
+| R2 regulator sees part | No | Part | Yes | No | No | Part | Yes |
+| R3 others see no data | Yes | Yes | Yes | Yes | Yes | No | Yes |
+| R9 the flow is visible to all | Part | Yes | **No** | No | No | Yes | Yes |
+| R4 record held beyond the deal's parties | Part | Part | **Conditional** | **No** | **No** | Yes | Yes |
+| R10 evidence held beyond the deal's parties | Part | Yes | Conditional | No | No | Yes | Yes |
+| R5 public logic | No | No | No | Part | Part | Yes | Yes |
+| R6 keys distributed offline | n/a | n/a | n/a | n/a | n/a | Part | Yes |
+| R7 rules over hidden values enforced on-chain | No | Part | No | n/a | n/a | No | Part: single encumbrance only |
+| R8 scale of flows, rules, asset types | Yes | Yes | Yes | Part | Part | Yes | Yes: rules stay in the existing contracts, run per deal |
+| R11 single encumbrance, hidden | No | Part | Yes | No | No | No | Yes |
+| Maturity | Deprecated | Pre-version 1 | In production use elsewhere | In production use (permissioned L1s) | Available | Available | New design |
 
 ### 3.2 Where each solution keeps the deal record
 
@@ -275,6 +275,40 @@ marks the feature deprecated, and the Besu version the prototype uses has no pri
   lot lifecycle of section 11.2.
 - **A new key scheme.** Canton and Paladin handle key distribution themselves. This design needs the scheme in
   section 6 and the operations around it.
+
+### 3.8 Avalanche L1s
+
+Avalanche L1s, called subnets before the Etna upgrade of December 2024, are chains with their own validator set,
+permissioned or open. Institutions use them: Avalanche Evergreen networks such as Spruce, where Citi tested the
+tokenization and transfer of a private equity fund, and a permissioned L1 used by J.P. Morgan's Kinexys. They can
+serve this design in two ways.
+
+**One L1 per deal.** Each deal runs on its own L1 whose validators are the deal's members.
+
+| For | Against |
+|---|---|
+| Members see everything and nobody else sees the deal's state (R1, R3) | The record depends on the deal's two or three members alone (R4, R10); adding independent validators lets them read the state in clear, since an L1's contract state is no more private than Besu's |
+| Deal logic runs on-chain in the L1's EVM, visible to its validators | Thousands of chains to run; on the public Avalanche network each L1 validator pays a continuous fee (about 1.3 AVAX a month), and registering a new L1 is a public event that marks each new deal |
+| Avalanche's cross-chain messaging connects L1s | Collateral held in shared inventories must cross chains to be pledged, and single encumbrance across chains (R11) needs a bridge |
+| | A regulator sees all of a deal or none of it (R2); the flow is invisible to everyone else (R9) |
+
+This is the per-deal network of section 3.6 on a different chain, and it fails R4 and R10 for the same reason.
+
+**One permissioned L1 for the whole network**, in place of the Besu network. This is a choice of base chain, not of
+privacy design: every validator still sees all contract state, so the envelope log, the private EVM per deal and the
+encumbrance proof would carry over unchanged.
+
+| For | Against |
+|---|---|
+| Access to an ecosystem where tokenized funds already exist, and to the institutional precedents above | The prototype, its tooling and the analysis in `docs/analysis/bank-use-of-besu.md` are built on Besu |
+| Cross-chain messaging to other Avalanche L1s | A dependency on AVAX fees unless the network runs fully private |
+
+The design stays on Besu; an Avalanche L1 is a compatible base chain for it.
+
+**Encrypted tokens (eERC).** Avalanche's encrypted ERC standard keeps token balances and transfer amounts encrypted
+with zero-knowledge proofs, while senders, receivers and timestamps stay public; a transfer costs about 947,000 gas,
+about 15 times an ERC-20 transfer. It corresponds to the deferred confidential-token option (section 11, A2). On its
+own it does not meet R3, because the parties are visible; the omnibus model (section 11.6) hides more.
 
 ## 4. Design summary
 
@@ -1458,6 +1492,9 @@ External, read 2026-11-23 to 2026-12-05, not exercised:
   Systems", IACR ePrint 2026/1729, https://eprint.iacr.org/2026/1729 (cost of general proofs; section 10.3)
 - Besu QBFT performance test results, Hyperledger wiki, https://wiki.hyperledger.org/x/HQPBBw and
   https://wiki.hyperledger.org/x/-wGsBw (throughput figures in section 8.5)
+- Avalanche Etna upgrade and L1 validator fees, https://www.avax.network/blog/etna-enhancing-the-sovereignty-of-avalanche-l1-networks;
+  Citi's test on Spruce, https://avax.network/blog/citi-tests-benefits-of-private-markets-tokenization-with-avalanche-evergreen-subnet-spruce;
+  Encrypted ERC, https://docs.avax.network/integrations/encrypted-erc (read 2026-12-07; section 3.8)
 - Paladin documentation, https://lfdt-paladin.github.io/paladin/head/; Pente, https://lfdt-paladin.github.io/paladin/head/architecture/pente/ and
   https://lfdt-paladin.github.io/paladin/head/concepts/private_evm/; data transports,
   https://lfdt-paladin.github.io/paladin/head/architecture/data_and_registry/ (read 2026-12-05)
