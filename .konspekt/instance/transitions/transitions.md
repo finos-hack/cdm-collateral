@@ -1918,3 +1918,5 @@ into state history — an instance without it is v1-conformant and records none.
 | node:task-v2-4-7-full-mix-throughput | status |  | open | 2026-12-05T21:02:35Z | ni:///sha-256;WYeWlJ5SHYbXzGdAmKm6z-rd5LqWdr4efXPnmg3Taek |  |
 | node:task-v2-3-3-holder-full | status | open | abandoned | 2026-12-05T21:43:11Z | ni:///sha-256;HFLxcSQBGYHMctGSX_AZhpux4foEvGgj0M5V4GBZ9HY |  |
 | node:task-v2-3-6-proving-time | status | open | abandoned | 2026-12-05T21:43:11Z | ni:///sha-256;HFLxcSQBGYHMctGSX_AZhpux4foEvGgj0M5V4GBZ9HY |  |
+| noteworthy:nw-decision-avalanche-not-base-chain | review |  | proposed | 2026-12-07T12:51:01Z | ni:///sha-256;GFfeF_M2wXnZ_mizRbpxEwxPCSY96Z5HqQMT8qLDAug |  |
+| edge:e-note-onchainprotect-avalanche | review |  | proposed | 2026-12-07T12:51:01Z | ni:///sha-256;GFfeF_M2wXnZ_mizRbpxEwxPCSY96Z5HqQMT8qLDAug |  |

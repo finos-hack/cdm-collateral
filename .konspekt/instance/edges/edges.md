@@ -573,3 +573,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-dec-implv2-4-5-ccp-flows | decomposes | node:goal-implementation-v2 | node:task-v2-4-5-ccp-flows |  | proposed |
 | e-dec-implv2-4-6-retire-visible-path | decomposes | node:goal-implementation-v2 | node:task-v2-4-6-retire-visible-path |  | proposed |
 | e-dec-implv2-4-7-full-mix-throughput | decomposes | node:goal-implementation-v2 | node:task-v2-4-7-full-mix-throughput |  | proposed |
+| e-note-onchainprotect-avalanche | notes | node:investigation-onchain-data-protection | noteworthy:nw-decision-avalanche-not-base-chain |  | proposed |
