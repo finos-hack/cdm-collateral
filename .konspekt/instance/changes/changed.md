@@ -2023,3 +2023,4 @@ excluded.
 | investigation-onchain-data-protection | d0055e705500fb5057425d9c6c8b0880a445d527 | docs/architecture/onchain-privacy.md | 2026-12-05T21:43:29Z |
 | investigation-onchain-data-protection | ef89ce1c1d803492df0fb9aa91d2ff226a027360 | docs/architecture/OnChain-Privacy-Design-v1.13.docx | 2026-12-05T22:38:36Z |
 | investigation-onchain-data-protection | ae401d3038ed46ce51fead9cfac1f3484fc2e7bf | docs/architecture/onchain-privacy.md | 2026-12-07T12:51:01Z |
+| investigation-onchain-data-protection | 015e613e27dab8b4222f4dfd8f22f3fd4ef1935c | docs/architecture/OnChain-Privacy-Design-v1.14.docx | 2026-12-07T12:53:40Z |
