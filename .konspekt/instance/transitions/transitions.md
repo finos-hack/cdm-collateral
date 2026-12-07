@@ -1930,3 +1930,5 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-requirements-simpler-deal-privacy | review |  | proposed | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
 | node:investigation-simpler-deal-privacy | status |  | active | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
 | noteworthy:nw-requirements-simpler-deal-privacy | status |  | active | 2026-12-07T15:11:44Z | ni:///sha-256;1dvCdLZn7zcr07Lv762cBmzNjpvv_WM007CZYPbKmXU |  |
+| noteworthy:nw-candidate-hyperledger-fabric | review |  | proposed | 2026-12-07T16:18:26Z | ni:///sha-256;RlpW5Wn1b8441_cL9uIMnMacEG9sTzg7tUYYHOLc0-k |  |
+| edge:e-note-simplerprivacy-fabric | review |  | proposed | 2026-12-07T16:18:26Z | ni:///sha-256;RlpW5Wn1b8441_cL9uIMnMacEG9sTzg7tUYYHOLc0-k |  |
