@@ -580,3 +580,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-lnk-simplerprivacy-design | links | node:investigation-simpler-deal-privacy | artifact:artifact-onchain-privacy-design |  | proposed |
 | e-lnk-simplerprivacy-onchainprotect | links | node:investigation-simpler-deal-privacy | node:investigation-onchain-data-protection |  | proposed |
 | e-note-simplerprivacy-fabric | notes | node:investigation-simpler-deal-privacy | noteworthy:nw-candidate-hyperledger-fabric |  | proposed |
+| e-prod-simplerprivacy-fabricassess | produces | node:investigation-simpler-deal-privacy | artifact:artifact-fabric-requirements-assessment |  | proposed |
