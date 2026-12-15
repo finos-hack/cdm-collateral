@@ -26,7 +26,8 @@ for slide_id in deck["order"]:
                   '<span style="font-size:48px;color:#1F6F8B">&#8594;</span>', html)
     sections.append(html)
 
-page = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+# Links and images in the slides are relative to docs/, as on docs/index.html.
+page = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><base href="{HERE.parent.parent.as_uri()}/"><style>
 @font-face {{ font-family: 'Space Grotesk'; src: url('{(fonts / "space-grotesk-latin-wght-normal.woff2").as_uri()}'); font-weight: 300 700; }}
 @font-face {{ font-family: 'IBM Plex Sans'; src: url('{(fonts / "ibm-plex-sans-latin-400-normal.woff2").as_uri()}'); font-weight: 400; }}
 @font-face {{ font-family: 'IBM Plex Sans'; src: url('{(fonts / "ibm-plex-sans-latin-600-normal.woff2").as_uri()}'); font-weight: 600; }}

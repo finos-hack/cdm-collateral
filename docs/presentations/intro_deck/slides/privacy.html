@@ -1,0 +1,25 @@
+<section id="privacy" data-transition="fade" style="background:#F6F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:36px">
+<p style="font-size:24px;color:#1F6F8B;font-weight:600;letter-spacing:2px">NEXT STEPS</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">On-chain privacy: the problem and the design</h2>
+<div style="display:flex;flex-direction:column;gap:8px;background:#14213D;color:#F6F5F0;padding:28px 40px;border-radius:16px">
+<p style="font-size:22px;color:#E8A04E;font-weight:600;letter-spacing:1px">PROBLEM</p>
+<p style="font-size:26px;line-height:1.4">Every participant runs a validator and holds the full chain state. Today’s contracts show every member who called whom, the amounts agreed and disputed, pledges, defaults and close-out losses.</p>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFC;padding:32px;border:1px solid #DAD8CF;border-radius:16px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600">A private EVM per deal</h3>
+<p style="font-size:22px;color:#4A5568;line-height:1.4">Each deal member runs the deal’s contracts, the existing Solidity contracts fixed at opening, on the deal’s private state. Every member executes each step and signs that it reached the same state. A step is final only when all members have signed.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFC;padding:32px;border:1px solid #DAD8CF;border-radius:16px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600">An encrypted event log</h3>
+<p style="font-size:22px;color:#4A5568;line-height:1.4">The shared chain orders and stores one encrypted envelope per deal step, records the members’ acknowledgements and enforces deadlines. Deal keys stay with the members; a regulator’s key opens only the envelope headers.</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px;background:#FFFFFC;padding:32px;border:1px solid #DAD8CF;border-radius:16px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:32px;font-weight:600">Balances kept by the holder of record</h3>
+<p style="font-size:22px;color:#4A5568;line-height:1.4">Custodian, triparty agent or CCP keeps the books behind one omnibus token balance and commits to its inventory daily, with a proof that the books add up to the balance. A pledge carries a proof and a nullifier; the chain rejects a second pledge of the same lot.</p>
+</div>
+</div>
+<p style="font-size:24px;color:#14213D;line-height:1.4"><strong>Phases:</strong> 1 log, private EVMs, encumbrance proofs, one margin call flow · 2 regulator access · 3 key escrow, member change, key destruction · 4 remaining flows</p>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#4A5568">Design: <a href="architecture/onchain-privacy.md">docs/architecture/onchain-privacy.md</a> (draft) · Word version 1.14 in docs/architecture/</p>
+<aside>Why not Canton, Paladin, Besu private transactions or Avalanche L1s: section 3 of the design document compares them requirement by requirement. None of them meets all the requirements; the main differences are where the deal record is held and whether the deal logic is public. Title-transfer flows (VM under a title-transfer CSA, bilateral repo) need no encumbrance proof: the token ledger already stops a second transfer. Each phase ends with something running on the local Besu network.</aside>
+</section>

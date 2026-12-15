@@ -1,4 +1,4 @@
-# CDM 7.6.0 gap register for collateral management
+# CDM 7.7.0 gap register for collateral management
 
 Output of `task-cdm-gap-analysis` (goal `goal-cdm-development`). **Consolidation of existing analysis, no new
 analysis of the CDM source.** Every gap below cites the finding, defect, capability row or blockchain consequence it

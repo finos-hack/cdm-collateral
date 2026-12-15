@@ -1,0 +1,52 @@
+<section id="architecture" data-transition="fade" style="background:#F6F5F0;color:#14213D;font-family:'IBM Plex Sans', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:24px;color:#1F6F8B;font-weight:600;letter-spacing:2px">WHAT WE BUILT</p>
+<h2 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:72px;font-weight:700;line-height:1.1">Prototype architecture</h2>
+<div style="position:absolute;left:128px;top:300px;width:1000px;height:620px;border:2px dashed #1F6F8B;border-radius:20px"></div>
+<p style="position:absolute;left:160px;top:316px;font-size:20px;font-weight:600;color:#1F6F8B;letter-spacing:1px">ONE STACK PER PARTICIPANT · pledgor, secured party, triparty agent, CCP, market operator</p>
+<div style="position:absolute;left:168px;top:370px;width:420px;height:130px;background:#FFFFFC;border:1px solid #DAD8CF;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:30px;font-weight:600">Party console</h3>
+<p style="font-size:21px;color:#4A5568;line-height:1.35">React; talks only to its own stack</p>
+</div>
+<div style="position:absolute;left:668px;top:370px;width:420px;height:130px;background:#FFFFFC;border:1px solid #DAD8CF;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:30px;font-weight:600">Ledger gateway</h3>
+<p style="font-size:21px;color:#4A5568;line-height:1.35">TypeScript; signs with its own key only; waits for finality</p>
+</div>
+<div style="position:absolute;left:168px;top:570px;width:420px;height:190px;background:#E6EEF1;border-radius:16px;padding:20px 24px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:30px;font-weight:600">Collateral workflow service</h3>
+<p style="font-size:21px;color:#4A5568;line-height:1.35">Java, CDM 7.7.0 and cdm-ext: amounts, eligibility, lifecycle; one CDM state per call from all its steps</p>
+</div>
+<div style="position:absolute;left:168px;top:800px;width:420px;height:90px;background:#FFFFFC;border:1px solid #DAD8CF;border-radius:16px;padding:20px 24px;display:flex;align-items:center">
+<p style="font-size:22px;color:#14213D"><strong>Workflow store</strong> · SQLite, own books</p>
+</div>
+<div style="position:absolute;left:668px;top:530px;width:420px;height:160px;padding:8px 0;display:flex;flex-direction:column;gap:10px">
+<p style="font-size:21px;color:#4A5568;line-height:1.35">Each step: the CDM document goes to the payload store under its hash, and the contract records the same hash</p>
+<p style="font-size:21px;color:#4A5568;line-height:1.35">Both parties’ services read the same steps and reach the same state</p>
+</div>
+<div style="position:absolute;left:1208px;top:300px;width:584px;height:330px;background:#14213D;color:#F6F5F0;border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:30px;font-weight:600;color:#E8A04E">Hyperledger Besu network</h3>
+<p style="font-size:21px;color:#C9D6E3;line-height:1.35">QBFT: 4 validators with deterministic finality, plus the CCP’s node; one node per participant</p>
+<p style="font-size:21px;color:#F6F5F0;line-height:1.35">11 contracts: margin call, collateral control, repo, securities loan, triparty, CCP clearing, reconciliation, oracle feed, ERC-20 tokens, record keeper register, provenance anchors</p>
+</div>
+<div style="position:absolute;left:1208px;top:660px;width:584px;height:110px;background:#FFFFFC;border:1px solid #DAD8CF;border-radius:16px;padding:18px 24px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:26px;font-weight:600">CDM payload store · shared</h3>
+<p style="font-size:20px;color:#4A5568;line-height:1.3">Content-addressed; readable by the call’s two parties</p>
+</div>
+<div style="position:absolute;left:1208px;top:800px;width:584px;height:110px;background:#FFFFFC;border:1px solid #DAD8CF;border-radius:16px;padding:18px 24px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-family:'Space Grotesk', Arial, sans-serif;font-size:26px;font-weight:600">Oracle service · shared</h3>
+<p style="font-size:20px;color:#4A5568;line-height:1.3">Prices, ratings, default notices; tMMF transfer agent</p>
+</div>
+<svg style="position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible;pointer-events:none" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs><marker id="arch-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#1F6F8B"/></marker></defs>
+<g stroke="#1F6F8B" stroke-width="3" fill="none">
+<line x1="590" y1="435" x2="664" y2="435" marker-end="url(#arch-arrow)"/>
+<line x1="378" y1="502" x2="378" y2="566" marker-end="url(#arch-arrow)"/>
+<line x1="378" y1="762" x2="378" y2="796" marker-end="url(#arch-arrow)"/>
+<line x1="590" y1="580" x2="660" y2="506" marker-end="url(#arch-arrow)"/>
+<line x1="1090" y1="435" x2="1204" y2="435" marker-end="url(#arch-arrow)"/>
+<line x1="590" y1="715" x2="1204" y2="715" marker-end="url(#arch-arrow)"/>
+<line x1="590" y1="745" x2="1204" y2="850" marker-end="url(#arch-arrow)"/>
+</g>
+</svg>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:#4A5568">Architecture as code: <a href="../architecture/prototype.architecture.json">architecture/prototype.architecture.json</a> (FINOS CALM 1.2) · <a href="../architecture/README.md">architecture/README.md</a></p>
+<aside>Every participant runs the same stack and holds only its own key and books. CDM computes off-chain in the workflow service; the chain holds the shared state, and each on-chain step carries the hash of its CDM document in the payload store, so either party can check the other’s document. The CALM file validates with calm validate --strict.</aside>
+</section>
