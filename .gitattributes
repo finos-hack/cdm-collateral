@@ -16,3 +16,7 @@
 # The Maven wrapper is a shell script without a .sh extension. A CRLF copy fails in a Linux dev container that mounts a
 # Windows checkout (scripts/live-e2e.sh build falls back to it when mvn is not on PATH).
 mvnw text eol=lf
+
+* text=auto eol=lf
+*.bat text eol=crlf
+*.cmd text eol=crlf
