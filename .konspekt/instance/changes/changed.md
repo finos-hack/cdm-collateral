@@ -2100,3 +2100,4 @@ excluded.
 | task-presentation | 91be54578de438f80b2a7a657202418227c3ed7f | docs/presentations/intro_deck/slides/next.html | 2026-12-15T22:08:12Z |
 | task-presentation | 91be54578de438f80b2a7a657202418227c3ed7f | docs/presentations/intro_deck/slides/privacy.html | 2026-12-15T22:08:12Z |
 | task-presentation | 91be54578de438f80b2a7a657202418227c3ed7f | docs/presentations/intro_deck/slides/screens.html | 2026-12-15T22:08:12Z |
+| task-presentation | cd63807ea5ff9b2e05b90a1b59d211f6123e3157 | .gitattributes | 2026-12-15T22:12:32Z |
