@@ -599,3 +599,9 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-hashspec | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-hash-the-spec |  | proposed |
 | e-note-ephemeral-tokenized | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-ephemeral-tokenized-assets |  | proposed |
 | e-note-ephemeral-vs115 | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-ephemeral-vs-v1-15 |  | proposed |
+| e-ment-ephemeral-dealroles | mentions | node:investigation-ephemeral-deal-replication | concept:concept-deal-participant-observer |  | proposed |
+| e-note-ephemeral-tamperproof | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-tamper-proof-against-participants |  | proposed |
+| e-note-ephemeral-finalitykm | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-finality-participants-and-k-of-m-observers |  | proposed |
+| e-note-ephemeral-amendment | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-amendment-all-participants |  | proposed |
+| e-note-ephemeral-observersreplay | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observers-replay-logic |  | proposed |
+| e-sup-finalitykm-finalityall | supersedes | noteworthy:nw-decision-finality-participants-and-k-of-m-observers | noteworthy:nw-decision-finality-all-to-all-commitments |  | proposed |

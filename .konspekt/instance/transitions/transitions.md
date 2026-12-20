@@ -1991,3 +1991,14 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-hashspec | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
 | edge:e-note-ephemeral-tokenized | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
 | edge:e-note-ephemeral-vs115 | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| concept:concept-deal-participant-observer | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-tamper-proof-against-participants | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-finality-participants-and-k-of-m-observers | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-amendment-all-participants | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-observers-replay-logic | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-ment-ephemeral-dealroles | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-note-ephemeral-tamperproof | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-note-ephemeral-finalitykm | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-note-ephemeral-amendment | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-note-ephemeral-observersreplay | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-sup-finalitykm-finalityall | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
