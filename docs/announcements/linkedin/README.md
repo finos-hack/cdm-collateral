@@ -30,3 +30,4 @@ To start a post, copy `TEMPLATE/` to `post_YYYY-MM-DD/` and edit.
 | Date | Announces | Format | Live URL |
 | --- | --- | --- | --- |
 | 2026-11-29 | The CDM Collateral prototype at FINOS, how konspekt recorded it, and what it has built | article | [LinkedIn](https://www.linkedin.com/pulse/cdm-collateral-finos-tokenized-workflows-permissioned-denis-urusov-snexc/) |
+| 2026-12-21 | The on-chain privacy design, version 1.14: the article reproduces it, the feed post says what it is and why | article and feed | not yet posted |
