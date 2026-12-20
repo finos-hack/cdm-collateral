@@ -2020,3 +2020,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-spechash | review |  | proposed | 2026-12-20T18:46:56Z | ni:///sha-256;VUOcP6yDiq8LHKfwPRyVqM_JuCDWmrQ-7mLGVIeSf6w | denisurusov |
 | noteworthy:nw-decision-cdm-json-canonical-rules | review |  | proposed | 2026-12-20T18:46:56Z | ni:///sha-256;VUOcP6yDiq8LHKfwPRyVqM_JuCDWmrQ-7mLGVIeSf6w | denisurusov |
 | edge:e-note-ephemeral-jsonrules | review |  | proposed | 2026-12-20T18:46:56Z | ni:///sha-256;VUOcP6yDiq8LHKfwPRyVqM_JuCDWmrQ-7mLGVIeSf6w | denisurusov |
+| noteworthy:nw-decision-cdm-generated-code-authoritative | review |  | proposed | 2026-12-20T18:50:04Z | ni:///sha-256;UL_PmkwCPqZzCI2Oe7pElIro__R2OaOu53Qqoxvm4H4 | denisurusov |
+| edge:e-note-ephemeral-cdmauthoritative | review |  | proposed | 2026-12-20T18:50:04Z | ni:///sha-256;UL_PmkwCPqZzCI2Oe7pElIro__R2OaOu53Qqoxvm4H4 | denisurusov |
