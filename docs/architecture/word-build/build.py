@@ -3,7 +3,7 @@ HERE=os.path.dirname(os.path.abspath(__file__))
 SRC=os.path.join(HERE,"..","onchain-privacy.md")
 OUT=os.path.join(HERE,"work"); IMG=os.path.join(OUT,"figs"); REF=os.path.join(HERE,"template")
 os.makedirs(OUT,exist_ok=True)
-VER="1.14"
+VER="1.15"
 caps=["Where each solution keeps the deal record","Architecture overview","Envelope structure","Key hierarchy and distribution","Member change",
 "Step sequence","Step states","Asset encumbrance flow","Regulator access and dispute sequence","Prototype phases"]
 s=open(SRC).read()
@@ -30,13 +30,13 @@ Design Document — Revised
 :::
 
 ::: {{custom-style="DocMeta"}}
-Version {VER}  |  5 December 2026  |  Avalanche L1s as design options
+Version {VER}  |  20 December 2026  |  Source of record named by commit
 :::
 
 | Status | Draft |
 |---|---|
-| Change in this version | Since version 1.13: Avalanche L1s described as design options with pros and cons (section 3.8), and an Avalanche column in the fit matrix (section 3.1). |
-| Source of record | `docs/architecture/onchain-privacy.md`, branch `investigation/onchain-data-protection`, repository `finos-hack/cdm-collateral` |
+| Change in this version | Since version 1.14: the prototype files the document cites are named by commit `015e613` on `main`; the branch named before no longer exists. |
+| Source of record | `docs/architecture/onchain-privacy.md`, branch `main`, repository `finos-hack/cdm-collateral` |
 | Open items | Network rulebook items (section 16.2); conditions before production (section 16.3). |
 
 {toc}

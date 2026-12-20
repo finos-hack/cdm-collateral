@@ -9,8 +9,8 @@ evidence on the shared chain.
 | Open items | Section 16: network rulebook items and conditions before production. |
 | Inputs | The prototype's contracts and architecture; `docs/analysis/bank-use-of-besu.md`; `docs/analysis/replay-determinism-review.md` |
 
-**How to read this document.** Statements about the current prototype were read from this repository on the branch
-`investigation/onchain-data-protection` and name the file they come from.
+**How to read this document.** Statements about the current prototype were read from this repository and name the file they come from. The files
+are as of commit `015e613` on `main` (version 1.14 of this document).
 
 Statements about third-party software (Paladin, Canton, proof systems) come from documentation and
 search results read on 2026-11-23 and 2026-11-24. None of that software was run for this document.
