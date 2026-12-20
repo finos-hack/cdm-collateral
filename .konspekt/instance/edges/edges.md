@@ -477,9 +477,9 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-dec-konspektadopt-reviewunitsgqlerror | decomposes | node:goal-test-konspekt-adoption | node:task-konspekt-review-units-graphql-error |  | accepted |
 | e-dec-e2eflow-livesuitemodules | decomposes | node:goal-end-to-end-flow | node:task-live-suite-modules |  | accepted |
 | e-lnk-cilivestack-livesuitemodules | links | node:task-ci-live-e2e-stack | node:task-live-suite-modules |  | accepted |
-| e-note-onchainprotect-besuvisibility | notes | node:investigation-onchain-data-protection | noteworthy:nw-assumption-besu-visibility |  | proposed |
-| e-dec-archdesign-onchainprotect | decomposes | node:goal-architecture-design | node:investigation-onchain-data-protection |  | proposed |
-| e-lnk-onchainprotect-onchainprivacy | links | node:investigation-onchain-data-protection | node:task-onchain-privacy |  | proposed |
+| e-note-onchainprotect-besuvisibility | notes | node:investigation-onchain-data-protection | noteworthy:nw-assumption-besu-visibility |  | accepted |
+| e-dec-archdesign-onchainprotect | decomposes | node:goal-architecture-design | node:investigation-onchain-data-protection |  | accepted |
+| e-lnk-onchainprotect-onchainprivacy | links | node:investigation-onchain-data-protection | node:task-onchain-privacy |  | accepted |
 | e-dec-adoption-linkedinposts | decomposes | node:goal-adoption | node:task-linkedin-posts |  | accepted |
 | e-dec-linkedinposts-post1129 | decomposes | node:task-linkedin-posts | node:task-linkedin-post-2026-11-29 |  | accepted |
 | e-dec-linkedinposts-post1221 | decomposes | node:task-linkedin-posts | node:task-linkedin-post-2026-12-21 |  | accepted |
@@ -490,7 +490,7 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-onchainprotect-dealscopednoto | notes | node:investigation-onchain-data-protection | noteworthy:nw-proposal-deal-scoped-noto-hooks |  | proposed |
 | e-prod-onchainprotect-bankbesu | produces | node:investigation-onchain-data-protection | artifact:artifact-bank-use-of-besu |  | proposed |
 | e-note-onchainprotect-immutability | notes | node:investigation-onchain-data-protection | noteworthy:nw-constraint-immutability-beyond-deal-parties |  | proposed |
-| e-prod-onchainprotect-privacydesign | produces | node:investigation-onchain-data-protection | artifact:artifact-onchain-privacy-design |  | proposed |
+| e-prod-onchainprotect-privacydesign | produces | node:investigation-onchain-data-protection | artifact:artifact-onchain-privacy-design |  | accepted |
 | e-note-onchainprotect-requirements | notes | node:investigation-onchain-data-protection | noteworthy:nw-requirements-onchain-privacy |  | proposed |
 | e-note-onchainprotect-cantonsync | notes | node:investigation-onchain-data-protection | noteworthy:nw-canton-multi-operator-synchronizer |  | proposed |
 | e-prod-onchainprotect-privacydesigncanton | produces | node:investigation-onchain-data-protection | artifact:artifact-onchain-privacy-design-canton |  | proposed |

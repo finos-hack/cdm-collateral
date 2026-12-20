@@ -3,7 +3,7 @@ id: investigation-onchain-data-protection
 type: investigation
 title: Protect on-chain collateral data from participants who are not party to it
 status: active
-review: proposed
+review: accepted
 provenance:
   conversationId: onchain-data-protection
   sourceRef: ni:///sha-256;rzAan8TnjhbAFnMqQ0ZNYZxReN3y3SlgTmAX6__Tqy4
