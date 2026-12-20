@@ -2006,3 +2006,11 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-observerreject | review |  | proposed | 2026-12-20T18:32:02Z | ni:///sha-256;kO_-_akJrFFMmhmlEUM32ErfA5mX5hUqvgyly0CZy2g | denisurusov |
 | noteworthy:nw-decision-rejection-window | review |  | proposed | 2026-12-20T18:33:54Z | ni:///sha-256;y1HCMrhmugyP6vlEFWz6LMEr2eji-e1EbJcJKrWUhtE | denisurusov |
 | edge:e-note-ephemeral-rejectwindow | review |  | proposed | 2026-12-20T18:33:54Z | ni:///sha-256;y1HCMrhmugyP6vlEFWz6LMEr2eji-e1EbJcJKrWUhtE | denisurusov |
+| noteworthy:nw-decision-regulator-observer-default | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| edge:e-note-ephemeral-regobserver | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| noteworthy:nw-decision-r9-visible-flow-dropped | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| edge:e-note-ephemeral-r9dropped | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| noteworthy:nw-decision-observer-admission-offline | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| edge:e-note-ephemeral-observeradmission | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| noteworthy:nw-decision-observer-ack-time-trusted | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| edge:e-note-ephemeral-trustedtime | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |

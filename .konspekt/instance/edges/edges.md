@@ -607,3 +607,7 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-sup-finalitykm-finalityall | supersedes | noteworthy:nw-decision-finality-participants-and-k-of-m-observers | noteworthy:nw-decision-finality-all-to-all-commitments |  | proposed |
 | e-note-ephemeral-observerreject | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observer-rejection-stops-deal |  | proposed |
 | e-note-ephemeral-rejectwindow | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-rejection-window |  | proposed |
+| e-note-ephemeral-regobserver | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-regulator-observer-default |  | proposed |
+| e-note-ephemeral-r9dropped | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-r9-visible-flow-dropped |  | proposed |
+| e-note-ephemeral-observeradmission | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observer-admission-offline |  | proposed |
+| e-note-ephemeral-trustedtime | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observer-ack-time-trusted |  | proposed |
