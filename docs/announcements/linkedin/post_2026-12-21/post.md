@@ -2,7 +2,7 @@
 platform: linkedin
 format: feed
 date: 2026-12-21
-url:                            # live post URL, filled in once posted
+url: https://www.linkedin.com/feed/update/urn:li:activity:7540437817873641473/
 announces: "why CDM Collateral needs on-chain privacy, the first cut of its design (the article, version 1.14), and a request for review"
 assets:
   - file: images/cover.png
