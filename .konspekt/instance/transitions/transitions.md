@@ -2004,3 +2004,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-sup-finalitykm-finalityall | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
 | noteworthy:nw-decision-observer-rejection-stops-deal | review |  | proposed | 2026-12-20T18:32:02Z | ni:///sha-256;kO_-_akJrFFMmhmlEUM32ErfA5mX5hUqvgyly0CZy2g | denisurusov |
 | edge:e-note-ephemeral-observerreject | review |  | proposed | 2026-12-20T18:32:02Z | ni:///sha-256;kO_-_akJrFFMmhmlEUM32ErfA5mX5hUqvgyly0CZy2g | denisurusov |
+| noteworthy:nw-decision-rejection-window | review |  | proposed | 2026-12-20T18:33:54Z | ni:///sha-256;y1HCMrhmugyP6vlEFWz6LMEr2eji-e1EbJcJKrWUhtE | denisurusov |
+| edge:e-note-ephemeral-rejectwindow | review |  | proposed | 2026-12-20T18:33:54Z | ni:///sha-256;y1HCMrhmugyP6vlEFWz6LMEr2eji-e1EbJcJKrWUhtE | denisurusov |

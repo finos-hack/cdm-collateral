@@ -606,3 +606,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-observersreplay | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observers-replay-logic |  | proposed |
 | e-sup-finalitykm-finalityall | supersedes | noteworthy:nw-decision-finality-participants-and-k-of-m-observers | noteworthy:nw-decision-finality-all-to-all-commitments |  | proposed |
 | e-note-ephemeral-observerreject | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observer-rejection-stops-deal |  | proposed |
+| e-note-ephemeral-rejectwindow | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-rejection-window |  | proposed |
