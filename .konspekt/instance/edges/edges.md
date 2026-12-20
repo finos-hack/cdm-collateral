@@ -588,3 +588,14 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-lnk-reglandscape-onchainprotect | links | node:investigation-regulatory-landscape | node:investigation-onchain-data-protection |  | accepted |
 | e-lnk-reglandscape-simplerprivacy | links | node:investigation-regulatory-landscape | node:investigation-simpler-deal-privacy |  | accepted |
 | e-lnk-reglandscape-v2-regkey | links | node:investigation-regulatory-landscape | node:task-v2-2-1-regulator-header-key |  | accepted |
+| e-dec-simplerprivacy-ephemeral | decomposes | node:investigation-simpler-deal-privacy | node:investigation-ephemeral-deal-replication |  | proposed |
+| e-lnk-ephemeral-onchainprotect | links | node:investigation-ephemeral-deal-replication | node:investigation-onchain-data-protection |  | proposed |
+| e-lnk-ephemeral-tokenizedgoal | links | node:investigation-ephemeral-deal-replication | node:goal-tokenized-collateral |  | proposed |
+| e-prod-ephemeral-design | produces | node:investigation-ephemeral-deal-replication | artifact:artifact-ephemeral-deal-replication-design |  | proposed |
+| e-note-ephemeral-premise | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-ephemeral-deal-replication |  | proposed |
+| e-note-ephemeral-finality | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-finality-all-to-all-commitments |  | proposed |
+| e-note-ephemeral-regvalidator | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-assumption-regulator-validator-service |  | proposed |
+| e-note-ephemeral-singleproposer | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-constraint-single-proposer-per-state |  | proposed |
+| e-note-ephemeral-hashspec | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-hash-the-spec |  | proposed |
+| e-note-ephemeral-tokenized | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-ephemeral-tokenized-assets |  | proposed |
+| e-note-ephemeral-vs115 | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-ephemeral-vs-v1-15 |  | proposed |

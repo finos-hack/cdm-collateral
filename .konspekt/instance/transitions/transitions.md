@@ -1968,3 +1968,26 @@ into state history — an instance without it is v1-conformant and records none.
 | node:task-konspekt-kit-refresh-2026-12-20 | review | proposed | accepted | 2026-12-21T03:11:51Z | ni:///sha-256;dNSIUSy90HM2i6rJLlLzK7xkQ62epRx87B6qpqsQrPQ | denisurusov |
 | edge:e-dec-konspektadopt-kitrefresh1220 | review | proposed | accepted | 2026-12-21T03:11:51Z | ni:///sha-256;dNSIUSy90HM2i6rJLlLzK7xkQ62epRx87B6qpqsQrPQ | denisurusov |
 | node:task-konspekt-kit-refresh-2026-12-20 | status | open | resolved | 2026-12-21T03:15:30Z | ni:///sha-256;9Y6J0t625HI4LWXO6jcDwuwUS8jOnEJK1YBGBlj8JJA | denisurusov |
+| node:investigation-ephemeral-deal-replication | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| node:investigation-ephemeral-deal-replication | status |  | active | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| artifact:artifact-ephemeral-deal-replication-design | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-decision-ephemeral-deal-replication | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-decision-finality-all-to-all-commitments | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-assumption-regulator-validator-service | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-assumption-regulator-validator-service | status |  | unvalidated | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-constraint-single-proposer-per-state | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-constraint-single-proposer-per-state | status |  | active | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-decision-hash-the-spec | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-statement-ephemeral-tokenized-assets | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-statement-ephemeral-vs-v1-15 | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-dec-simplerprivacy-ephemeral | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-lnk-ephemeral-onchainprotect | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-lnk-ephemeral-tokenizedgoal | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-prod-ephemeral-design | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-premise | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-finality | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-regvalidator | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-singleproposer | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-hashspec | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-tokenized | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-vs115 | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
