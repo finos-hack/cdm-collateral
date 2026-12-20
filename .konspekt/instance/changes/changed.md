@@ -2158,3 +2158,5 @@ excluded.
 | task-linkedin-post-2026-12-21 | 1bb617c5897896ee04982ab368239ce2f954776d | docs/announcements/linkedin/post_2026-12-21/images/table-37.png | 2026-12-20T14:36:46Z |
 | task-linkedin-post-2026-12-21 | 1bb617c5897896ee04982ab368239ce2f954776d | docs/announcements/linkedin/post_2026-12-21/images/table-38.png | 2026-12-20T14:36:46Z |
 | task-linkedin-post-2026-12-21 | 1bb617c5897896ee04982ab368239ce2f954776d | docs/announcements/linkedin/post_2026-12-21/post.md | 2026-12-20T14:36:46Z |
+| task-linkedin-post-2026-12-21 | fd1005dc4b0b8184c7d4c46524e60b1b95809103 | docs/announcements/linkedin/post_2026-12-21/article.md | 2026-12-20T15:22:33Z |
+| task-linkedin-post-2026-12-21 | fd1005dc4b0b8184c7d4c46524e60b1b95809103 | docs/announcements/linkedin/post_2026-12-21/post.md | 2026-12-20T15:22:33Z |
