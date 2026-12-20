@@ -2163,3 +2163,5 @@ excluded.
 | task-linkedin-post-2026-12-21 | 7125a9ab75ffa743428f2e7d071400a1d3bdb85a | docs/announcements/linkedin/README.md | 2026-12-20T15:23:38Z |
 | task-linkedin-post-2026-12-21 | 01b5af9a8b84670f6a327c0d816fedcbaa7d3039 | docs/announcements/linkedin/README.md | 2026-12-20T15:28:52Z |
 | task-linkedin-post-2026-12-21 | 01b5af9a8b84670f6a327c0d816fedcbaa7d3039 | docs/announcements/linkedin/post_2026-12-21/post.md | 2026-12-20T15:28:52Z |
+| investigation-onchain-data-protection | 73d4b3e5c8af84a0edd783be951a454dd3c9a4a6 | docs/architecture/onchain-privacy.md | 2026-12-20T15:33:46Z |
+| investigation-onchain-data-protection | 73d4b3e5c8af84a0edd783be951a454dd3c9a4a6 | docs/architecture/word-build/build.py | 2026-12-20T15:33:46Z |
