@@ -1934,3 +1934,12 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-simplerprivacy-fabric | review |  | proposed | 2026-12-07T16:18:26Z | ni:///sha-256;RlpW5Wn1b8441_cL9uIMnMacEG9sTzg7tUYYHOLc0-k |  |
 | artifact:artifact-fabric-requirements-assessment | review |  | proposed | 2026-12-07T16:20:33Z | ni:///sha-256;0YpjAtYt81tzwyfNZPxoeCweRKkwR_QHFxx_KebXP7o |  |
 | edge:e-prod-simplerprivacy-fabricassess | review |  | proposed | 2026-12-07T16:20:33Z | ni:///sha-256;0YpjAtYt81tzwyfNZPxoeCweRKkwR_QHFxx_KebXP7o |  |
+| node:investigation-regulatory-landscape | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| artifact:artifact-regulatory-landscape | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| noteworthy:nw-proposal-regulator-set-per-deal | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| edge:e-prod-reglandscape-doc | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| edge:e-note-reglandscape-regset | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| edge:e-lnk-reglandscape-onchainprotect | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| edge:e-lnk-reglandscape-simplerprivacy | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| edge:e-lnk-reglandscape-v2-regkey | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| node:investigation-regulatory-landscape | status |  | active | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
