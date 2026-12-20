@@ -23,3 +23,4 @@ open, `resume` reads the last row.
 | 2026-11-22T20:40:42Z | task-substitution-ledger-anchors | ni:///sha-256;mZiWSC-WoWqyOclndcijjoz4S5EWFBFZadnDlbtJJ7A | claude-code-cli | claude-opus-5-5 | denisurusov |
 | 2026-11-22T21:38:42Z | task-konspekt-kit-refresh-rest-fallback | ni:///sha-256;eCihjMm7OpWbhJzOjxl42r-h2IGkPvc2czge_HjODPo | claude-code-cloud | claude-opus-5-5 | denisurusov |
 | 2026-11-29T02:30:58Z | task-linkedin-post-2026-11-29 | ni:///sha-256;lWFK4yBucipiLIqqjIPbcgCP8_qc8aE-hKhE9qeGBBU | claude-code-cli | claude-opus-5-5 | denisurusov |
+| 2026-12-20T15:56:48Z | investigation-onchain-data-protection | ni:///sha-256;dWbXFarc_XrFDdYp4DMpDFS6XLRxRVXj1RqnWkmU-jo | claude-code-cli | claude-opus-5-5 | denisurusov |
