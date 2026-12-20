@@ -615,3 +615,5 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-spechash | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-spec-hash-manifest |  | proposed |
 | e-note-ephemeral-jsonrules | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-cdm-json-canonical-rules |  | proposed |
 | e-note-ephemeral-cdmauthoritative | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-cdm-generated-code-authoritative |  | proposed |
+| e-note-ephemeral-regmandatory | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-regulator-observer-mandatory |  | proposed |
+| e-sup-regmandatory-regdefault | supersedes | noteworthy:nw-decision-regulator-observer-mandatory | noteworthy:nw-decision-regulator-observer-default |  | proposed |
