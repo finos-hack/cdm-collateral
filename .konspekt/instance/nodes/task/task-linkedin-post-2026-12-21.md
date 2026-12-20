@@ -3,14 +3,14 @@ id: task-linkedin-post-2026-12-21
 type: task
 title: On-chain privacy design post
 status: open
-review: proposed
+review: accepted
 provenance:
   conversationId: linkedin-post-2026-12-21
   sourceRef: ni:///sha-256;jf4h6xVGEC9F-S2RWjbG39Tolpt1NeHup-U3s0ixrGM
   timestamp: 2026-12-20T00:46:05Z
   confidence: 0.8
 createdAt: 2026-12-20T00:46:05Z
-updatedAt: 2026-12-20T00:46:05Z
+updatedAt: 2026-12-20T15:22:28Z
 ```
 # Task: On-chain privacy design post
 
@@ -29,3 +29,10 @@ rendered as images, as in the Word version, because LinkedIn articles have no ta
 version 1.14 from "How to read this document" to the end. `build_article.py` generates its body, with the 10 figures
 copied from the Word file and the 38 tables rendered as images. `article.html` is the paste-ready copy, `post.md` is
 the feed post (what the design is and why), and `images/cover.png` uses figure 1 of the design.
+
+**Article live 2026-12-20:** the project owner published the article at
+<https://www.linkedin.com/pulse/cdm-collateral-on-chain-privacy-design-denis-urusov-kj3fc>, recorded in `article.md`
+(`url`). The project owner shortened the feed post to three parts: why the prototype needs privacy, the first cut of
+the design (linking the article), and a request for review.
+
+**Accepted** by the project owner on 2026-12-20 (source `ni:///sha-256;VX_kCS_lHc1m1IoWh0aMU7VWsoy_3NTKSRe5fP__4sg`), with its decomposes edge.

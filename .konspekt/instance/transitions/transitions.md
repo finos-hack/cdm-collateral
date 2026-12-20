@@ -1951,3 +1951,8 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-lnk-reglandscape-onchainprotect | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
 | edge:e-lnk-reglandscape-simplerprivacy | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
 | edge:e-lnk-reglandscape-v2-regkey | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
+| node:task-linkedin-post-2026-12-21 | review |  | proposed | 2026-12-20T00:46:05Z |  |  |
+| node:task-linkedin-post-2026-12-21 | status |  | open | 2026-12-20T00:46:05Z |  |  |
+| edge:e-dec-linkedinposts-post1221 | review |  | proposed | 2026-12-20T00:46:05Z |  |  |
+| node:task-linkedin-post-2026-12-21 | review | proposed | accepted | 2026-12-20T15:22:28Z | ni:///sha-256;VX_kCS_lHc1m1IoWh0aMU7VWsoy_3NTKSRe5fP__4sg | denisurusov |
+| edge:e-dec-linkedinposts-post1221 | review | proposed | accepted | 2026-12-20T15:22:28Z | ni:///sha-256;VX_kCS_lHc1m1IoWh0aMU7VWsoy_3NTKSRe5fP__4sg | denisurusov |

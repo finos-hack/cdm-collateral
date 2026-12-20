@@ -2,7 +2,7 @@
 platform: linkedin
 format: article
 date: 2026-12-21
-url:
+url: https://www.linkedin.com/pulse/cdm-collateral-on-chain-privacy-design-denis-urusov-kj3fc
 title: "On-chain privacy design: encrypted deal streams with shared-chain evidence and selective proofs"
 cover: images/cover.png
 announces: "version 1.14 of the CDM Collateral on-chain privacy design, reproduced in full"
