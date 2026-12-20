@@ -2,7 +2,7 @@
 id: task-linkedin-post-2026-12-21
 type: task
 title: On-chain privacy design post
-status: open
+status: resolved
 review: accepted
 provenance:
   conversationId: linkedin-post-2026-12-21
@@ -10,7 +10,7 @@ provenance:
   timestamp: 2026-12-20T00:46:05Z
   confidence: 0.8
 createdAt: 2026-12-20T00:46:05Z
-updatedAt: 2026-12-20T15:22:28Z
+updatedAt: 2026-12-20T15:31:40Z
 ```
 # Task: On-chain privacy design post
 
@@ -36,3 +36,9 @@ the feed post (what the design is and why), and `images/cover.png` uses figure 1
 the design (linking the article), and a request for review.
 
 **Accepted** by the project owner on 2026-12-20 (source `ni:///sha-256;VX_kCS_lHc1m1IoWh0aMU7VWsoy_3NTKSRe5fP__4sg`), with its decomposes edge.
+
+**Resolved 2026-12-20** by the project owner (source `ni:///sha-256;fWkC-ojYFpSw1-_3OmcmqwET19DIRMk3-S-DReV6Z1o`). Both parts are live on LinkedIn: the
+article at <https://www.linkedin.com/pulse/cdm-collateral-on-chain-privacy-design-denis-urusov-kj3fc> and the feed
+post at <https://www.linkedin.com/feed/update/urn:li:activity:7540437817873641473/>, recorded in `article.md`,
+`post.md` and the README posts table. Draft in PR #101. The design document's stale branch reference, found while
+preparing the article, is fixed in PR #102 under [[investigation-onchain-data-protection]].

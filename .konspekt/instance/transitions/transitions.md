@@ -1956,3 +1956,4 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-dec-linkedinposts-post1221 | review |  | proposed | 2026-12-20T00:46:05Z |  |  |
 | node:task-linkedin-post-2026-12-21 | review | proposed | accepted | 2026-12-20T15:22:28Z | ni:///sha-256;VX_kCS_lHc1m1IoWh0aMU7VWsoy_3NTKSRe5fP__4sg | denisurusov |
 | edge:e-dec-linkedinposts-post1221 | review | proposed | accepted | 2026-12-20T15:22:28Z | ni:///sha-256;VX_kCS_lHc1m1IoWh0aMU7VWsoy_3NTKSRe5fP__4sg | denisurusov |
+| node:task-linkedin-post-2026-12-21 | status | open | resolved | 2026-12-20T15:31:40Z | ni:///sha-256;fWkC-ojYFpSw1-_3OmcmqwET19DIRMk3-S-DReV6Z1o | denisurusov |
