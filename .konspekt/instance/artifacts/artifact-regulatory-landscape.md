@@ -4,8 +4,8 @@ name: Regulatory landscape for collateral on a shared ledger
 kind: doc
 location: docs/analysis/regulatory-landscape.md
 createdAt: 2026-12-20T14:25:16Z
-updatedAt: 2026-12-20T14:25:16Z
-review: proposed
+updatedAt: 2026-12-20T14:27:42Z
+review: accepted
 provenance:
   sourceRef: ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU
   conversationId: regulatory-landscape

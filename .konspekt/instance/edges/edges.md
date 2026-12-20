@@ -581,8 +581,8 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-lnk-simplerprivacy-onchainprotect | links | node:investigation-simpler-deal-privacy | node:investigation-onchain-data-protection |  | proposed |
 | e-note-simplerprivacy-fabric | notes | node:investigation-simpler-deal-privacy | noteworthy:nw-candidate-hyperledger-fabric |  | proposed |
 | e-prod-simplerprivacy-fabricassess | produces | node:investigation-simpler-deal-privacy | artifact:artifact-fabric-requirements-assessment |  | proposed |
-| e-prod-reglandscape-doc | produces | node:investigation-regulatory-landscape | artifact:artifact-regulatory-landscape |  | proposed |
-| e-note-reglandscape-regset | notes | node:investigation-regulatory-landscape | noteworthy:nw-proposal-regulator-set-per-deal |  | proposed |
-| e-lnk-reglandscape-onchainprotect | links | node:investigation-regulatory-landscape | node:investigation-onchain-data-protection |  | proposed |
-| e-lnk-reglandscape-simplerprivacy | links | node:investigation-regulatory-landscape | node:investigation-simpler-deal-privacy |  | proposed |
-| e-lnk-reglandscape-v2-regkey | links | node:investigation-regulatory-landscape | node:task-v2-2-1-regulator-header-key |  | proposed |
+| e-prod-reglandscape-doc | produces | node:investigation-regulatory-landscape | artifact:artifact-regulatory-landscape |  | accepted |
+| e-note-reglandscape-regset | notes | node:investigation-regulatory-landscape | noteworthy:nw-proposal-regulator-set-per-deal |  | accepted |
+| e-lnk-reglandscape-onchainprotect | links | node:investigation-regulatory-landscape | node:investigation-onchain-data-protection |  | accepted |
+| e-lnk-reglandscape-simplerprivacy | links | node:investigation-regulatory-landscape | node:investigation-simpler-deal-privacy |  | accepted |
+| e-lnk-reglandscape-v2-regkey | links | node:investigation-regulatory-landscape | node:task-v2-2-1-regulator-header-key |  | accepted |

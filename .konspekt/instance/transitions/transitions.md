@@ -1943,3 +1943,11 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-lnk-reglandscape-simplerprivacy | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
 | edge:e-lnk-reglandscape-v2-regkey | review |  | proposed | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
 | node:investigation-regulatory-landscape | status |  | active | 2026-12-20T14:25:16Z | ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU |  |
+| node:investigation-regulatory-landscape | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
+| artifact:artifact-regulatory-landscape | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
+| noteworthy:nw-proposal-regulator-set-per-deal | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
+| edge:e-prod-reglandscape-doc | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
+| edge:e-note-reglandscape-regset | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
+| edge:e-lnk-reglandscape-onchainprotect | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
+| edge:e-lnk-reglandscape-simplerprivacy | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |
+| edge:e-lnk-reglandscape-v2-regkey | review | proposed | accepted | 2026-12-20T14:27:42Z | ni:///sha-256;nI2sWDh5ibxq96mqjaaZ_csNeMFom7bU4mWZLFiO6-w | denisurusov |

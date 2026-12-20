@@ -3,14 +3,14 @@ id: investigation-regulatory-landscape
 type: investigation
 title: Which regulators would take part in a production deployment, and what collateral data they receive and examine today
 status: active
-review: proposed
+review: accepted
 provenance:
   conversationId: regulatory-landscape
   sourceRef: ni:///sha-256;YAaPVleX1iKcr40XuNLxGj4950I9N7SlpAt4kNhRwiU
   timestamp: 2026-12-20T14:25:16Z
   confidence: 0.85
 createdAt: 2026-12-20T14:25:16Z
-updatedAt: 2026-12-20T14:25:16Z
+updatedAt: 2026-12-20T14:27:42Z
 ```
 # Investigation: regulators for a production deployment
 
