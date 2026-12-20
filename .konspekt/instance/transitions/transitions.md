@@ -2014,3 +2014,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-observeradmission | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
 | noteworthy:nw-decision-observer-ack-time-trusted | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
 | edge:e-note-ephemeral-trustedtime | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| noteworthy:nw-decision-canonical-serialization-rfc8785 | review |  | proposed | 2026-12-20T18:42:54Z | ni:///sha-256;2Fp2OTba_uPIPyuxJK5XLLjeeixEsidt2890Q3gOefs | denisurusov |
+| edge:e-note-ephemeral-rfc8785 | review |  | proposed | 2026-12-20T18:42:54Z | ni:///sha-256;2Fp2OTba_uPIPyuxJK5XLLjeeixEsidt2890Q3gOefs | denisurusov |

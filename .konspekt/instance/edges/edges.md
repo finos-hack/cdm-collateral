@@ -611,3 +611,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-r9dropped | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-r9-visible-flow-dropped |  | proposed |
 | e-note-ephemeral-observeradmission | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observer-admission-offline |  | proposed |
 | e-note-ephemeral-trustedtime | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observer-ack-time-trusted |  | proposed |
+| e-note-ephemeral-rfc8785 | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-canonical-serialization-rfc8785 |  | proposed |
