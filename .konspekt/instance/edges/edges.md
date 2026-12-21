@@ -617,3 +617,7 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-cdmauthoritative | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-cdm-generated-code-authoritative |  | proposed |
 | e-note-ephemeral-regmandatory | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-regulator-observer-mandatory |  | proposed |
 | e-sup-regmandatory-regdefault | supersedes | noteworthy:nw-decision-regulator-observer-mandatory | noteworthy:nw-decision-regulator-observer-default |  | proposed |
+| e-note-ephemeral-refpinned | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-prototype-reference-pinned |  | proposed |
+| e-note-ephemeral-manifest | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-spec-manifest-contents |  | proposed |
+| e-note-ephemeral-specupgrade | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-spec-upgrade-by-amendment |  | proposed |
+| e-note-ephemeral-classicalcrypto | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-classical-crypto-pq-upgrade-later |  | proposed |

@@ -2025,3 +2025,11 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-regulator-observer-mandatory | review |  | proposed | 2026-12-20T18:51:04Z | ni:///sha-256;xJNCrABXp3h8P0MgTTbMXJyoegTL3_v1--Ec-VrkTqA | denisurusov |
 | edge:e-note-ephemeral-regmandatory | review |  | proposed | 2026-12-20T18:51:04Z | ni:///sha-256;xJNCrABXp3h8P0MgTTbMXJyoegTL3_v1--Ec-VrkTqA | denisurusov |
 | edge:e-sup-regmandatory-regdefault | review |  | proposed | 2026-12-20T18:51:04Z | ni:///sha-256;xJNCrABXp3h8P0MgTTbMXJyoegTL3_v1--Ec-VrkTqA | denisurusov |
+| noteworthy:nw-decision-prototype-reference-pinned | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| edge:e-note-ephemeral-refpinned | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| noteworthy:nw-decision-spec-manifest-contents | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| edge:e-note-ephemeral-manifest | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| noteworthy:nw-decision-spec-upgrade-by-amendment | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| edge:e-note-ephemeral-specupgrade | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| noteworthy:nw-decision-classical-crypto-pq-upgrade-later | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| edge:e-note-ephemeral-classicalcrypto | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
