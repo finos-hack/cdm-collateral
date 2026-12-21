@@ -2048,3 +2048,10 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-constraint-original-prototype-not-broken | status |  | active | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
 | edge:e-mrk-designbeforecode-archdesign | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
 | edge:e-note-archdesign-prototypenotbroken | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| noteworthy:nw-constraint-rosetta-no-conflicts | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| noteworthy:nw-constraint-rosetta-no-conflicts | status |  | active | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| noteworthy:nw-decision-ephemeral-requirements-trimmed | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| artifact:artifact-ephemeral-deal-requirements | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| edge:e-note-ephemeral-rosettanoconflict | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| edge:e-note-ephemeral-reqtrimmed | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| edge:e-prod-ephemeral-requirements | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
