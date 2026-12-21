@@ -2033,3 +2033,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-specupgrade | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
 | noteworthy:nw-decision-classical-crypto-pq-upgrade-later | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
 | edge:e-note-ephemeral-classicalcrypto | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| noteworthy:nw-decision-list-order-from-reference | review |  | proposed | 2026-12-21T03:16:29Z | ni:///sha-256;tj-49ibDjglo8VJrSQqUfK2Ym_WyA8nnJyz30v-CMg0 | denisurusov |
+| edge:e-note-ephemeral-listorder | review |  | proposed | 2026-12-21T03:16:29Z | ni:///sha-256;tj-49ibDjglo8VJrSQqUfK2Ym_WyA8nnJyz30v-CMg0 | denisurusov |

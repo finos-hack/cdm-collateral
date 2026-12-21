@@ -621,3 +621,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-manifest | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-spec-manifest-contents |  | proposed |
 | e-note-ephemeral-specupgrade | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-spec-upgrade-by-amendment |  | proposed |
 | e-note-ephemeral-classicalcrypto | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-classical-crypto-pq-upgrade-later |  | proposed |
+| e-note-ephemeral-listorder | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-list-order-from-reference |  | proposed |
