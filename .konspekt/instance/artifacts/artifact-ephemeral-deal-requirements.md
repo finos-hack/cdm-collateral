@@ -16,5 +16,5 @@ provenance:
 # Artifact: requirements for the alternative design
 
 R1 to R19 of the on-chain privacy design with chain, contract and proof requirements removed: R2, R9 and R10 removed or
-merged, R3 kept, the other fifteen reworded, N1 to N3 added (a silent party cannot block a deal, recovery of a lost
-copy, one Rosetta without conflicts). Kept as a project doc in the claude.ai Project.
+merged, R3 kept, the other fifteen reworded, N2 and N3 added (recovery of a lost
+copy, one Rosetta without conflicts); N1 dropped (`nw-decision-bad-faith-outside-design`). Kept as a project doc in the claude.ai Project.

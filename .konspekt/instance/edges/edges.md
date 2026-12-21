@@ -632,3 +632,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-rosettanoconflict | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-constraint-rosetta-no-conflicts |  | proposed |
 | e-note-ephemeral-reqtrimmed | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-ephemeral-requirements-trimmed |  | proposed |
 | e-prod-ephemeral-requirements | produces | node:investigation-ephemeral-deal-replication | artifact:artifact-ephemeral-deal-requirements |  | proposed |
+| e-note-ephemeral-badfaith | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-bad-faith-outside-design |  | proposed |

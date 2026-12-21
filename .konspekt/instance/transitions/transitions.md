@@ -2055,3 +2055,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-rosettanoconflict | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
 | edge:e-note-ephemeral-reqtrimmed | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
 | edge:e-prod-ephemeral-requirements | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| noteworthy:nw-decision-bad-faith-outside-design | review |  | proposed | 2026-12-21T22:00:56Z | ni:///sha-256;mP7rnboVZmsah08bHtN5eAVnJZmZ2ENHWf_sV4MWKEs | denisurusov |
+| edge:e-note-ephemeral-badfaith | review |  | proposed | 2026-12-21T22:00:56Z | ni:///sha-256;mP7rnboVZmsah08bHtN5eAVnJZmZ2ENHWf_sV4MWKEs | denisurusov |
