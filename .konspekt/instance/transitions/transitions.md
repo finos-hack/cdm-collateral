@@ -2059,3 +2059,11 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-badfaith | review |  | proposed | 2026-12-21T22:00:56Z | ni:///sha-256;mP7rnboVZmsah08bHtN5eAVnJZmZ2ENHWf_sV4MWKEs | denisurusov |
 | noteworthy:nw-decision-rejected-by-all-or-limbo | review |  | proposed | 2026-12-21T22:10:13Z | ni:///sha-256;my11-skworzxkB8vDZcG7xv7q9-Lgr07WPmjwk5riVQ | denisurusov |
 | edge:e-note-ephemeral-limbo | review |  | proposed | 2026-12-21T22:10:13Z | ni:///sha-256;my11-skworzxkB8vDZcG7xv7q9-Lgr07WPmjwk5riVQ | denisurusov |
+| noteworthy:nw-decision-late-rejection-keeps-final-step | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| edge:e-note-ephemeral-laterejection | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| noteworthy:nw-decision-retention-outside-scope | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| edge:e-note-ephemeral-retention | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| noteworthy:nw-decision-oracle-not-observer | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| edge:e-note-ephemeral-oracle | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| noteworthy:nw-statement-tokenization-rosetta-shared | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| edge:e-note-ephemeral-tokenshared | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |

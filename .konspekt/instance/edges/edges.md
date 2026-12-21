@@ -634,3 +634,7 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-prod-ephemeral-requirements | produces | node:investigation-ephemeral-deal-replication | artifact:artifact-ephemeral-deal-requirements |  | proposed |
 | e-note-ephemeral-badfaith | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-bad-faith-outside-design |  | proposed |
 | e-note-ephemeral-limbo | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-rejected-by-all-or-limbo |  | proposed |
+| e-note-ephemeral-laterejection | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-late-rejection-keeps-final-step |  | proposed |
+| e-note-ephemeral-retention | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-retention-outside-scope |  | proposed |
+| e-note-ephemeral-oracle | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-oracle-not-observer |  | proposed |
+| e-note-ephemeral-tokenshared | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-tokenization-rosetta-shared |  | proposed |
