@@ -1965,3 +1965,5 @@ into state history — an instance without it is v1-conformant and records none.
 | node:task-konspekt-kit-refresh-2026-12-20 | review |  | proposed | 2026-12-21T03:08:26Z |  |  |
 | node:task-konspekt-kit-refresh-2026-12-20 | status |  | open | 2026-12-21T03:08:26Z |  |  |
 | edge:e-dec-konspektadopt-kitrefresh1220 | review |  | proposed | 2026-12-21T03:08:26Z |  |  |
+| node:task-konspekt-kit-refresh-2026-12-20 | review | proposed | accepted | 2026-12-21T03:11:51Z | ni:///sha-256;dNSIUSy90HM2i6rJLlLzK7xkQ62epRx87B6qpqsQrPQ | denisurusov |
+| edge:e-dec-konspektadopt-kitrefresh1220 | review | proposed | accepted | 2026-12-21T03:11:51Z | ni:///sha-256;dNSIUSy90HM2i6rJLlLzK7xkQ62epRx87B6qpqsQrPQ | denisurusov |

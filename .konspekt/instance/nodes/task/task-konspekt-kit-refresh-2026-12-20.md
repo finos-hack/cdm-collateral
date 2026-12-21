@@ -3,14 +3,14 @@ id: task-konspekt-kit-refresh-2026-12-20
 type: task
 title: Refresh the vendored konspekt kit from konspekt main (binding-audit pre-push gate)
 status: open
-review: proposed
+review: accepted
 provenance:
   conversationId: konspekt-kit-refresh-2026-12-20
   sourceRef: ni:///sha-256;csTzl-WCe0JrVS9mtqv4Xt3C0X0mGNpNfawy_LgaJbc
   timestamp: 2026-12-21T03:08:26Z
   confidence: 0.8
 createdAt: 2026-12-21T03:08:26Z
-updatedAt: 2026-12-21T03:08:26Z
+updatedAt: 2026-12-21T03:11:51Z
 ```
 # Task: Refresh the vendored konspekt kit from konspekt main (binding-audit pre-push gate)
 
@@ -30,3 +30,9 @@ Scope: bring this repository's projections of the konspekt kit up to konspekt `m
 - Keep `.github/workflows/konspekt-conformance.yml`'s PR-only trigger (task-ci-actions-minutes; project owner,
   2026-12-20). `init.mjs --check` reports that one file as drifted, by design.
 - Files whose drift was line endings only are left unchanged.
+
+**Done 2026-12-20** in `0c34f9f`, pushed on branch `konspekt-kit-refresh-2026-12-20`. Checks: `validate.mjs` 0 errors,
+binding audit clean, `init.mjs --check` drift only in `konspekt-conformance.yml` (by design). Both pre-push hooks ran on
+the branch push and allowed it.
+
+**Accepted** by the project owner on 2026-12-21 (source `ni:///sha-256;dNSIUSy90HM2i6rJLlLzK7xkQ62epRx87B6qpqsQrPQ`), with its decomposes edge.
