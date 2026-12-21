@@ -2035,3 +2035,11 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-classicalcrypto | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
 | noteworthy:nw-decision-list-order-from-reference | review |  | proposed | 2026-12-21T03:16:29Z | ni:///sha-256;tj-49ibDjglo8VJrSQqUfK2Ym_WyA8nnJyz30v-CMg0 | denisurusov |
 | edge:e-note-ephemeral-listorder | review |  | proposed | 2026-12-21T03:16:29Z | ni:///sha-256;tj-49ibDjglo8VJrSQqUfK2Ym_WyA8nnJyz30v-CMg0 | denisurusov |
+| noteworthy:nw-decision-rosetta-deal-logic | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| noteworthy:nw-decision-hash-rosetta-sources-only | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| noteworthy:nw-decision-deal-source-over-secure-api | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-note-ephemeral-rosettalogic | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-note-ephemeral-rosettahash | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-note-ephemeral-sourceapi | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-sup-rosettahash-manifest | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-sup-rosettahash-refpinned | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |

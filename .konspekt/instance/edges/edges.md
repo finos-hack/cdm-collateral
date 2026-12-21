@@ -622,3 +622,8 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-specupgrade | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-spec-upgrade-by-amendment |  | proposed |
 | e-note-ephemeral-classicalcrypto | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-classical-crypto-pq-upgrade-later |  | proposed |
 | e-note-ephemeral-listorder | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-list-order-from-reference |  | proposed |
+| e-note-ephemeral-rosettalogic | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-rosetta-deal-logic |  | proposed |
+| e-note-ephemeral-rosettahash | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-hash-rosetta-sources-only |  | proposed |
+| e-note-ephemeral-sourceapi | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-deal-source-over-secure-api |  | proposed |
+| e-sup-rosettahash-manifest | supersedes | noteworthy:nw-decision-hash-rosetta-sources-only | noteworthy:nw-decision-spec-manifest-contents |  | proposed |
+| e-sup-rosettahash-refpinned | supersedes | noteworthy:nw-decision-hash-rosetta-sources-only | noteworthy:nw-decision-prototype-reference-pinned |  | proposed |
