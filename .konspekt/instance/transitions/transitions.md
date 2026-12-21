@@ -2043,3 +2043,8 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-sourceapi | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
 | edge:e-sup-rosettahash-manifest | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
 | edge:e-sup-rosettahash-refpinned | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| waypoint:wp-dec-design-before-code | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| noteworthy:nw-constraint-original-prototype-not-broken | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| noteworthy:nw-constraint-original-prototype-not-broken | status |  | active | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| edge:e-mrk-designbeforecode-archdesign | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| edge:e-note-archdesign-prototypenotbroken | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |

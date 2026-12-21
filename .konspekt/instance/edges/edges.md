@@ -627,3 +627,5 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-sourceapi | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-deal-source-over-secure-api |  | proposed |
 | e-sup-rosettahash-manifest | supersedes | noteworthy:nw-decision-hash-rosetta-sources-only | noteworthy:nw-decision-spec-manifest-contents |  | proposed |
 | e-sup-rosettahash-refpinned | supersedes | noteworthy:nw-decision-hash-rosetta-sources-only | noteworthy:nw-decision-prototype-reference-pinned |  | proposed |
+| e-mrk-designbeforecode-archdesign | marks | waypoint:wp-dec-design-before-code | node:goal-architecture-design |  | proposed |
+| e-note-archdesign-prototypenotbroken | notes | node:goal-architecture-design | noteworthy:nw-constraint-original-prototype-not-broken |  | proposed |
