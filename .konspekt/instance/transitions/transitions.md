@@ -2087,3 +2087,4 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-omnibus | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
 | noteworthy:nw-decision-recovery-from-n-minus-1 | review |  | proposed | 2026-12-22T13:16:43Z | ni:///sha-256;QucwmrxaaDQS_YFbapNkZrttWwTUXOd7evgBIvLEvco | denisurusov |
 | edge:e-note-ephemeral-recovery | review |  | proposed | 2026-12-22T13:16:43Z | ni:///sha-256;QucwmrxaaDQS_YFbapNkZrttWwTUXOd7evgBIvLEvco | denisurusov |
+| noteworthy:nw-decision-rejected-by-all-or-limbo | review | proposed | proposed | 2026-12-22T13:23:47Z | ni:///sha-256;q7FFMHX9yxwe4KXDpbL-cBuMgBQR4RhSgGJrCH7y54Y | denisurusov |
