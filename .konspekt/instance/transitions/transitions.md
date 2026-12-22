@@ -2069,3 +2069,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-tokenshared | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
 | noteworthy:nw-decision-regulator-no-special-finality-rule | review |  | proposed | 2026-12-22T02:50:22Z | ni:///sha-256;ZUC_Nz4Z8-kH015jqz5A5ACpLzrXv148olumm1MdtV8 | denisurusov |
 | edge:e-note-ephemeral-regnofinality | review |  | proposed | 2026-12-22T02:50:22Z | ni:///sha-256;ZUC_Nz4Z8-kH015jqz5A5ACpLzrXv148olumm1MdtV8 | denisurusov |
+| noteworthy:nw-decision-no-reply-retry-then-offline | review |  | proposed | 2026-12-22T02:52:14Z | ni:///sha-256;RP2OPXLf-9gIZy_LniijzxRG_nKS8HydY9Yzx3Wid4E | denisurusov |
+| edge:e-note-ephemeral-noreply | review |  | proposed | 2026-12-22T02:52:14Z | ni:///sha-256;RP2OPXLf-9gIZy_LniijzxRG_nKS8HydY9Yzx3Wid4E | denisurusov |

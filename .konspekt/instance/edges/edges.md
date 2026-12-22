@@ -639,3 +639,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-oracle | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-oracle-not-observer |  | proposed |
 | e-note-ephemeral-tokenshared | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-tokenization-rosetta-shared |  | proposed |
 | e-note-ephemeral-regnofinality | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-regulator-no-special-finality-rule |  | proposed |
+| e-note-ephemeral-noreply | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-no-reply-retry-then-offline |  | proposed |
