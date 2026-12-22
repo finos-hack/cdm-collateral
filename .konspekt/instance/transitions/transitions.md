@@ -2067,3 +2067,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-oracle | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
 | noteworthy:nw-statement-tokenization-rosetta-shared | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
 | edge:e-note-ephemeral-tokenshared | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| noteworthy:nw-decision-regulator-no-special-finality-rule | review |  | proposed | 2026-12-22T02:50:22Z | ni:///sha-256;ZUC_Nz4Z8-kH015jqz5A5ACpLzrXv148olumm1MdtV8 | denisurusov |
+| edge:e-note-ephemeral-regnofinality | review |  | proposed | 2026-12-22T02:50:22Z | ni:///sha-256;ZUC_Nz4Z8-kH015jqz5A5ACpLzrXv148olumm1MdtV8 | denisurusov |
