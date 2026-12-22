@@ -649,3 +649,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-recovery | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-recovery-from-n-minus-1 |  | proposed |
 | e-note-ephemeral-ccptriparty | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-ccp-triparty-custodian-functions |  | proposed |
 | e-note-ephemeral-rosettaaddonly | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-rosetta-add-only |  | proposed |
+| e-note-ephemeral-stepallowed | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-step-allowed-rosetta-function |  | proposed |

@@ -2092,3 +2092,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-ccptriparty | review |  | proposed | 2026-12-22T13:30:31Z | ni:///sha-256;twgDlPKw21SkcF8GkJ0mO0Zbz7nBgSglDpT9nXrU65E | denisurusov |
 | noteworthy:nw-decision-rosetta-add-only | review |  | proposed | 2026-12-22T15:59:30Z | ni:///sha-256;AReGcZzVpuLYtK1G6rtADvxz9OEZ_oECkWRMjs4ccAQ | denisurusov |
 | edge:e-note-ephemeral-rosettaaddonly | review |  | proposed | 2026-12-22T15:59:30Z | ni:///sha-256;AReGcZzVpuLYtK1G6rtADvxz9OEZ_oECkWRMjs4ccAQ | denisurusov |
+| noteworthy:nw-decision-step-allowed-rosetta-function | review |  | proposed | 2026-12-22T17:05:40Z | ni:///sha-256;fkkGm0lpsiOs0cyyOjIWLUaWqT1L1DXgcVrfs2y4mjs | denisurusov |
+| edge:e-note-ephemeral-stepallowed | review |  | proposed | 2026-12-22T17:05:40Z | ni:///sha-256;fkkGm0lpsiOs0cyyOjIWLUaWqT1L1DXgcVrfs2y4mjs | denisurusov |
