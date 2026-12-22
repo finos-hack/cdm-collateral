@@ -8,7 +8,7 @@ provenance:
   timestamp: 2026-12-22T03:35:43Z
   confidence: 0.9
 createdAt: 2026-12-22T03:35:43Z
-updatedAt: 2026-12-22T03:35:43Z
+updatedAt: 2026-12-22T03:38:24Z
 ```
 # Decision: a deal needs its transacting parties and at least one extra validator
 
@@ -17,4 +17,5 @@ least one extra validator. Read by the maintainer as: the deal goes offline
 (`nw-decision-no-reply-retry-then-offline`) when a transacting party or the last required extra validator does not
 reply, and a rejection counts the same whichever party type sends it.
 
-Open: whether one extra validator must be a regulator, as `nw-decision-regulator-observer-mandatory` says.
+Confirmed by the owner the same day: a regulator must still validate every deal
+(`nw-decision-regulator-observer-mandatory`), so it is always one of the extra validators.

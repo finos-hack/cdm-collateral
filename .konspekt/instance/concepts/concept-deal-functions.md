@@ -9,11 +9,12 @@ provenance:
   timestamp: 2026-12-22T03:35:43Z
   confidence: 0.9
 createdAt: 2026-12-22T03:35:43Z
-updatedAt: 2026-12-22T03:35:43Z
+updatedAt: 2026-12-22T03:38:24Z
 ```
 
 What a party does in a replicated deal, separate from what type of party it is.
 
+- **Observe:** have access to the deal's data. Every validator observes; an oracle does not.
 - **Transact:** send data and signals, sign steps, change the deal if all transacting parties agree. Banks and
   counterparties.
 - **Validate:** receive and replay every step, compare hashes, acknowledge or reject, keep a copy. Mandatory for

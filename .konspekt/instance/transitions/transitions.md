@@ -2077,3 +2077,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-ment-ephemeral-dealfunctions | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
 | edge:e-note-ephemeral-partyfunction | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
 | edge:e-note-ephemeral-extravalidator | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T03:38:24Z | ni:///sha-256;gBIIi2-YOJWrggN4RTld7NScVyZfQLsr6GiIkTj7H0A | denisurusov |
+| noteworthy:nw-decision-at-least-one-extra-validator | review | proposed | proposed | 2026-12-22T03:38:24Z | ni:///sha-256;gBIIi2-YOJWrggN4RTld7NScVyZfQLsr6GiIkTj7H0A | denisurusov |
