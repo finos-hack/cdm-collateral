@@ -2088,3 +2088,5 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-recovery-from-n-minus-1 | review |  | proposed | 2026-12-22T13:16:43Z | ni:///sha-256;QucwmrxaaDQS_YFbapNkZrttWwTUXOd7evgBIvLEvco | denisurusov |
 | edge:e-note-ephemeral-recovery | review |  | proposed | 2026-12-22T13:16:43Z | ni:///sha-256;QucwmrxaaDQS_YFbapNkZrttWwTUXOd7evgBIvLEvco | denisurusov |
 | noteworthy:nw-decision-rejected-by-all-or-limbo | review | proposed | proposed | 2026-12-22T13:23:47Z | ni:///sha-256;q7FFMHX9yxwe4KXDpbL-cBuMgBQR4RhSgGJrCH7y54Y | denisurusov |
+| noteworthy:nw-decision-ccp-triparty-custodian-functions | review |  | proposed | 2026-12-22T13:30:31Z | ni:///sha-256;twgDlPKw21SkcF8GkJ0mO0Zbz7nBgSglDpT9nXrU65E | denisurusov |
+| edge:e-note-ephemeral-ccptriparty | review |  | proposed | 2026-12-22T13:30:31Z | ni:///sha-256;twgDlPKw21SkcF8GkJ0mO0Zbz7nBgSglDpT9nXrU65E | denisurusov |

@@ -647,3 +647,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-offlineresume | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-offline-deal-resumes |  | proposed |
 | e-note-ephemeral-omnibus | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-omnibus-holding-ephemeral |  | proposed |
 | e-note-ephemeral-recovery | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-recovery-from-n-minus-1 |  | proposed |
+| e-note-ephemeral-ccptriparty | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-ccp-triparty-custodian-functions |  | proposed |
