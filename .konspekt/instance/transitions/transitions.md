@@ -2112,3 +2112,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-agreementeverywhere | review |  | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
 | noteworthy:nw-statement-test-result-mechanism | review | proposed | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
 | concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| noteworthy:nw-decision-substitution-one-step | review |  | proposed | 2026-12-22T18:11:25Z | ni:///sha-256;YGYmFfIoJDnrCQckoB3WardfRDhvLSQP_n2VtcJL4MI | denisurusov |
+| edge:e-note-ephemeral-substitution | review |  | proposed | 2026-12-22T18:11:25Z | ni:///sha-256;YGYmFfIoJDnrCQckoB3WardfRDhvLSQP_n2VtcJL4MI | denisurusov |
