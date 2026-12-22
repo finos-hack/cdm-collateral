@@ -2103,3 +2103,7 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-refuseamend | review |  | proposed | 2026-12-22T17:21:11Z | ni:///sha-256;-EQA22CpF2W7hDK6Pkt9gw5bblPNS8Ia8CUqqFtsVQI | denisurusov |
 | edge:e-sup-refuseamend-amendall | review |  | proposed | 2026-12-22T17:21:11Z | ni:///sha-256;-EQA22CpF2W7hDK6Pkt9gw5bblPNS8Ia8CUqqFtsVQI | denisurusov |
 | concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T17:21:11Z | ni:///sha-256;-EQA22CpF2W7hDK6Pkt9gw5bblPNS8Ia8CUqqFtsVQI | denisurusov |
+| noteworthy:nw-decision-signed-test-results | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
+| edge:e-note-ephemeral-testresults | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
+| noteworthy:nw-statement-test-result-mechanism | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
+| edge:e-note-ephemeral-testmechanism | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
