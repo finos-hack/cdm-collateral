@@ -640,3 +640,6 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-tokenshared | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-tokenization-rosetta-shared |  | proposed |
 | e-note-ephemeral-regnofinality | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-regulator-no-special-finality-rule |  | proposed |
 | e-note-ephemeral-noreply | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-no-reply-retry-then-offline |  | proposed |
+| e-ment-ephemeral-dealfunctions | mentions | node:investigation-ephemeral-deal-replication | concept:concept-deal-functions |  | proposed |
+| e-note-ephemeral-partyfunction | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-party-type-separate-from-function |  | proposed |
+| e-note-ephemeral-extravalidator | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-at-least-one-extra-validator |  | proposed |

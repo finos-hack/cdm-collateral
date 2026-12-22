@@ -1,0 +1,24 @@
+```yaml
+id: concept-deal-functions
+label: Functions in a deal
+aliases: [deal function, validator, extra validator, transacting party]
+review: proposed
+provenance:
+  conversationId: ephemeral-deal-replication
+  sourceRef: ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ
+  timestamp: 2026-12-22T03:35:43Z
+  confidence: 0.9
+createdAt: 2026-12-22T03:35:43Z
+updatedAt: 2026-12-22T03:35:43Z
+```
+
+What a party does in a replicated deal, separate from what type of party it is.
+
+- **Transact:** send data and signals, sign steps, change the deal if all transacting parties agree. Banks and
+  counterparties.
+- **Validate:** receive and replay every step, compare hashes, acknowledge or reject, keep a copy. Mandatory for
+  transacting parties; also done by regulators and custodians. A validator that does not transact is an extra
+  validator.
+- **Supply data:** provide signed inputs. Oracles.
+- **Carry out instructions:** move or lock collateral after a final step and confirm it. Holders of record and
+  triparty agents.

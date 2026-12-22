@@ -2071,3 +2071,9 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-regnofinality | review |  | proposed | 2026-12-22T02:50:22Z | ni:///sha-256;ZUC_Nz4Z8-kH015jqz5A5ACpLzrXv148olumm1MdtV8 | denisurusov |
 | noteworthy:nw-decision-no-reply-retry-then-offline | review |  | proposed | 2026-12-22T02:52:14Z | ni:///sha-256;RP2OPXLf-9gIZy_LniijzxRG_nKS8HydY9Yzx3Wid4E | denisurusov |
 | edge:e-note-ephemeral-noreply | review |  | proposed | 2026-12-22T02:52:14Z | ni:///sha-256;RP2OPXLf-9gIZy_LniijzxRG_nKS8HydY9Yzx3Wid4E | denisurusov |
+| concept:concept-deal-functions | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| noteworthy:nw-decision-party-type-separate-from-function | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| noteworthy:nw-decision-at-least-one-extra-validator | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| edge:e-ment-ephemeral-dealfunctions | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| edge:e-note-ephemeral-partyfunction | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| edge:e-note-ephemeral-extravalidator | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
