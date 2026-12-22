@@ -2097,3 +2097,5 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-window-and-retries-per-deal | review |  | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
 | edge:e-note-ephemeral-windowretries | review |  | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
 | noteworthy:nw-decision-rosetta-add-only | review | proposed | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
+| noteworthy:nw-decision-amend-and-resend | review |  | proposed | 2026-12-22T17:18:13Z | ni:///sha-256;OAhbcL4yV8cgSTNY3R70cTxd8hG3xhjk-7a2-pWu_0o | denisurusov |
+| edge:e-note-ephemeral-amendresend | review |  | proposed | 2026-12-22T17:18:13Z | ni:///sha-256;OAhbcL4yV8cgSTNY3R70cTxd8hG3xhjk-7a2-pWu_0o | denisurusov |
