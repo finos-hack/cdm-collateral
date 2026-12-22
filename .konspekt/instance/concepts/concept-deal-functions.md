@@ -9,7 +9,7 @@ provenance:
   timestamp: 2026-12-22T03:35:43Z
   confidence: 0.9
 createdAt: 2026-12-22T03:35:43Z
-updatedAt: 2026-12-22T17:21:11Z
+updatedAt: 2026-12-22T18:07:28Z
 ```
 
 What a party does in a replicated deal, separate from what type of party it is.
@@ -25,4 +25,5 @@ What a party does in a replicated deal, separate from what type of party it is.
   triparty agents.
 
 **Agreement rule.** All transacting parties (or all other transacting parties, for recovery) plus at least one extra
-validator. Used for a step becoming final, recovery of a lost copy, and amendments including changes of logic.
+validator. Applies to every deal-impacting matter (owner, 2026-12-22): a step becoming final, recovery of a lost copy,
+amendments including changes of logic, and signed test results.

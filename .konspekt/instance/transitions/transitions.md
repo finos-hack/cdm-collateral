@@ -2107,3 +2107,8 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-testresults | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
 | noteworthy:nw-statement-test-result-mechanism | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
 | edge:e-note-ephemeral-testmechanism | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
+| noteworthy:nw-constraint-agreement-rule-everywhere | review |  | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| noteworthy:nw-constraint-agreement-rule-everywhere | status |  | active | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| edge:e-note-ephemeral-agreementeverywhere | review |  | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| noteworthy:nw-statement-test-result-mechanism | review | proposed | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |

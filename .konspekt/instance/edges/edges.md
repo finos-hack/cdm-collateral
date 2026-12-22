@@ -656,3 +656,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-sup-refuseamend-amendall | supersedes | noteworthy:nw-decision-validators-may-refuse-amendment | noteworthy:nw-decision-amendment-all-participants |  | proposed |
 | e-note-ephemeral-testresults | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-signed-test-results |  | proposed |
 | e-note-ephemeral-testmechanism | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-test-result-mechanism |  | proposed |
+| e-note-ephemeral-agreementeverywhere | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-constraint-agreement-rule-everywhere |  | proposed |
