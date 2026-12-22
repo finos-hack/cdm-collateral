@@ -2094,3 +2094,6 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-rosettaaddonly | review |  | proposed | 2026-12-22T15:59:30Z | ni:///sha-256;AReGcZzVpuLYtK1G6rtADvxz9OEZ_oECkWRMjs4ccAQ | denisurusov |
 | noteworthy:nw-decision-step-allowed-rosetta-function | review |  | proposed | 2026-12-22T17:05:40Z | ni:///sha-256;fkkGm0lpsiOs0cyyOjIWLUaWqT1L1DXgcVrfs2y4mjs | denisurusov |
 | edge:e-note-ephemeral-stepallowed | review |  | proposed | 2026-12-22T17:05:40Z | ni:///sha-256;fkkGm0lpsiOs0cyyOjIWLUaWqT1L1DXgcVrfs2y4mjs | denisurusov |
+| noteworthy:nw-decision-window-and-retries-per-deal | review |  | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
+| edge:e-note-ephemeral-windowretries | review |  | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
+| noteworthy:nw-decision-rosetta-add-only | review | proposed | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
