@@ -9,7 +9,7 @@ provenance:
   timestamp: 2026-12-22T03:35:43Z
   confidence: 0.9
 createdAt: 2026-12-22T03:35:43Z
-updatedAt: 2026-12-22T03:38:24Z
+updatedAt: 2026-12-22T17:21:11Z
 ```
 
 What a party does in a replicated deal, separate from what type of party it is.
@@ -23,3 +23,6 @@ What a party does in a replicated deal, separate from what type of party it is.
 - **Supply data:** provide signed inputs. Oracles.
 - **Carry out instructions:** move or lock collateral after a final step and confirm it. Holders of record and
   triparty agents.
+
+**Agreement rule.** All transacting parties (or all other transacting parties, for recovery) plus at least one extra
+validator. Used for a step becoming final, recovery of a lost copy, and amendments including changes of logic.

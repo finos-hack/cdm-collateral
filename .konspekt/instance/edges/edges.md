@@ -652,3 +652,5 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-stepallowed | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-step-allowed-rosetta-function |  | proposed |
 | e-note-ephemeral-windowretries | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-window-and-retries-per-deal |  | proposed |
 | e-note-ephemeral-amendresend | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-amend-and-resend |  | proposed |
+| e-note-ephemeral-refuseamend | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-validators-may-refuse-amendment |  | proposed |
+| e-sup-refuseamend-amendall | supersedes | noteworthy:nw-decision-validators-may-refuse-amendment | noteworthy:nw-decision-amendment-all-participants |  | proposed |
