@@ -643,3 +643,6 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-ment-ephemeral-dealfunctions | mentions | node:investigation-ephemeral-deal-replication | concept:concept-deal-functions |  | proposed |
 | e-note-ephemeral-partyfunction | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-party-type-separate-from-function |  | proposed |
 | e-note-ephemeral-extravalidator | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-at-least-one-extra-validator |  | proposed |
+| e-note-ephemeral-observevalidate | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-observe-only-with-validate |  | proposed |
+| e-note-ephemeral-offlineresume | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-offline-deal-resumes |  | proposed |
+| e-note-ephemeral-omnibus | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-omnibus-holding-ephemeral |  | proposed |

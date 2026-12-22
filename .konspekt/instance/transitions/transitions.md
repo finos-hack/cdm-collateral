@@ -2079,3 +2079,9 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-extravalidator | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
 | concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T03:38:24Z | ni:///sha-256;gBIIi2-YOJWrggN4RTld7NScVyZfQLsr6GiIkTj7H0A | denisurusov |
 | noteworthy:nw-decision-at-least-one-extra-validator | review | proposed | proposed | 2026-12-22T03:38:24Z | ni:///sha-256;gBIIi2-YOJWrggN4RTld7NScVyZfQLsr6GiIkTj7H0A | denisurusov |
+| noteworthy:nw-decision-observe-only-with-validate | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| edge:e-note-ephemeral-observevalidate | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| noteworthy:nw-decision-offline-deal-resumes | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| edge:e-note-ephemeral-offlineresume | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| noteworthy:nw-decision-omnibus-holding-ephemeral | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| edge:e-note-ephemeral-omnibus | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
