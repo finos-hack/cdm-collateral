@@ -2134,3 +2134,5 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-test-result-mechanism-ctrf-intoto | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
 | edge:e-note-ephemeral-testformats | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
 | edge:e-sup-testformats-testmechanism | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
+| noteworthy:nw-decision-transport-direct-mtls | review |  | proposed | 2026-12-23T12:32:33Z | ni:///sha-256;dwNRWesGUV3zcY9dkjbkU3hPeiKIb9p4GYZXPLossuY | denisurusov |
+| edge:e-note-ephemeral-transport | review |  | proposed | 2026-12-23T12:32:33Z | ni:///sha-256;dwNRWesGUV3zcY9dkjbkU3hPeiKIb9p4GYZXPLossuY | denisurusov |
