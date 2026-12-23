@@ -668,3 +668,5 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-testformats | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-test-result-mechanism-ctrf-intoto |  | proposed |
 | e-sup-testformats-testmechanism | supersedes | noteworthy:nw-decision-test-result-mechanism-ctrf-intoto | noteworthy:nw-statement-test-result-mechanism |  | proposed |
 | e-note-ephemeral-transport | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-transport-direct-mtls |  | proposed |
+| e-note-ephemeral-msgformat | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-message-format-dsse |  | proposed |
+| e-note-ephemeral-addressing | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-addressing-in-opening-state |  | proposed |

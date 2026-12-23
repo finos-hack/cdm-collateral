@@ -2136,3 +2136,7 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-sup-testformats-testmechanism | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
 | noteworthy:nw-decision-transport-direct-mtls | review |  | proposed | 2026-12-23T12:32:33Z | ni:///sha-256;dwNRWesGUV3zcY9dkjbkU3hPeiKIb9p4GYZXPLossuY | denisurusov |
 | edge:e-note-ephemeral-transport | review |  | proposed | 2026-12-23T12:32:33Z | ni:///sha-256;dwNRWesGUV3zcY9dkjbkU3hPeiKIb9p4GYZXPLossuY | denisurusov |
+| noteworthy:nw-decision-message-format-dsse | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
+| edge:e-note-ephemeral-msgformat | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
+| noteworthy:nw-decision-addressing-in-opening-state | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
+| edge:e-note-ephemeral-addressing | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
