@@ -2121,3 +2121,6 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-p256 | review |  | proposed | 2026-12-23T01:01:35Z | ni:///sha-256;t8rAvz_j0l6pHtMp6jDTzJRvBv3bdRaSRhjP6JVU43w | denisurusov |
 | noteworthy:nw-decision-hash-java-implementations-finos | review |  | proposed | 2026-12-23T01:06:00Z | ni:///sha-256;LUs3PFprTm3Jml9xDhwvSq2JhnvIg7gMfgKakyAIXbU | denisurusov |
 | edge:e-note-ephemeral-javafinos | review |  | proposed | 2026-12-23T01:06:00Z | ni:///sha-256;LUs3PFprTm3Jml9xDhwvSq2JhnvIg7gMfgKakyAIXbU | denisurusov |
+| noteworthy:nw-decision-list-order-preserved | review |  | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
+| edge:e-note-ephemeral-listpreserved | review |  | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
+| noteworthy:nw-decision-cdm-json-canonical-rules | review | proposed | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
