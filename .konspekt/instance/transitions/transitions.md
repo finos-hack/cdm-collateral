@@ -2140,3 +2140,7 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-msgformat | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
 | noteworthy:nw-decision-addressing-in-opening-state | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
 | edge:e-note-ephemeral-addressing | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
+| noteworthy:nw-decision-party-storage | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
+| edge:e-note-ephemeral-storage | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
+| noteworthy:nw-decision-lost-or-compromised-key | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
+| edge:e-note-ephemeral-lostkey | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
