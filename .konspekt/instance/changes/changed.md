@@ -2168,3 +2168,4 @@ excluded.
 | investigation-onchain-data-protection | 0b9ee209ebc91b655cec881065ba1f9e63bf8140 | docs/architecture/OnChain-Privacy-Design-v1.15.docx | 2026-12-20T16:03:55Z |
 | investigation-onchain-data-protection | 0b9ee209ebc91b655cec881065ba1f9e63bf8140 | docs/index.html | 2026-12-20T16:03:55Z |
 | investigation-onchain-data-protection | 0b9ee209ebc91b655cec881065ba1f9e63bf8140 | docs/presentations/intro_deck/slides/privacy.html | 2026-12-20T16:03:55Z |
+| investigation-ephemeral-deal-replication | 0f9681fecdc0db6878be21e1f3505819db29083a | docs/architecture/ephemeral-deal-replication.md | 2026-12-23T18:06:17Z |

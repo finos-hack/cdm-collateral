@@ -2,10 +2,10 @@
 id: artifact-ephemeral-deal-replication-design
 name: Ephemeral deal replication, off-chain privacy design for collateral deals
 kind: doc
-location: "claude.ai Project 'CDM collateral': claude/ephemeral-deal-replication.md"
-version: draft 2026-12-20
+location: "docs/architecture/ephemeral-deal-replication.md (copy as claude.ai Project doc claude/ephemeral-deal-replication.md)"
+version: "1, 2026-12-23"
 createdAt: 2026-12-20T17:35:44Z
-updatedAt: 2026-12-23T18:06:06Z
+updatedAt: 2026-12-23T18:06:17Z
 review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
@@ -13,10 +13,10 @@ provenance:
   timestamp: 2026-12-20T17:35:44Z
   confidence: 0.8
 ```
-# Artifact: ephemeral deal replication design
+# Artifact: design #3, ephemeral deal replication
 
-Markdown design document kept as a project doc in the claude.ai Project, not in this repository. Sections: scope,
-parties, what is hashed (the spec), the step protocol (opening, each step, finality and equivocation, who may
-propose, state and sessions), keys, disputes and evidence, comparison with the on-chain design, related designs (Corda,
-Paladin Pente), open items. Written 2026-12-20. The tokenization combination and the comparison with Word version 1.15
-are in the conversation only (`nw-statement-ephemeral-tokenized-assets`, `nw-statement-ephemeral-vs-v1-15`).
+Clean design document, version 1 (2026-12-23), rewritten from the requirements and the accepted decisions of
+`investigation-ephemeral-deal-replication`: principles, party types and functions, Rosetta and the spec hash, opening,
+steps and finality, rejection and cancellation, amendments and signed test results, change of parties, collateral and
+tokens, transport, keys, storage and recovery, relation to designs #1 and #2, open items. Replaces the draft of
+2026-12-20.
