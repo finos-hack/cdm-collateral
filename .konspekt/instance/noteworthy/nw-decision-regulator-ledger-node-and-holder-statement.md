@@ -8,7 +8,7 @@ provenance:
   timestamp: 2026-12-23T00:55:33Z
   confidence: 0.7
 createdAt: 2026-12-23T00:55:33Z
-updatedAt: 2026-12-23T00:55:33Z
+updatedAt: 2026-12-23T00:58:07Z
 ```
 # Decision: the regulator reads token ledgers through its own read-only node and checks holders' statements against them
 
@@ -17,5 +17,6 @@ report. Each holder of record states, per token, the total of its books and its 
 the balances itself through a read-only node on each token ledger and compares. This replaces, for design #3, the
 daily books-to-balance proof of section 11.7 of `artifact-onchain-privacy-design`.
 
-Open: how often the holder's statement is sent now that the regulator can read balances at any time; and whether the
-statement is a report outside any one deal (maintainer's suggestion) rather than a deal step under the agreement rule.
+Settled by the owner later the same day (source `ni:///sha-256;KvQcDE753w8CnVdORJ4W_Pec5Fu9QuCFVPH3eN_aB3k`): the holder sends an updated statement for a token
+whenever its books for that token change, and the regulator can also ask for one at any time. The statement is not
+part of any deal; it is a report from the holder to the regulator, outside the agreement rule.
