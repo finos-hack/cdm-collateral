@@ -421,3 +421,5 @@ yet. `landed` is the default-branch commit that carries the change; `match` is
 | https://github.com/finos-hack/cdm-collateral/pull/101 | merged | 1ae7937d70b08dc98891448efdc9bdfb95943de1 | 01b5af9a8b84670f6a327c0d816fedcbaa7d3039 | 2026-12-20T15:32:41Z | 01b5af9a8b84670f6a327c0d816fedcbaa7d3039 | same |
 | https://github.com/finos-hack/cdm-collateral/pull/102 | merged | 5fa7ab7acc278135a87e2cd381185d1bf9137ff3 | 73d4b3e5c8af84a0edd783be951a454dd3c9a4a6 | 2026-12-20T15:35:11Z | 73d4b3e5c8af84a0edd783be951a454dd3c9a4a6 | same |
 |  | direct |  | 0b9ee209ebc91b655cec881065ba1f9e63bf8140 | 2026-12-20T16:03:55Z | 0b9ee209ebc91b655cec881065ba1f9e63bf8140 | same |
+| https://github.com/finos-hack/cdm-collateral/pull/104 | merged | 5a08350fc0105d409dfbaec8cdd8e994062bccf0 | 0f9681fecdc0db6878be21e1f3505819db29083a | 2026-12-23T20:19:35Z | 0f9681fecdc0db6878be21e1f3505819db29083a | same |
+| https://github.com/finos-hack/cdm-collateral/pull/104 | merged | 5a08350fc0105d409dfbaec8cdd8e994062bccf0 | 2d4e867da42a5ceb18f7fec01fec8871bd294d01 | 2026-12-23T20:19:35Z | 2d4e867da42a5ceb18f7fec01fec8871bd294d01 | same |
