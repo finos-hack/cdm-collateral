@@ -2128,3 +2128,6 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-rosetta-deal-logic | review | proposed | proposed | 2026-12-23T02:45:41Z | ni:///sha-256;2_qupngiTsFs0Xo6ZWdOaergdRf7t5QRfR-EvncaPU0 | denisurusov |
 | noteworthy:nw-decision-recovery-mismatch-cancels-deal | review |  | proposed | 2026-12-23T03:43:48Z | ni:///sha-256;xbbpvLAF756zgodza3dLGWbiPXvVbsLFRs-cQMmU5HA | denisurusov |
 | edge:e-note-ephemeral-recoverycancel | review |  | proposed | 2026-12-23T03:43:48Z | ni:///sha-256;xbbpvLAF756zgodza3dLGWbiPXvVbsLFRs-cQMmU5HA | denisurusov |
+| noteworthy:nw-decision-unresolved-disagreement-cancels | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |
+| edge:e-note-ephemeral-disagreecancel | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |
+| edge:e-sup-disagreecancel-limbo | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |

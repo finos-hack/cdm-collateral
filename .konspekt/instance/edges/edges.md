@@ -663,3 +663,5 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-javafinos | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-hash-java-implementations-finos |  | proposed |
 | e-note-ephemeral-listpreserved | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-list-order-preserved |  | proposed |
 | e-note-ephemeral-recoverycancel | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-recovery-mismatch-cancels-deal |  | proposed |
+| e-note-ephemeral-disagreecancel | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-unresolved-disagreement-cancels |  | proposed |
+| e-sup-disagreecancel-limbo | supersedes | noteworthy:nw-decision-unresolved-disagreement-cancels | noteworthy:nw-decision-rejected-by-all-or-limbo |  | proposed |
