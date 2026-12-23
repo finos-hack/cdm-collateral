@@ -673,3 +673,10 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-storage | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-party-storage |  | proposed |
 | e-note-ephemeral-lostkey | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-lost-or-compromised-key |  | proposed |
 | e-note-ephemeral-changeofparties | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-change-of-parties-close-reopen |  | proposed |
+| e-note-ephemeral-nosalt | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-no-salt |  | proposed |
+| e-note-ephemeral-oraclekey | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-oracle-key-in-opening-state |  | proposed |
+| e-note-ephemeral-windowdefault | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-window-default-ten-minutes |  | proposed |
+| e-sup-dealfunctions-participantobserver | supersedes | concept:concept-deal-functions | concept:concept-deal-participant-observer |  | proposed |
+| e-sup-listpreserved-listreference | supersedes | noteworthy:nw-decision-list-order-preserved | noteworthy:nw-decision-list-order-from-reference |  | proposed |
+| e-sup-extravalidator-regvalidator | supersedes | noteworthy:nw-decision-at-least-one-extra-validator | noteworthy:nw-assumption-regulator-validator-service |  | proposed |
+| e-sup-omnibus-tokenized | supersedes | noteworthy:nw-decision-omnibus-holding-ephemeral | noteworthy:nw-statement-ephemeral-tokenized-assets |  | proposed |

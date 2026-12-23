@@ -8,11 +8,11 @@ provenance:
   timestamp: 2026-12-23T13:30:29Z
   confidence: 0.85
 createdAt: 2026-12-23T13:30:29Z
-updatedAt: 2026-12-23T13:30:29Z
+updatedAt: 2026-12-23T18:03:52Z
 ```
 # Decision: what each party stores and how it exports it; the storage technology is each party's choice
 
-Agreed by the project owner (2026-12-23). Each party keeps, per deal: the current state and its salt; every signed
+Agreed by the project owner (2026-12-23). Each party keeps, per deal: the current state; every signed
 message in order (steps, acknowledgements, rejections, cancellation records); test results; and the Rosetta and Java
 source the deal's hashes refer to. The store is append-only until the retention period ends, encrypted at rest with
 the key in the party's HSM, and re-verified (hash chain and signatures) on start-up. The export format, used for

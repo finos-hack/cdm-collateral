@@ -2146,3 +2146,18 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-lostkey | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
 | noteworthy:nw-decision-change-of-parties-close-reopen | review |  | proposed | 2026-12-23T16:38:41Z | ni:///sha-256;kI7IMKqqWfWhrGsfrW-wE0VkO-NjA4OmTN13k18D41w | denisurusov |
 | edge:e-note-ephemeral-changeofparties | review |  | proposed | 2026-12-23T16:38:41Z | ni:///sha-256;kI7IMKqqWfWhrGsfrW-wE0VkO-NjA4OmTN13k18D41w | denisurusov |
+| noteworthy:nw-decision-no-salt | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-oracle-key-in-opening-state | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-window-default-ten-minutes | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-nosalt | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-oraclekey | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-windowdefault | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-dealfunctions-participantobserver | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-listpreserved-listreference | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-extravalidator-regvalidator | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-omnibus-tokenized | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-canonical-serialization-rfc8785 | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-change-of-parties-close-reopen | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-ephemeral-deal-replication | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-party-storage | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-window-and-retries-per-deal | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
