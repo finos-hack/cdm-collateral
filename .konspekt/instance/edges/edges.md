@@ -665,3 +665,5 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-recoverycancel | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-recovery-mismatch-cancels-deal |  | proposed |
 | e-note-ephemeral-disagreecancel | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-unresolved-disagreement-cancels |  | proposed |
 | e-sup-disagreecancel-limbo | supersedes | noteworthy:nw-decision-unresolved-disagreement-cancels | noteworthy:nw-decision-rejected-by-all-or-limbo |  | proposed |
+| e-note-ephemeral-testformats | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-test-result-mechanism-ctrf-intoto |  | proposed |
+| e-sup-testformats-testmechanism | supersedes | noteworthy:nw-decision-test-result-mechanism-ctrf-intoto | noteworthy:nw-statement-test-result-mechanism |  | proposed |

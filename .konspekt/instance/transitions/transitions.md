@@ -2131,3 +2131,6 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-unresolved-disagreement-cancels | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |
 | edge:e-note-ephemeral-disagreecancel | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |
 | edge:e-sup-disagreecancel-limbo | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |
+| noteworthy:nw-decision-test-result-mechanism-ctrf-intoto | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
+| edge:e-note-ephemeral-testformats | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
+| edge:e-sup-testformats-testmechanism | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
