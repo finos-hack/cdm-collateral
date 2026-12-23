@@ -660,3 +660,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-substitution | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-substitution-one-step |  | proposed |
 | e-note-ephemeral-regledger | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-regulator-ledger-node-and-holder-statement |  | proposed |
 | e-note-ephemeral-p256 | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-p256-signatures-key-exchange |  | proposed |
+| e-note-ephemeral-javafinos | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-hash-java-implementations-finos |  | proposed |

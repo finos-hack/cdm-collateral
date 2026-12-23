@@ -2119,3 +2119,5 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-regulator-ledger-node-and-holder-statement | review | proposed | proposed | 2026-12-23T00:58:07Z | ni:///sha-256;KvQcDE753w8CnVdORJ4W_Pec5Fu9QuCFVPH3eN_aB3k | denisurusov |
 | noteworthy:nw-decision-p256-signatures-key-exchange | review |  | proposed | 2026-12-23T01:01:35Z | ni:///sha-256;t8rAvz_j0l6pHtMp6jDTzJRvBv3bdRaSRhjP6JVU43w | denisurusov |
 | edge:e-note-ephemeral-p256 | review |  | proposed | 2026-12-23T01:01:35Z | ni:///sha-256;t8rAvz_j0l6pHtMp6jDTzJRvBv3bdRaSRhjP6JVU43w | denisurusov |
+| noteworthy:nw-decision-hash-java-implementations-finos | review |  | proposed | 2026-12-23T01:06:00Z | ni:///sha-256;LUs3PFprTm3Jml9xDhwvSq2JhnvIg7gMfgKakyAIXbU | denisurusov |
+| edge:e-note-ephemeral-javafinos | review |  | proposed | 2026-12-23T01:06:00Z | ni:///sha-256;LUs3PFprTm3Jml9xDhwvSq2JhnvIg7gMfgKakyAIXbU | denisurusov |
