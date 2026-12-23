@@ -2124,3 +2124,4 @@ into state history — an instance without it is v1-conformant and records none.
 | noteworthy:nw-decision-list-order-preserved | review |  | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
 | edge:e-note-ephemeral-listpreserved | review |  | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
 | noteworthy:nw-decision-cdm-json-canonical-rules | review | proposed | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
+| noteworthy:nw-decision-hash-java-implementations-finos | review | proposed | proposed | 2026-12-23T02:44:59Z | ni:///sha-256;GSXK70DZBDRp8IfH5KXfrZEF55GknPjlrByAn_7AqCA | denisurusov |
