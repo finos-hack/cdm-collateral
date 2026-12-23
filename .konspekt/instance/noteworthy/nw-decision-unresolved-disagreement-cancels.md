@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-unresolved-disagreement-cancels
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U
   timestamp: 2026-12-23T03:48:01Z
   confidence: 0.85
 createdAt: 2026-12-23T03:48:01Z
-updatedAt: 2026-12-23T03:48:01Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: an unresolved disagreement cancels the deal after a fix period (default 24 hours, set per deal)
 

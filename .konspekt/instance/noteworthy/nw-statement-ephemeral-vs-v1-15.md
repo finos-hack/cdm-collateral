@@ -1,14 +1,14 @@
 ```yaml
 id: nw-statement-ephemeral-vs-v1-15
 kind: statement
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg
   timestamp: 2026-12-20T17:35:44Z
   confidence: 0.65
 createdAt: 2026-12-20T17:35:44Z
-updatedAt: 2026-12-20T17:35:44Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Statement (maintainer): ephemeral replication compared with Word version 1.15 of the on-chain design
 

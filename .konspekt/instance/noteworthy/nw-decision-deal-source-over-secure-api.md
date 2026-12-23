@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-deal-source-over-secure-api
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE
   timestamp: 2026-12-21T21:08:05Z
   confidence: 0.8
 createdAt: 2026-12-21T21:08:05Z
-updatedAt: 2026-12-21T21:08:05Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: deal-specific Rosetta source is sent with its hash over secure APIs, not kept in a repository
 

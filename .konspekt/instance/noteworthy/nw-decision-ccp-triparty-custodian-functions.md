@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-ccp-triparty-custodian-functions
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;twgDlPKw21SkcF8GkJ0mO0Zbz7nBgSglDpT9nXrU65E
   timestamp: 2026-12-22T13:30:31Z
   confidence: 0.85
 createdAt: 2026-12-22T13:30:31Z
-updatedAt: 2026-12-22T13:30:31Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: functions of the CCP, the triparty agent and the custodian
 

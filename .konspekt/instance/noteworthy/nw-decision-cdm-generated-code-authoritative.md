@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-cdm-generated-code-authoritative
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;UL_PmkwCPqZzCI2Oe7pElIro__R2OaOu53Qqoxvm4H4
   timestamp: 2026-12-20T18:50:04Z
   confidence: 0.85
 createdAt: 2026-12-20T18:50:04Z
-updatedAt: 2026-12-20T18:50:04Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: the code generated from the CDM release is the authoritative reference for disputes
 

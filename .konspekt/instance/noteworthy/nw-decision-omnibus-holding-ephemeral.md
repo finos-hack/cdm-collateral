@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-omnibus-holding-ephemeral
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4
   timestamp: 2026-12-22T03:40:24Z
   confidence: 0.9
 createdAt: 2026-12-22T03:40:24Z
-updatedAt: 2026-12-22T03:40:24Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: pledged tokens sit in the holder of record's omnibus account, as in the on-chain design
 

@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-ephemeral-deal-replication
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg
   timestamp: 2026-12-20T17:35:44Z
   confidence: 0.75
 createdAt: 2026-12-20T17:35:44Z
-updatedAt: 2026-12-23T18:03:52Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: deal privacy by off-chain replication among the deal's parties
 

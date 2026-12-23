@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-hash-java-implementations-finos
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;LUs3PFprTm3Jml9xDhwvSq2JhnvIg7gMfgKakyAIXbU
   timestamp: 2026-12-23T01:06:00Z
   confidence: 0.85
 createdAt: 2026-12-23T01:06:00Z
-updatedAt: 2026-12-23T02:44:59Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: the spec hash also covers the Java source of code-implemented functions, which must live in FINOS repositories
 

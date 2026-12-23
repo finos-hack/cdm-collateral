@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-test-result-mechanism-ctrf-intoto
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI
   timestamp: 2026-12-23T04:23:16Z
   confidence: 0.85
 createdAt: 2026-12-23T04:23:16Z
-updatedAt: 2026-12-23T04:23:16Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: test-result mechanism, with CTRF results in a signed in-toto statement
 

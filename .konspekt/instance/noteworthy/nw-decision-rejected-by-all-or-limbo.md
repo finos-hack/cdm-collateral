@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-rejected-by-all-or-limbo
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;my11-skworzxkB8vDZcG7xv7q9-Lgr07WPmjwk5riVQ
   timestamp: 2026-12-21T22:10:13Z
   confidence: 0.8
 createdAt: 2026-12-21T22:10:13Z
-updatedAt: 2026-12-22T13:23:47Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: a rejection is shared by all, or the deal stays in limbo; everyone keeps the latest agreed snapshot
 

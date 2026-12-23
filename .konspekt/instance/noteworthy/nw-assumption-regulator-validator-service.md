@@ -2,14 +2,14 @@
 id: nw-assumption-regulator-validator-service
 kind: assumption
 status: unvalidated
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg
   timestamp: 2026-12-20T17:35:44Z
   confidence: 0.6
 createdAt: 2026-12-20T17:35:44Z
-updatedAt: 2026-12-20T17:35:44Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Assumption: the regulator, or another third party, can run an always-on validator service
 

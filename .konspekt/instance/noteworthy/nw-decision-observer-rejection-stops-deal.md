@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-observer-rejection-stops-deal
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;kO_-_akJrFFMmhmlEUM32ErfA5mX5hUqvgyly0CZy2g
   timestamp: 2026-12-20T18:32:02Z
   confidence: 0.75
 createdAt: 2026-12-20T18:32:02Z
-updatedAt: 2026-12-20T18:32:02Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: a step that breaks the spec stops the deal, by observer rejection
 

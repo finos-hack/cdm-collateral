@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-no-salt
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4
   timestamp: 2026-12-23T18:03:52Z
   confidence: 0.85
 createdAt: 2026-12-23T18:03:52Z
-updatedAt: 2026-12-23T18:03:52Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: state commitments in design #3 are not salted
 

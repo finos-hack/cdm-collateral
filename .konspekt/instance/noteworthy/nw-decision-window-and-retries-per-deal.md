@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-window-and-retries-per-deal
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k
   timestamp: 2026-12-22T17:09:34Z
   confidence: 0.85
 createdAt: 2026-12-22T17:09:34Z
-updatedAt: 2026-12-23T18:03:52Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: the rejection window and the retries are set per deal at opening; the window ends early when all have answered
 

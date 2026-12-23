@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-spec-manifest-contents
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E
   timestamp: 2026-12-21T03:12:01Z
   confidence: 0.85
 createdAt: 2026-12-21T03:12:01Z
-updatedAt: 2026-12-21T03:12:01Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: the spec manifest lists the Rosetta sources, the generator version and the built jars; the jars are authoritative
 

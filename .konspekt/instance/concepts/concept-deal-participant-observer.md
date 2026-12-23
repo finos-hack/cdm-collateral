@@ -2,14 +2,14 @@
 id: concept-deal-participant-observer
 label: Deal participant and deal observer
 aliases: [deal participant, deal observer, deal roles, content observer]
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E
   timestamp: 2026-12-20T18:26:07Z
   confidence: 0.85
 createdAt: 2026-12-20T18:26:07Z
-updatedAt: 2026-12-20T18:26:07Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 Two roles in a replicated deal (project owner, 2026-12-20).
 

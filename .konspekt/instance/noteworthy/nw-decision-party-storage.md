@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-party-storage
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4
   timestamp: 2026-12-23T13:30:29Z
   confidence: 0.85
 createdAt: 2026-12-23T13:30:29Z
-updatedAt: 2026-12-23T18:03:52Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: what each party stores and how it exports it; the storage technology is each party's choice
 

@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-party-type-separate-from-function
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ
   timestamp: 2026-12-22T03:35:43Z
   confidence: 0.9
 createdAt: 2026-12-22T03:35:43Z
-updatedAt: 2026-12-22T03:35:43Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: party type and function in a deal are separate
 

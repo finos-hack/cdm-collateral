@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-substitution-one-step
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;YGYmFfIoJDnrCQckoB3WardfRDhvLSQP_n2VtcJL4MI
   timestamp: 2026-12-22T18:11:25Z
   confidence: 0.85
 createdAt: 2026-12-22T18:11:25Z
-updatedAt: 2026-12-22T18:11:25Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: a substitution is one step and the holder books both legs together, as in the on-chain design
 

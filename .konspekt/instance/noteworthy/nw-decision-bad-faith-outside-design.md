@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-bad-faith-outside-design
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;mP7rnboVZmsah08bHtN5eAVnJZmZ2ENHWf_sV4MWKEs
   timestamp: 2026-12-21T22:00:56Z
   confidence: 0.9
 createdAt: 2026-12-21T22:00:56Z
-updatedAt: 2026-12-21T22:00:56Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: a participant's bad faith is handled by legal and regulatory means, not by the protocol
 

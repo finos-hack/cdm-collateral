@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-change-of-parties-close-reopen
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;kI7IMKqqWfWhrGsfrW-wE0VkO-NjA4OmTN13k18D41w
   timestamp: 2026-12-23T16:38:41Z
   confidence: 0.85
 createdAt: 2026-12-23T16:38:41Z
-updatedAt: 2026-12-23T18:03:52Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: a change of a deal's members closes the deal and opens a linked one, as in designs #1 and #2
 

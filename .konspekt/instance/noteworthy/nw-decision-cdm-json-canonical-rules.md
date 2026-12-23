@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-cdm-json-canonical-rules
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;VUOcP6yDiq8LHKfwPRyVqM_JuCDWmrQ-7mLGVIeSf6w
   timestamp: 2026-12-20T18:46:56Z
   confidence: 0.85
 createdAt: 2026-12-20T18:46:56Z
-updatedAt: 2026-12-23T02:40:58Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: RFC 8785 applies to deal state and events, with fixed rules for the CDM JSON fed into it
 

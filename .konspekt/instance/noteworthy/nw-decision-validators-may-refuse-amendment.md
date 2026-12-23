@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-validators-may-refuse-amendment
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;-EQA22CpF2W7hDK6Pkt9gw5bblPNS8Ia8CUqqFtsVQI
   timestamp: 2026-12-22T17:21:11Z
   confidence: 0.85
 createdAt: 2026-12-22T17:21:11Z
-updatedAt: 2026-12-22T17:21:11Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: an amendment needs all transacting parties and at least one extra validator; validators may refuse it
 

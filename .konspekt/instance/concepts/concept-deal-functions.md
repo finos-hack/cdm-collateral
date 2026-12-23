@@ -2,14 +2,14 @@
 id: concept-deal-functions
 label: Functions in a deal
 aliases: [deal function, validator, extra validator, transacting party]
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ
   timestamp: 2026-12-22T03:35:43Z
   confidence: 0.9
 createdAt: 2026-12-22T03:35:43Z
-updatedAt: 2026-12-22T18:07:28Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 
 What a party does in a replicated deal, separate from what type of party it is.

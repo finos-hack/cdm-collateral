@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-amend-and-resend
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;OAhbcL4yV8cgSTNY3R70cTxd8hG3xhjk-7a2-pWu_0o
   timestamp: 2026-12-22T17:18:13Z
   confidence: 0.8
 createdAt: 2026-12-22T17:18:13Z
-updatedAt: 2026-12-22T17:18:13Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: a rejected step may be sent again after an amendment of the logic, which is retested and re-agreed
 

@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-regulator-no-special-finality-rule
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;ZUC_Nz4Z8-kH015jqz5A5ACpLzrXv148olumm1MdtV8
   timestamp: 2026-12-22T02:50:22Z
   confidence: 0.85
 createdAt: 2026-12-22T02:50:22Z
-updatedAt: 2026-12-22T02:50:22Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: the regulator has no special finality rule; it confirms hashes and receives deal data
 

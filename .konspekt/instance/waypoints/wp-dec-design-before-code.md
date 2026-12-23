@@ -2,14 +2,14 @@
 id: wp-dec-design-before-code
 kind: decision
 timestamp: 2026-12-21T21:20:05Z
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ
   timestamp: 2026-12-21T21:20:05Z
   confidence: 0.9
 createdAt: 2026-12-21T21:20:05Z
-updatedAt: 2026-12-21T21:20:05Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: three tracks in one project; no code until one design is ready to become production-grade
 

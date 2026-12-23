@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-recovery-mismatch-cancels-deal
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;xbbpvLAF756zgodza3dLGWbiPXvVbsLFRs-cQMmU5HA
   timestamp: 2026-12-23T03:43:48Z
   confidence: 0.8
 createdAt: 2026-12-23T03:43:48Z
-updatedAt: 2026-12-23T03:43:48Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: if recovered copies do not match and the parties cannot fix it, the deal is cancelled and goes to offline dispute resolution
 

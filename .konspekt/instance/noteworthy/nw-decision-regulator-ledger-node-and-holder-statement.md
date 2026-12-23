@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-regulator-ledger-node-and-holder-statement
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;nnkOXsPDqz28X2uywfDqY6VPI9P9EXz6kVWXf8SBu44
   timestamp: 2026-12-23T00:55:33Z
   confidence: 0.7
 createdAt: 2026-12-23T00:55:33Z
-updatedAt: 2026-12-23T00:58:07Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: the regulator reads token ledgers through its own read-only node and checks holders' statements against them
 

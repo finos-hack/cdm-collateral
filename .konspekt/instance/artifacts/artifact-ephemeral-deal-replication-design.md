@@ -5,8 +5,8 @@ kind: doc
 location: "claude.ai Project 'CDM collateral': claude/ephemeral-deal-replication.md"
 version: draft 2026-12-20
 createdAt: 2026-12-20T17:35:44Z
-updatedAt: 2026-12-20T17:35:44Z
-review: proposed
+updatedAt: 2026-12-23T18:06:06Z
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg

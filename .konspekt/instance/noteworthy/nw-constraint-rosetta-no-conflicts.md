@@ -2,14 +2,14 @@
 id: nw-constraint-rosetta-no-conflicts
 kind: constraint
 status: active
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ
   timestamp: 2026-12-21T21:58:52Z
   confidence: 0.9
 createdAt: 2026-12-21T21:58:52Z
-updatedAt: 2026-12-21T21:58:52Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Constraint: the Rosetta of the original prototype and of the final design must not conflict
 

@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-recovery-from-n-minus-1
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;QucwmrxaaDQS_YFbapNkZrttWwTUXOd7evgBIvLEvco
   timestamp: 2026-12-22T13:16:43Z
   confidence: 0.85
 createdAt: 2026-12-22T13:16:43Z
-updatedAt: 2026-12-22T13:16:43Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: a lost copy is recovered from all N-1 other transacting parties, plus an extra validator when N = 2
 

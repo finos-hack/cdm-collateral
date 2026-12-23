@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-signed-test-results
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U
   timestamp: 2026-12-22T18:02:21Z
   confidence: 0.85
 createdAt: 2026-12-22T18:02:21Z
-updatedAt: 2026-12-22T18:02:21Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: signed test results are optional for now, with the mechanism designed; shared under the agreement rule
 

@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-list-order-preserved
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI
   timestamp: 2026-12-23T02:40:58Z
   confidence: 0.8
 createdAt: 2026-12-23T02:40:58Z
-updatedAt: 2026-12-23T02:40:58Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: the order of every list is part of the data and is never changed
 

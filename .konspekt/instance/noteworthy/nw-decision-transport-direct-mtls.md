@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-transport-direct-mtls
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;dwNRWesGUV3zcY9dkjbkU3hPeiKIb9p4GYZXPLossuY
   timestamp: 2026-12-23T12:32:33Z
   confidence: 0.8
 createdAt: 2026-12-23T12:32:33Z
-updatedAt: 2026-12-23T12:32:33Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: for now, messages travel over direct APIs between each pair of parties, with mutual TLS 1.3
 

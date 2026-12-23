@@ -2,14 +2,14 @@
 id: nw-constraint-original-prototype-not-broken
 kind: constraint
 status: active
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ
   timestamp: 2026-12-21T21:20:05Z
   confidence: 0.9
 createdAt: 2026-12-21T21:20:05Z
-updatedAt: 2026-12-21T21:20:05Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Constraint: building the production-grade design must not break the original prototype
 

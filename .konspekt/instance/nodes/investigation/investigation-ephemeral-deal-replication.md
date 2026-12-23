@@ -3,14 +3,14 @@ id: investigation-ephemeral-deal-replication
 type: investigation
 title: Off-chain replication of deal state among the deal's parties, with no shared online view
 status: active
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg
   timestamp: 2026-12-20T17:35:44Z
   confidence: 0.8
 createdAt: 2026-12-20T17:35:44Z
-updatedAt: 2026-12-20T17:35:44Z
+updatedAt: 2026-12-23T18:06:06Z
 summary:
   origin: maintainer
   pinned: false

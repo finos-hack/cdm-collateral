@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-hash-rosetta-sources-only
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE
   timestamp: 2026-12-21T21:08:05Z
   confidence: 0.85
 createdAt: 2026-12-21T21:08:05Z
-updatedAt: 2026-12-21T21:08:05Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: the spec hash covers Rosetta sources only; built jars are not hashed
 

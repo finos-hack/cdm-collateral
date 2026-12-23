@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-p256-signatures-key-exchange
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;t8rAvz_j0l6pHtMp6jDTzJRvBv3bdRaSRhjP6JVU43w
   timestamp: 2026-12-23T01:01:35Z
   confidence: 0.85
 createdAt: 2026-12-23T01:01:35Z
-updatedAt: 2026-12-23T01:01:35Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: ECDSA and ECDH on curve P-256, with deterministic signatures (RFC 6979); subject to change
 

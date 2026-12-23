@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-r9-visible-flow-dropped
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18
   timestamp: 2026-12-20T18:36:11Z
   confidence: 0.85
 createdAt: 2026-12-20T18:36:11Z
-updatedAt: 2026-12-20T18:36:11Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: visible flow (R9) is not a requirement of the ephemeral design
 

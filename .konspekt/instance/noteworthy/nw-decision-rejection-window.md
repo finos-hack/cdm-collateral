@@ -1,14 +1,14 @@
 ```yaml
 id: nw-decision-rejection-window
 kind: decision
-review: proposed
+review: accepted
 provenance:
   conversationId: ephemeral-deal-replication
   sourceRef: ni:///sha-256;y1HCMrhmugyP6vlEFWz6LMEr2eji-e1EbJcJKrWUhtE
   timestamp: 2026-12-20T18:33:54Z
   confidence: 0.7
 createdAt: 2026-12-20T18:33:54Z
-updatedAt: 2026-12-20T18:33:54Z
+updatedAt: 2026-12-23T18:06:06Z
 ```
 # Decision: a step is final after k observer acknowledgements and no observer rejection within a set window
 
