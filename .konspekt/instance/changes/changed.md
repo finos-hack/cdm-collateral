@@ -2168,3 +2168,9 @@ excluded.
 | investigation-onchain-data-protection | 0b9ee209ebc91b655cec881065ba1f9e63bf8140 | docs/architecture/OnChain-Privacy-Design-v1.15.docx | 2026-12-20T16:03:55Z |
 | investigation-onchain-data-protection | 0b9ee209ebc91b655cec881065ba1f9e63bf8140 | docs/index.html | 2026-12-20T16:03:55Z |
 | investigation-onchain-data-protection | 0b9ee209ebc91b655cec881065ba1f9e63bf8140 | docs/presentations/intro_deck/slides/privacy.html | 2026-12-20T16:03:55Z |
+| investigation-ephemeral-deal-replication | 0f9681fecdc0db6878be21e1f3505819db29083a | docs/architecture/ephemeral-deal-replication.md | 2026-12-23T18:06:17Z |
+| investigation-ephemeral-deal-replication | 2d4e867da42a5ceb18f7fec01fec8871bd294d01 | docs/architecture/Ephemeral-Deal-Replication-Design-v1.0.docx | 2026-12-23T19:57:40Z |
+| investigation-ephemeral-deal-replication | 2d4e867da42a5ceb18f7fec01fec8871bd294d01 | docs/architecture/word-build/README.md | 2026-12-23T19:57:40Z |
+| investigation-ephemeral-deal-replication | 2d4e867da42a5ceb18f7fec01fec8871bd294d01 | docs/architecture/word-build/build-v3.py | 2026-12-23T19:57:40Z |
+| investigation-ephemeral-deal-replication | 2d4e867da42a5ceb18f7fec01fec8871bd294d01 | docs/architecture/word-build/build-v3.sh | 2026-12-23T19:57:40Z |
+| investigation-ephemeral-deal-replication | 2d4e867da42a5ceb18f7fec01fec8871bd294d01 | docs/architecture/word-build/pages-v3.py | 2026-12-23T19:57:40Z |

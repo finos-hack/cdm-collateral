@@ -1968,3 +1968,367 @@ into state history — an instance without it is v1-conformant and records none.
 | node:task-konspekt-kit-refresh-2026-12-20 | review | proposed | accepted | 2026-12-21T03:11:51Z | ni:///sha-256;dNSIUSy90HM2i6rJLlLzK7xkQ62epRx87B6qpqsQrPQ | denisurusov |
 | edge:e-dec-konspektadopt-kitrefresh1220 | review | proposed | accepted | 2026-12-21T03:11:51Z | ni:///sha-256;dNSIUSy90HM2i6rJLlLzK7xkQ62epRx87B6qpqsQrPQ | denisurusov |
 | node:task-konspekt-kit-refresh-2026-12-20 | status | open | resolved | 2026-12-21T03:15:30Z | ni:///sha-256;9Y6J0t625HI4LWXO6jcDwuwUS8jOnEJK1YBGBlj8JJA | denisurusov |
+| node:investigation-ephemeral-deal-replication | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| node:investigation-ephemeral-deal-replication | status |  | active | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| artifact:artifact-ephemeral-deal-replication-design | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-decision-ephemeral-deal-replication | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-decision-finality-all-to-all-commitments | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-assumption-regulator-validator-service | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-assumption-regulator-validator-service | status |  | unvalidated | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-constraint-single-proposer-per-state | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-constraint-single-proposer-per-state | status |  | active | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-decision-hash-the-spec | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-statement-ephemeral-tokenized-assets | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| noteworthy:nw-statement-ephemeral-vs-v1-15 | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-dec-simplerprivacy-ephemeral | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-lnk-ephemeral-onchainprotect | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-lnk-ephemeral-tokenizedgoal | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-prod-ephemeral-design | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-premise | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-finality | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-regvalidator | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-singleproposer | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-hashspec | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-tokenized | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| edge:e-note-ephemeral-vs115 | review |  | proposed | 2026-12-20T17:35:44Z | ni:///sha-256;7fQB-2NQzQs39F7sWiLHRBHyJK8WHwcMt8n-pomEdsg | denisurusov |
+| concept:concept-deal-participant-observer | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-tamper-proof-against-participants | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-finality-participants-and-k-of-m-observers | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-amendment-all-participants | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-observers-replay-logic | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-ment-ephemeral-dealroles | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-note-ephemeral-tamperproof | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-note-ephemeral-finalitykm | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-note-ephemeral-amendment | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-note-ephemeral-observersreplay | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| edge:e-sup-finalitykm-finalityall | review |  | proposed | 2026-12-20T18:26:07Z | ni:///sha-256;AWuV89B8rdM5ru5Msi3QGMBoo1JP9OHKAwjG3vCdW_E | denisurusov |
+| noteworthy:nw-decision-observer-rejection-stops-deal | review |  | proposed | 2026-12-20T18:32:02Z | ni:///sha-256;kO_-_akJrFFMmhmlEUM32ErfA5mX5hUqvgyly0CZy2g | denisurusov |
+| edge:e-note-ephemeral-observerreject | review |  | proposed | 2026-12-20T18:32:02Z | ni:///sha-256;kO_-_akJrFFMmhmlEUM32ErfA5mX5hUqvgyly0CZy2g | denisurusov |
+| noteworthy:nw-decision-rejection-window | review |  | proposed | 2026-12-20T18:33:54Z | ni:///sha-256;y1HCMrhmugyP6vlEFWz6LMEr2eji-e1EbJcJKrWUhtE | denisurusov |
+| edge:e-note-ephemeral-rejectwindow | review |  | proposed | 2026-12-20T18:33:54Z | ni:///sha-256;y1HCMrhmugyP6vlEFWz6LMEr2eji-e1EbJcJKrWUhtE | denisurusov |
+| noteworthy:nw-decision-regulator-observer-default | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| edge:e-note-ephemeral-regobserver | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| noteworthy:nw-decision-r9-visible-flow-dropped | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| edge:e-note-ephemeral-r9dropped | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| noteworthy:nw-decision-observer-admission-offline | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| edge:e-note-ephemeral-observeradmission | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| noteworthy:nw-decision-observer-ack-time-trusted | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| edge:e-note-ephemeral-trustedtime | review |  | proposed | 2026-12-20T18:36:11Z | ni:///sha-256;szchLLrFMO0djD2bNVsXXEDFL2Sk32RB5VNX2PX3L18 | denisurusov |
+| noteworthy:nw-decision-canonical-serialization-rfc8785 | review |  | proposed | 2026-12-20T18:42:54Z | ni:///sha-256;2Fp2OTba_uPIPyuxJK5XLLjeeixEsidt2890Q3gOefs | denisurusov |
+| edge:e-note-ephemeral-rfc8785 | review |  | proposed | 2026-12-20T18:42:54Z | ni:///sha-256;2Fp2OTba_uPIPyuxJK5XLLjeeixEsidt2890Q3gOefs | denisurusov |
+| noteworthy:nw-decision-spec-hash-manifest | review |  | proposed | 2026-12-20T18:46:56Z | ni:///sha-256;VUOcP6yDiq8LHKfwPRyVqM_JuCDWmrQ-7mLGVIeSf6w | denisurusov |
+| edge:e-note-ephemeral-spechash | review |  | proposed | 2026-12-20T18:46:56Z | ni:///sha-256;VUOcP6yDiq8LHKfwPRyVqM_JuCDWmrQ-7mLGVIeSf6w | denisurusov |
+| noteworthy:nw-decision-cdm-json-canonical-rules | review |  | proposed | 2026-12-20T18:46:56Z | ni:///sha-256;VUOcP6yDiq8LHKfwPRyVqM_JuCDWmrQ-7mLGVIeSf6w | denisurusov |
+| edge:e-note-ephemeral-jsonrules | review |  | proposed | 2026-12-20T18:46:56Z | ni:///sha-256;VUOcP6yDiq8LHKfwPRyVqM_JuCDWmrQ-7mLGVIeSf6w | denisurusov |
+| noteworthy:nw-decision-cdm-generated-code-authoritative | review |  | proposed | 2026-12-20T18:50:04Z | ni:///sha-256;UL_PmkwCPqZzCI2Oe7pElIro__R2OaOu53Qqoxvm4H4 | denisurusov |
+| edge:e-note-ephemeral-cdmauthoritative | review |  | proposed | 2026-12-20T18:50:04Z | ni:///sha-256;UL_PmkwCPqZzCI2Oe7pElIro__R2OaOu53Qqoxvm4H4 | denisurusov |
+| noteworthy:nw-decision-regulator-observer-mandatory | review |  | proposed | 2026-12-20T18:51:04Z | ni:///sha-256;xJNCrABXp3h8P0MgTTbMXJyoegTL3_v1--Ec-VrkTqA | denisurusov |
+| edge:e-note-ephemeral-regmandatory | review |  | proposed | 2026-12-20T18:51:04Z | ni:///sha-256;xJNCrABXp3h8P0MgTTbMXJyoegTL3_v1--Ec-VrkTqA | denisurusov |
+| edge:e-sup-regmandatory-regdefault | review |  | proposed | 2026-12-20T18:51:04Z | ni:///sha-256;xJNCrABXp3h8P0MgTTbMXJyoegTL3_v1--Ec-VrkTqA | denisurusov |
+| noteworthy:nw-decision-prototype-reference-pinned | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| edge:e-note-ephemeral-refpinned | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| noteworthy:nw-decision-spec-manifest-contents | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| edge:e-note-ephemeral-manifest | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| noteworthy:nw-decision-spec-upgrade-by-amendment | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| edge:e-note-ephemeral-specupgrade | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| noteworthy:nw-decision-classical-crypto-pq-upgrade-later | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| edge:e-note-ephemeral-classicalcrypto | review |  | proposed | 2026-12-21T03:12:01Z | ni:///sha-256;TLcxBPJTnb4BlFEfNrjkG-ZhjCnheS-THaw7LnJoP4E | denisurusov |
+| noteworthy:nw-decision-list-order-from-reference | review |  | proposed | 2026-12-21T03:16:29Z | ni:///sha-256;tj-49ibDjglo8VJrSQqUfK2Ym_WyA8nnJyz30v-CMg0 | denisurusov |
+| edge:e-note-ephemeral-listorder | review |  | proposed | 2026-12-21T03:16:29Z | ni:///sha-256;tj-49ibDjglo8VJrSQqUfK2Ym_WyA8nnJyz30v-CMg0 | denisurusov |
+| noteworthy:nw-decision-rosetta-deal-logic | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| noteworthy:nw-decision-hash-rosetta-sources-only | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| noteworthy:nw-decision-deal-source-over-secure-api | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-note-ephemeral-rosettalogic | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-note-ephemeral-rosettahash | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-note-ephemeral-sourceapi | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-sup-rosettahash-manifest | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| edge:e-sup-rosettahash-refpinned | review |  | proposed | 2026-12-21T21:08:05Z | ni:///sha-256;R6cUyDEf9ROn4G2E2LYAOgvqYka91MskKA3WvTY6_FE | denisurusov |
+| waypoint:wp-dec-design-before-code | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| noteworthy:nw-constraint-original-prototype-not-broken | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| noteworthy:nw-constraint-original-prototype-not-broken | status |  | active | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| edge:e-mrk-designbeforecode-archdesign | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| edge:e-note-archdesign-prototypenotbroken | review |  | proposed | 2026-12-21T21:20:05Z | ni:///sha-256;Lgm30jhBuyQualawFNcAVOzQfVAo07TSUwLCwEIL3DQ | denisurusov |
+| noteworthy:nw-constraint-rosetta-no-conflicts | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| noteworthy:nw-constraint-rosetta-no-conflicts | status |  | active | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| noteworthy:nw-decision-ephemeral-requirements-trimmed | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| artifact:artifact-ephemeral-deal-requirements | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| edge:e-note-ephemeral-rosettanoconflict | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| edge:e-note-ephemeral-reqtrimmed | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| edge:e-prod-ephemeral-requirements | review |  | proposed | 2026-12-21T21:58:52Z | ni:///sha-256;9J_x8tJf1oswN5PJZKC3iMphUQLtozdSAhLY0sVVqwQ | denisurusov |
+| noteworthy:nw-decision-bad-faith-outside-design | review |  | proposed | 2026-12-21T22:00:56Z | ni:///sha-256;mP7rnboVZmsah08bHtN5eAVnJZmZ2ENHWf_sV4MWKEs | denisurusov |
+| edge:e-note-ephemeral-badfaith | review |  | proposed | 2026-12-21T22:00:56Z | ni:///sha-256;mP7rnboVZmsah08bHtN5eAVnJZmZ2ENHWf_sV4MWKEs | denisurusov |
+| noteworthy:nw-decision-rejected-by-all-or-limbo | review |  | proposed | 2026-12-21T22:10:13Z | ni:///sha-256;my11-skworzxkB8vDZcG7xv7q9-Lgr07WPmjwk5riVQ | denisurusov |
+| edge:e-note-ephemeral-limbo | review |  | proposed | 2026-12-21T22:10:13Z | ni:///sha-256;my11-skworzxkB8vDZcG7xv7q9-Lgr07WPmjwk5riVQ | denisurusov |
+| noteworthy:nw-decision-late-rejection-keeps-final-step | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| edge:e-note-ephemeral-laterejection | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| noteworthy:nw-decision-retention-outside-scope | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| edge:e-note-ephemeral-retention | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| noteworthy:nw-decision-oracle-not-observer | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| edge:e-note-ephemeral-oracle | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| noteworthy:nw-statement-tokenization-rosetta-shared | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| edge:e-note-ephemeral-tokenshared | review |  | proposed | 2026-12-21T22:15:44Z | ni:///sha-256;eFMDNp2q2kbPZ_VzgRe6llTyAkTloPJ-LOynS_3IFPw | denisurusov |
+| noteworthy:nw-decision-regulator-no-special-finality-rule | review |  | proposed | 2026-12-22T02:50:22Z | ni:///sha-256;ZUC_Nz4Z8-kH015jqz5A5ACpLzrXv148olumm1MdtV8 | denisurusov |
+| edge:e-note-ephemeral-regnofinality | review |  | proposed | 2026-12-22T02:50:22Z | ni:///sha-256;ZUC_Nz4Z8-kH015jqz5A5ACpLzrXv148olumm1MdtV8 | denisurusov |
+| noteworthy:nw-decision-no-reply-retry-then-offline | review |  | proposed | 2026-12-22T02:52:14Z | ni:///sha-256;RP2OPXLf-9gIZy_LniijzxRG_nKS8HydY9Yzx3Wid4E | denisurusov |
+| edge:e-note-ephemeral-noreply | review |  | proposed | 2026-12-22T02:52:14Z | ni:///sha-256;RP2OPXLf-9gIZy_LniijzxRG_nKS8HydY9Yzx3Wid4E | denisurusov |
+| concept:concept-deal-functions | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| noteworthy:nw-decision-party-type-separate-from-function | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| noteworthy:nw-decision-at-least-one-extra-validator | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| edge:e-ment-ephemeral-dealfunctions | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| edge:e-note-ephemeral-partyfunction | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| edge:e-note-ephemeral-extravalidator | review |  | proposed | 2026-12-22T03:35:43Z | ni:///sha-256;mJC-cSNUcSIERgohc5EwG-hofxewgPB0iLKa8X-NDHQ | denisurusov |
+| concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T03:38:24Z | ni:///sha-256;gBIIi2-YOJWrggN4RTld7NScVyZfQLsr6GiIkTj7H0A | denisurusov |
+| noteworthy:nw-decision-at-least-one-extra-validator | review | proposed | proposed | 2026-12-22T03:38:24Z | ni:///sha-256;gBIIi2-YOJWrggN4RTld7NScVyZfQLsr6GiIkTj7H0A | denisurusov |
+| noteworthy:nw-decision-observe-only-with-validate | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| edge:e-note-ephemeral-observevalidate | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| noteworthy:nw-decision-offline-deal-resumes | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| edge:e-note-ephemeral-offlineresume | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| noteworthy:nw-decision-omnibus-holding-ephemeral | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| edge:e-note-ephemeral-omnibus | review |  | proposed | 2026-12-22T03:40:24Z | ni:///sha-256;UPQQkmUGZTMub1hUdaWcZpAr4SJnKy-9bIG2EtWnVO4 | denisurusov |
+| noteworthy:nw-decision-recovery-from-n-minus-1 | review |  | proposed | 2026-12-22T13:16:43Z | ni:///sha-256;QucwmrxaaDQS_YFbapNkZrttWwTUXOd7evgBIvLEvco | denisurusov |
+| edge:e-note-ephemeral-recovery | review |  | proposed | 2026-12-22T13:16:43Z | ni:///sha-256;QucwmrxaaDQS_YFbapNkZrttWwTUXOd7evgBIvLEvco | denisurusov |
+| noteworthy:nw-decision-rejected-by-all-or-limbo | review | proposed | proposed | 2026-12-22T13:23:47Z | ni:///sha-256;q7FFMHX9yxwe4KXDpbL-cBuMgBQR4RhSgGJrCH7y54Y | denisurusov |
+| noteworthy:nw-decision-ccp-triparty-custodian-functions | review |  | proposed | 2026-12-22T13:30:31Z | ni:///sha-256;twgDlPKw21SkcF8GkJ0mO0Zbz7nBgSglDpT9nXrU65E | denisurusov |
+| edge:e-note-ephemeral-ccptriparty | review |  | proposed | 2026-12-22T13:30:31Z | ni:///sha-256;twgDlPKw21SkcF8GkJ0mO0Zbz7nBgSglDpT9nXrU65E | denisurusov |
+| noteworthy:nw-decision-rosetta-add-only | review |  | proposed | 2026-12-22T15:59:30Z | ni:///sha-256;AReGcZzVpuLYtK1G6rtADvxz9OEZ_oECkWRMjs4ccAQ | denisurusov |
+| edge:e-note-ephemeral-rosettaaddonly | review |  | proposed | 2026-12-22T15:59:30Z | ni:///sha-256;AReGcZzVpuLYtK1G6rtADvxz9OEZ_oECkWRMjs4ccAQ | denisurusov |
+| noteworthy:nw-decision-step-allowed-rosetta-function | review |  | proposed | 2026-12-22T17:05:40Z | ni:///sha-256;fkkGm0lpsiOs0cyyOjIWLUaWqT1L1DXgcVrfs2y4mjs | denisurusov |
+| edge:e-note-ephemeral-stepallowed | review |  | proposed | 2026-12-22T17:05:40Z | ni:///sha-256;fkkGm0lpsiOs0cyyOjIWLUaWqT1L1DXgcVrfs2y4mjs | denisurusov |
+| noteworthy:nw-decision-window-and-retries-per-deal | review |  | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
+| edge:e-note-ephemeral-windowretries | review |  | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
+| noteworthy:nw-decision-rosetta-add-only | review | proposed | proposed | 2026-12-22T17:09:34Z | ni:///sha-256;8jfRuRe_-wV0KM8ruGL3hm5aIstAA888CAvOrDm040k | denisurusov |
+| noteworthy:nw-decision-amend-and-resend | review |  | proposed | 2026-12-22T17:18:13Z | ni:///sha-256;OAhbcL4yV8cgSTNY3R70cTxd8hG3xhjk-7a2-pWu_0o | denisurusov |
+| edge:e-note-ephemeral-amendresend | review |  | proposed | 2026-12-22T17:18:13Z | ni:///sha-256;OAhbcL4yV8cgSTNY3R70cTxd8hG3xhjk-7a2-pWu_0o | denisurusov |
+| noteworthy:nw-decision-validators-may-refuse-amendment | review |  | proposed | 2026-12-22T17:21:11Z | ni:///sha-256;-EQA22CpF2W7hDK6Pkt9gw5bblPNS8Ia8CUqqFtsVQI | denisurusov |
+| edge:e-note-ephemeral-refuseamend | review |  | proposed | 2026-12-22T17:21:11Z | ni:///sha-256;-EQA22CpF2W7hDK6Pkt9gw5bblPNS8Ia8CUqqFtsVQI | denisurusov |
+| edge:e-sup-refuseamend-amendall | review |  | proposed | 2026-12-22T17:21:11Z | ni:///sha-256;-EQA22CpF2W7hDK6Pkt9gw5bblPNS8Ia8CUqqFtsVQI | denisurusov |
+| concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T17:21:11Z | ni:///sha-256;-EQA22CpF2W7hDK6Pkt9gw5bblPNS8Ia8CUqqFtsVQI | denisurusov |
+| noteworthy:nw-decision-signed-test-results | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
+| edge:e-note-ephemeral-testresults | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
+| noteworthy:nw-statement-test-result-mechanism | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
+| edge:e-note-ephemeral-testmechanism | review |  | proposed | 2026-12-22T18:02:21Z | ni:///sha-256;A4dZTMMCcjHBDhj--U-0xpSO7lfp28wUxtIeC6Q638U | denisurusov |
+| noteworthy:nw-constraint-agreement-rule-everywhere | review |  | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| noteworthy:nw-constraint-agreement-rule-everywhere | status |  | active | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| edge:e-note-ephemeral-agreementeverywhere | review |  | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| noteworthy:nw-statement-test-result-mechanism | review | proposed | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
+| noteworthy:nw-decision-substitution-one-step | review |  | proposed | 2026-12-22T18:11:25Z | ni:///sha-256;YGYmFfIoJDnrCQckoB3WardfRDhvLSQP_n2VtcJL4MI | denisurusov |
+| edge:e-note-ephemeral-substitution | review |  | proposed | 2026-12-22T18:11:25Z | ni:///sha-256;YGYmFfIoJDnrCQckoB3WardfRDhvLSQP_n2VtcJL4MI | denisurusov |
+| noteworthy:nw-decision-regulator-ledger-node-and-holder-statement | review |  | proposed | 2026-12-23T00:55:33Z | ni:///sha-256;nnkOXsPDqz28X2uywfDqY6VPI9P9EXz6kVWXf8SBu44 | denisurusov |
+| edge:e-note-ephemeral-regledger | review |  | proposed | 2026-12-23T00:55:33Z | ni:///sha-256;nnkOXsPDqz28X2uywfDqY6VPI9P9EXz6kVWXf8SBu44 | denisurusov |
+| noteworthy:nw-decision-regulator-ledger-node-and-holder-statement | review | proposed | proposed | 2026-12-23T00:58:07Z | ni:///sha-256;KvQcDE753w8CnVdORJ4W_Pec5Fu9QuCFVPH3eN_aB3k | denisurusov |
+| noteworthy:nw-decision-p256-signatures-key-exchange | review |  | proposed | 2026-12-23T01:01:35Z | ni:///sha-256;t8rAvz_j0l6pHtMp6jDTzJRvBv3bdRaSRhjP6JVU43w | denisurusov |
+| edge:e-note-ephemeral-p256 | review |  | proposed | 2026-12-23T01:01:35Z | ni:///sha-256;t8rAvz_j0l6pHtMp6jDTzJRvBv3bdRaSRhjP6JVU43w | denisurusov |
+| noteworthy:nw-decision-hash-java-implementations-finos | review |  | proposed | 2026-12-23T01:06:00Z | ni:///sha-256;LUs3PFprTm3Jml9xDhwvSq2JhnvIg7gMfgKakyAIXbU | denisurusov |
+| edge:e-note-ephemeral-javafinos | review |  | proposed | 2026-12-23T01:06:00Z | ni:///sha-256;LUs3PFprTm3Jml9xDhwvSq2JhnvIg7gMfgKakyAIXbU | denisurusov |
+| noteworthy:nw-decision-list-order-preserved | review |  | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
+| edge:e-note-ephemeral-listpreserved | review |  | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
+| noteworthy:nw-decision-cdm-json-canonical-rules | review | proposed | proposed | 2026-12-23T02:40:58Z | ni:///sha-256;vPBfWcQWU3ADUNK2pkikcExuQz_iSxKsFQF2hrNSHSI | denisurusov |
+| noteworthy:nw-decision-hash-java-implementations-finos | review | proposed | proposed | 2026-12-23T02:44:59Z | ni:///sha-256;GSXK70DZBDRp8IfH5KXfrZEF55GknPjlrByAn_7AqCA | denisurusov |
+| noteworthy:nw-decision-rosetta-deal-logic | review | proposed | proposed | 2026-12-23T02:45:41Z | ni:///sha-256;2_qupngiTsFs0Xo6ZWdOaergdRf7t5QRfR-EvncaPU0 | denisurusov |
+| noteworthy:nw-decision-recovery-mismatch-cancels-deal | review |  | proposed | 2026-12-23T03:43:48Z | ni:///sha-256;xbbpvLAF756zgodza3dLGWbiPXvVbsLFRs-cQMmU5HA | denisurusov |
+| edge:e-note-ephemeral-recoverycancel | review |  | proposed | 2026-12-23T03:43:48Z | ni:///sha-256;xbbpvLAF756zgodza3dLGWbiPXvVbsLFRs-cQMmU5HA | denisurusov |
+| noteworthy:nw-decision-unresolved-disagreement-cancels | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |
+| edge:e-note-ephemeral-disagreecancel | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |
+| edge:e-sup-disagreecancel-limbo | review |  | proposed | 2026-12-23T03:48:01Z | ni:///sha-256;fpdagXu2H51Me9NvbdKzakblS3qkqzccgbiO_lIAG4U | denisurusov |
+| noteworthy:nw-decision-test-result-mechanism-ctrf-intoto | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
+| edge:e-note-ephemeral-testformats | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
+| edge:e-sup-testformats-testmechanism | review |  | proposed | 2026-12-23T04:23:16Z | ni:///sha-256;G1tYPnCn7aJh5TKTyKiOiKlLu-MC97wCZq7hepWZ2lI | denisurusov |
+| noteworthy:nw-decision-transport-direct-mtls | review |  | proposed | 2026-12-23T12:32:33Z | ni:///sha-256;dwNRWesGUV3zcY9dkjbkU3hPeiKIb9p4GYZXPLossuY | denisurusov |
+| edge:e-note-ephemeral-transport | review |  | proposed | 2026-12-23T12:32:33Z | ni:///sha-256;dwNRWesGUV3zcY9dkjbkU3hPeiKIb9p4GYZXPLossuY | denisurusov |
+| noteworthy:nw-decision-message-format-dsse | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
+| edge:e-note-ephemeral-msgformat | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
+| noteworthy:nw-decision-addressing-in-opening-state | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
+| edge:e-note-ephemeral-addressing | review |  | proposed | 2026-12-23T12:33:43Z | ni:///sha-256;0Rg5aPCA_IBgvgLmSswoST7lyzIVr26fKms824Jsosw | denisurusov |
+| noteworthy:nw-decision-party-storage | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
+| edge:e-note-ephemeral-storage | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
+| noteworthy:nw-decision-lost-or-compromised-key | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
+| edge:e-note-ephemeral-lostkey | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
+| noteworthy:nw-decision-change-of-parties-close-reopen | review |  | proposed | 2026-12-23T16:38:41Z | ni:///sha-256;kI7IMKqqWfWhrGsfrW-wE0VkO-NjA4OmTN13k18D41w | denisurusov |
+| edge:e-note-ephemeral-changeofparties | review |  | proposed | 2026-12-23T16:38:41Z | ni:///sha-256;kI7IMKqqWfWhrGsfrW-wE0VkO-NjA4OmTN13k18D41w | denisurusov |
+| noteworthy:nw-decision-no-salt | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-oracle-key-in-opening-state | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-window-default-ten-minutes | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-nosalt | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-oraclekey | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-windowdefault | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-dealfunctions-participantobserver | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-listpreserved-listreference | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-extravalidator-regvalidator | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-omnibus-tokenized | review |  | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-canonical-serialization-rfc8785 | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-change-of-parties-close-reopen | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-ephemeral-deal-replication | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-party-storage | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-window-and-retries-per-deal | review | proposed | proposed | 2026-12-23T18:03:52Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| node:investigation-ephemeral-deal-replication | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-bad-faith-outside-design | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-classical-crypto-pq-upgrade-later | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-spec-manifest-contents | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-canonical-serialization-rfc8785 | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-constraint-agreement-rule-everywhere | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-amend-and-resend | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-finality-participants-and-k-of-m-observers | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-list-order-from-reference | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-oracle-not-observer | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-spec-hash-manifest | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-validators-may-refuse-amendment | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-no-reply-retry-then-offline | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-window-and-retries-per-deal | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-unresolved-disagreement-cancels | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-addressing-in-opening-state | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-window-default-ten-minutes | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-party-storage | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-ephemeral-requirements-trimmed | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-regulator-observer-mandatory | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-ccp-triparty-custodian-functions | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-step-allowed-rosetta-function | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-cdm-json-canonical-rules | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-deal-source-over-secure-api | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-retention-outside-scope | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-hash-rosetta-sources-only | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-hash-java-implementations-finos | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-cdm-generated-code-authoritative | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-rosetta-deal-logic | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-lost-or-compromised-key | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-party-type-separate-from-function | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-substitution-one-step | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-offline-deal-resumes | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-no-salt | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-observe-only-with-validate | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-constraint-single-proposer-per-state | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-statement-tokenization-rosetta-shared | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-observer-admission-offline | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-at-least-one-extra-validator | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-recovery-mismatch-cancels-deal | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-transport-direct-mtls | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-statement-test-result-mechanism | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-regulator-ledger-node-and-holder-statement | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-spec-upgrade-by-amendment | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-r9-visible-flow-dropped | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-prototype-reference-pinned | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-omnibus-holding-ephemeral | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-test-result-mechanism-ctrf-intoto | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-hash-the-spec | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-ephemeral-deal-replication | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-rejected-by-all-or-limbo | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-regulator-observer-default | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-change-of-parties-close-reopen | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-regulator-no-special-finality-rule | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-constraint-original-prototype-not-broken | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-statement-ephemeral-vs-v1-15 | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-oracle-key-in-opening-state | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-tamper-proof-against-participants | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-statement-ephemeral-tokenized-assets | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-assumption-regulator-validator-service | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-rosetta-add-only | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-signed-test-results | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-observer-ack-time-trusted | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-observers-replay-logic | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-constraint-rosetta-no-conflicts | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-rejection-window | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-amendment-all-participants | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-list-order-preserved | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-late-rejection-keeps-final-step | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-message-format-dsse | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-observer-rejection-stops-deal | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-recovery-from-n-minus-1 | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-finality-all-to-all-commitments | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| noteworthy:nw-decision-p256-signatures-key-exchange | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| concept:concept-deal-participant-observer | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| concept:concept-deal-functions | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| artifact:artifact-ephemeral-deal-requirements | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| artifact:artifact-ephemeral-deal-replication-design | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| waypoint:wp-dec-design-before-code | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-dec-simplerprivacy-ephemeral | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-lnk-ephemeral-onchainprotect | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-lnk-ephemeral-tokenizedgoal | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-prod-ephemeral-design | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-premise | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-finality | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-regvalidator | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-singleproposer | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-hashspec | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-tokenized | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-vs115 | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-ment-ephemeral-dealroles | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-tamperproof | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-finalitykm | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-amendment | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-observersreplay | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-finalitykm-finalityall | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-observerreject | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-rejectwindow | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-regobserver | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-r9dropped | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-observeradmission | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-trustedtime | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-rfc8785 | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-spechash | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-jsonrules | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-cdmauthoritative | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-regmandatory | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-regmandatory-regdefault | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-refpinned | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-manifest | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-specupgrade | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-classicalcrypto | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-listorder | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-rosettalogic | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-rosettahash | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-sourceapi | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-rosettahash-manifest | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-rosettahash-refpinned | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-mrk-designbeforecode-archdesign | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-archdesign-prototypenotbroken | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-rosettanoconflict | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-reqtrimmed | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-prod-ephemeral-requirements | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-badfaith | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-limbo | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-laterejection | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-retention | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-oracle | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-tokenshared | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-regnofinality | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-noreply | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-ment-ephemeral-dealfunctions | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-partyfunction | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-extravalidator | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-observevalidate | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-offlineresume | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-omnibus | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-recovery | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-ccptriparty | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-rosettaaddonly | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-stepallowed | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-windowretries | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-amendresend | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-refuseamend | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-refuseamend-amendall | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-testresults | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-testmechanism | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-agreementeverywhere | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-substitution | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-regledger | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-p256 | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-javafinos | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-listpreserved | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-recoverycancel | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-disagreecancel | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-disagreecancel-limbo | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-testformats | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-testformats-testmechanism | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-transport | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-msgformat | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-addressing | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-storage | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-lostkey | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-changeofparties | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-nosalt | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-oraclekey | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-note-ephemeral-windowdefault | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-dealfunctions-participantobserver | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-listpreserved-listreference | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-extravalidator-regvalidator | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |
+| edge:e-sup-omnibus-tokenized | review | proposed | accepted | 2026-12-23T18:06:06Z | ni:///sha-256;45DiYHc3W4FFEvfJEa-im1bBGcoOkHpD6j2jYKD75i4 | denisurusov |

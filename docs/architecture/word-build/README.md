@@ -16,3 +16,14 @@ Builds `docs/architecture/OnChain-Privacy-Design-v<VER>.docx` from `docs/archite
 
 Requires python3, pandoc, rsvg-convert, LibreOffice (`soffice`), poppler-utils and zip. Intermediate files go to
 `work/`, which is not committed.
+
+## Design #3
+
+`build-v3.sh` builds `docs/architecture/Ephemeral-Deal-Replication-Design-v<VER>.docx` from
+`docs/architecture/ephemeral-deal-replication.md` with the same template. `build-v3.py` and `pages-v3.py` are adapted
+from `build.py` and `pages.py`, which are not changed; design #3 has no figures, so `figs.py` is not used. The version
+number and cover-page text are set at the top and in the front-matter table of `build-v3.py`.
+
+```
+./build-v3.sh
+```
