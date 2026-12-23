@@ -2144,3 +2144,5 @@ into state history — an instance without it is v1-conformant and records none.
 | edge:e-note-ephemeral-storage | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
 | noteworthy:nw-decision-lost-or-compromised-key | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
 | edge:e-note-ephemeral-lostkey | review |  | proposed | 2026-12-23T13:30:29Z | ni:///sha-256;bxWFUXoUrw8aAOSmbEB9YdxPr7ugYm3TK7t3HYGzdS4 | denisurusov |
+| noteworthy:nw-decision-change-of-parties-close-reopen | review |  | proposed | 2026-12-23T16:38:41Z | ni:///sha-256;kI7IMKqqWfWhrGsfrW-wE0VkO-NjA4OmTN13k18D41w | denisurusov |
+| edge:e-note-ephemeral-changeofparties | review |  | proposed | 2026-12-23T16:38:41Z | ni:///sha-256;kI7IMKqqWfWhrGsfrW-wE0VkO-NjA4OmTN13k18D41w | denisurusov |

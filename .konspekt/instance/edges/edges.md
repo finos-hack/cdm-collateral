@@ -672,3 +672,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-addressing | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-addressing-in-opening-state |  | proposed |
 | e-note-ephemeral-storage | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-party-storage |  | proposed |
 | e-note-ephemeral-lostkey | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-lost-or-compromised-key |  | proposed |
+| e-note-ephemeral-changeofparties | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-change-of-parties-close-reopen |  | proposed |
