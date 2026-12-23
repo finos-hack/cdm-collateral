@@ -658,3 +658,4 @@ Single typed edge table (konspekt serialization v1). `from` / `to` are
 | e-note-ephemeral-testmechanism | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-statement-test-result-mechanism |  | proposed |
 | e-note-ephemeral-agreementeverywhere | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-constraint-agreement-rule-everywhere |  | proposed |
 | e-note-ephemeral-substitution | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-substitution-one-step |  | proposed |
+| e-note-ephemeral-regledger | notes | node:investigation-ephemeral-deal-replication | noteworthy:nw-decision-regulator-ledger-node-and-holder-statement |  | proposed |

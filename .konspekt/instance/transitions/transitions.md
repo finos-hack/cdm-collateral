@@ -2114,3 +2114,5 @@ into state history — an instance without it is v1-conformant and records none.
 | concept:concept-deal-functions | review | proposed | proposed | 2026-12-22T18:07:28Z | ni:///sha-256;2drLgFVm0Rk9GPDoKaQ9G-GfJKVMmgzXSBLgQ3Lvq18 | denisurusov |
 | noteworthy:nw-decision-substitution-one-step | review |  | proposed | 2026-12-22T18:11:25Z | ni:///sha-256;YGYmFfIoJDnrCQckoB3WardfRDhvLSQP_n2VtcJL4MI | denisurusov |
 | edge:e-note-ephemeral-substitution | review |  | proposed | 2026-12-22T18:11:25Z | ni:///sha-256;YGYmFfIoJDnrCQckoB3WardfRDhvLSQP_n2VtcJL4MI | denisurusov |
+| noteworthy:nw-decision-regulator-ledger-node-and-holder-statement | review |  | proposed | 2026-12-23T00:55:33Z | ni:///sha-256;nnkOXsPDqz28X2uywfDqY6VPI9P9EXz6kVWXf8SBu44 | denisurusov |
+| edge:e-note-ephemeral-regledger | review |  | proposed | 2026-12-23T00:55:33Z | ni:///sha-256;nnkOXsPDqz28X2uywfDqY6VPI9P9EXz6kVWXf8SBu44 | denisurusov |
